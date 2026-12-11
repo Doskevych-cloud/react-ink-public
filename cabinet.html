@@ -355,6 +355,22 @@ main { padding: 0; }
 .ds-link:hover { color: var(--ink); }
 .ds-link svg { width: 11px; height: 11px; }
 .ds-link.none { color: var(--ink-4); cursor: default; }
+/* Промо для клієнта (zisvitlom.in.ua): її дилер пересилає клієнту — окремо від даташита. */
+.promo-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  width: fit-content;
+  margin-top: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-2);
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 3px;
+}
+.promo-link:hover { color: var(--accent-deep); text-decoration-color: currentColor; }
+.promo-link svg { width: 11px; height: 11px; flex-shrink: 0; }
 
 /* ------ NOTICE / LOADER ------ */
 .loader {
@@ -573,7 +589,7 @@ footer {
   /* прибираємо екранні елементи */
   .topbar, footer, .fx-pill, .topbar-contacts, .btn, .copy-btn,
   .tg-icon, .avatar, .hero, .row .mobile-meta, .mobile-foot,
-  .mobile-prices, .ds-link, .row-head-wrap { display: none !important; }
+  .mobile-prices, .ds-link, .promo-link, .row-head-wrap { display: none !important; }
 
   .print-doc { display: block !important; }
 
@@ -1068,6 +1084,12 @@ function renderCatalog() {
   const dsIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg>';
   // Колонка «Даташит»: сторінка товару на самому react.ink — «Огляд», у тій самій вкладці;
   // усе інше (PDF, файл на Google Drive тощо) — «PDF» у новій вкладці, як було.
+  const promoIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>';
+  // Сторінка товару для кінцевого клієнта (zisvitlom.in.ua) — завжди в новій вкладці.
+  const promoLink = u => /^https?:\/\//i.test(u)
+    ? `<a class="promo-link" href="${esc(u)}" target="_blank" rel="noopener">Промо для клієнта${promoIcon}</a>`
+    : '';
+
   const dsLink = u => {
     if (!/^(https?:\/\/|\/(?!\/))/i.test(u)) return '';   // лише http(s) або шлях сайту
     const page = /^(\/|https?:\/\/react\.ink\/)/i.test(u) && !/\.pdf([?#]|$)/i.test(u);
@@ -1114,6 +1136,7 @@ function renderCatalog() {
         <div class="prod-name">
           <span>${esc(it.name)}</span>
           ${it.spec ? `<span class="prod-sub">${esc(it.spec)}</span>` : ''}
+          ${it.promo_url ? promoLink(it.promo_url) : ''}
         </div>
         <div class="price desktop-only${p1str == null ? ' empty' : ''}">${p1}</div>
         <div class="price desktop-only${p2str == null ? ' empty' : ''}">${p2}</div>
@@ -1163,6 +1186,7 @@ async function loadAll() {
           spec: it.spec || '',
           stock: it.stock || 'в наявності',
           ds_url: it.datasheet || null,
+          promo_url: it.promo || null,
           brand: String(it.brand || '').trim() || null,
           no_vat:   it.no_vat   != null ? { price: Number(it.no_vat),   currency_name: curName } : null,
           with_vat: it.with_vat != null ? { price: Number(it.with_vat), currency_name: curName } : null,

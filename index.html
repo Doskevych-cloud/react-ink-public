@@ -339,6 +339,22 @@ main { padding: 0; }
 .ds-link:hover { color: var(--ink); }
 .ds-link svg { width: 11px; height: 11px; }
 .ds-link.none { color: var(--ink-4); cursor: default; }
+/* Промо для клієнта (zisvitlom.in.ua): її дилер пересилає клієнту — окремо від даташита. */
+.promo-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  width: fit-content;
+  margin-top: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-2);
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 3px;
+}
+.promo-link:hover { color: var(--accent-deep); text-decoration-color: currentColor; }
+.promo-link svg { width: 11px; height: 11px; flex-shrink: 0; }
 
 /* ------ NOTICE / LOADER ------ */
 .loader {
@@ -531,7 +547,7 @@ footer {
   /* прибираємо екранні елементи */
   .topbar, footer, .fx-pill, .topbar-contacts, .btn, .copy-btn,
   .tg-icon, .avatar, .hero, .row .mobile-meta, .mobile-foot,
-  .mobile-prices, .ds-link, .row-head-wrap { display: none !important; }
+  .mobile-prices, .ds-link, .promo-link, .row-head-wrap { display: none !important; }
 
   .print-doc { display: block !important; }
 
@@ -998,6 +1014,12 @@ function renderCatalog() {
     return `<a class="ds-link" href="${esc(u)}"${page ? '' : ' target="_blank" rel="noopener"'}>${dsIcon}${page ? 'Огляд' : 'PDF'}</a>`;
   };
 
+  const promoIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>';
+  // Сторінка товару для кінцевого клієнта (zisvitlom.in.ua) — завжди в новій вкладці.
+  const promoLink = u => /^https?:\/\//i.test(u)
+    ? `<a class="promo-link" href="${esc(u)}" target="_blank" rel="noopener">Промо для клієнта${promoIcon}</a>`
+    : '';
+
   DATA.forEach(c => {
     const sec = document.createElement('section');
     sec.className = 'category';
@@ -1038,6 +1060,7 @@ function renderCatalog() {
         <div class="prod-name">
           <span>${esc(it.name)}</span>
           ${it.spec ? `<span class="prod-sub">${esc(it.spec)}</span>` : ''}
+          ${it.promo_url ? promoLink(it.promo_url) : ''}
         </div>
         <div class="price desktop-only${p1str == null ? ' empty' : ''}">${p1}</div>
         <div class="price desktop-only${p2str == null ? ' empty' : ''}">${p2}</div>
@@ -1084,6 +1107,7 @@ async function loadAll() {
         spec: it.display_spec || '',
         stock: it.stock || 'в наявності',
         ds_url: it.datasheet_url || null,
+        promo_url: it.promo_url || null,
         brand: String(it.brand || '').trim() || null,
         no_vat: it.no_vat,
         with_vat: it.with_vat,
