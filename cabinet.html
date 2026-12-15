@@ -355,6 +355,8 @@ main { padding: 0; }
 .ds-link:hover { color: var(--ink); }
 .ds-link svg { width: 11px; height: 11px; }
 .ds-link.none { color: var(--ink-4); cursor: default; }
+/* Колонка «Документи»: даташит і, якщо є, інструкція — одна під одною. */
+.docs { display: flex; flex-direction: column; align-items: flex-start; gap: 7px; }
 /* Промо для клієнта (zisvitlom.in.ua): її дилер пересилає клієнту — окремо від даташита. */
 .promo-link {
   display: inline-flex;
@@ -532,7 +534,8 @@ footer {
     display: flex;
     align-items: center;
     justify-content: flex-start;
-    gap: 16px;
+    flex-wrap: wrap;
+    gap: 8px 16px;
   }
   .row > .mobile-foot .stock { font-size: 11px; }
   .row > .mobile-foot .stock .led { width: 6px; height: 6px; }
@@ -948,7 +951,7 @@ footer {
     <div class="num-col head-wh">Одеса</div>
     <div class="num-col head-wh">Київ</div>
     <div class="num-col head-wh">Київ БН</div>
-    <div class="head-ds">Даташит</div>
+    <div class="head-ds">Документи</div>
   </div>
 </div>
 
@@ -993,6 +996,13 @@ footer {
 // ============================================================
 const API = 'https://react-pricelist.doskevich.workers.dev';      // fx_nbu
 const PRICE_API = 'https://price-api.doskevich.workers.dev';     // dealer_*
+// Інструкції для дилерів (з 15.12.2026) — у колонці «Документи» під даташитом, на мобілці — поруч із PDF.
+// Поки бекенд не віддає manual_url, прив'язка за моделлю в назві (той самий список — в index.html).
+const MANUAL_MODELS = [
+  [/AES1-5KEG1|AES-5KWH-?G1/i, '/livoltek-guide/'],   // Livoltek All-in-One: інвертор і акумулятор
+];
+const manualFor = (name, url) => url || (MANUAL_MODELS.find(([re]) => re.test(name || '')) || [])[1] || null;
+
 const CODE2NAME = { '840': 'USD', '978': 'EUR', '980': 'UAH' };
 
 let DATA = [];
@@ -1082,7 +1092,7 @@ function renderCatalog() {
   };
   const wattsForItem = it => extractWatts(it.name) || extractWatts(it.spec);
   const dsIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg>';
-  // Колонка «Даташит»: сторінка товару на самому react.ink — «Огляд», у тій самій вкладці;
+  // Колонка «Документи» — даташит: сторінка товару на самому react.ink — «Огляд», у тій самій вкладці;
   // усе інше (PDF, файл на Google Drive тощо) — «PDF» у новій вкладці, як було.
   const promoIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>';
   // Сторінка товару для кінцевого клієнта (zisvitlom.in.ua) — завжди в новій вкладці.
@@ -1090,6 +1100,11 @@ function renderCatalog() {
     ? `<a class="promo-link" href="${esc(u)}" target="_blank" rel="noopener">Промо для клієнта${promoIcon}</a>`
     : '';
 
+  // Інструкція для дилера — сторінка на react.ink, у тій самій вкладці, як «Огляд».
+  const manIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>';
+  const manLink = u => /^(https?:\/\/|\/(?!\/))/i.test(u)
+    ? `<a class="ds-link man-link" href="${esc(u)}">${manIcon}Інструкція</a>`
+    : '';
   const dsLink = u => {
     if (!/^(https?:\/\/|\/(?!\/))/i.test(u)) return '';   // лише http(s) або шлях сайту
     const page = /^(\/|https?:\/\/react\.ink\/)/i.test(u) && !/\.pdf([?#]|$)/i.test(u);
@@ -1125,9 +1140,8 @@ function renderCatalog() {
       const p2 = p2str != null ? `<span>${esc(p2str)}</span><span class="cur">${esc(cur)}</span>` : '—';
 
       const stockClass = it.stock === 'в наявності' ? '' : 'wait';
-      const dsCell = it.ds_url
-        ? dsLink(it.ds_url)
-        : '<span class="ds-link none">—</span>';
+      const docs = (it.ds_url ? dsLink(it.ds_url) : '') + (it.man_url ? manLink(it.man_url) : '');
+      const dsCell = docs || '<span class="ds-link none">—</span>';
 
       const row = document.createElement('div');
       row.className = head && ri > 0 ? 'row grp-start' : 'row';
@@ -1144,7 +1158,7 @@ function renderCatalog() {
         <div class="desktop-only wh${it.odessa ? '' : ' zero'}">${it.odessa || '—'}</div>
         <div class="desktop-only wh${it.kyiv ? '' : ' zero'}">${it.kyiv || '—'}</div>
         <div class="desktop-only wh${it.kyiv_bn ? '' : ' zero'}">${it.kyiv_bn || '—'}</div>
-        <div class="desktop-only">${dsCell}</div>
+        <div class="desktop-only docs">${dsCell}</div>
 
         <div class="mobile-prices mobile-meta">
           ${p2str != null ? `<div class="price-line"><span class="lbl">з ПДВ</span><span class="price">${p2}</span></div>` : ''}
@@ -1154,6 +1168,7 @@ function renderCatalog() {
         <div class="mobile-foot mobile-meta">
           <span class="stock ${stockClass}"><span class="led"></span>${esc(it.stock)}</span>
           ${it.ds_url ? dsLink(it.ds_url) : ''}
+          ${it.man_url ? manLink(it.man_url) : ''}
         </div>
         <div class="mobile-wh mobile-meta">Одеса ${it.odessa || '—'} · Київ ${it.kyiv || '—'} · Київ БН ${it.kyiv_bn || '—'}</div>
       `;
@@ -1187,6 +1202,7 @@ async function loadAll() {
           stock: it.stock || 'в наявності',
           ds_url: it.datasheet || null,
           promo_url: it.promo || null,
+          man_url: manualFor(it.name, it.manual_url),
           brand: String(it.brand || '').trim() || null,
           no_vat:   it.no_vat   != null ? { price: Number(it.no_vat),   currency_name: curName } : null,
           with_vat: it.with_vat != null ? { price: Number(it.with_vat), currency_name: curName } : null,
