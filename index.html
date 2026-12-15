@@ -211,7 +211,7 @@ main { padding: 0; }
   margin: 0 auto;
   padding: 14px 28px 12px;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 140px 140px 130px 110px;
+  grid-template-columns: minmax(0, 1fr) 140px 140px 53px 53px 110px;
   align-items: center;
   gap: 24px;
 }
@@ -225,6 +225,7 @@ main { padding: 0; }
 }
 .row-head .num-col { text-align: center; }
 .row-head .head-stock, .row-head .head-ds { text-align: left; }
+.row-head .head-stock.head-wh { text-align: center; }
 
 .category { margin-top: 48px; scroll-margin-top: 160px; border-top: 1px solid var(--line); padding-top: 20px; }
 .category:first-child { margin-top: 24px; border-top: none; padding-top: 0; }
@@ -260,7 +261,7 @@ main { padding: 0; }
 }
 .row-head .head-brand { display: none; }
 @media screen and (min-width: 1100px) {
-  .row-head-wrap .row-head, main .row { grid-template-columns: 104px minmax(0, 1fr) 140px 140px 130px 110px; }
+  .row-head-wrap .row-head, main .row { grid-template-columns: 104px minmax(0, 1fr) 140px 140px 53px 53px 110px; }
   .row-brand, .row-head .head-brand { display: block; }
   .brand-head { display: none; }
   .row.grp-start { margin-top: 14px; }
@@ -274,7 +275,7 @@ main { padding: 0; }
 
 .row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 140px 140px 130px 110px;
+  grid-template-columns: minmax(0, 1fr) 140px 140px 53px 53px 110px;
   align-items: center;
   gap: 24px;
   padding: 16px 4px;
@@ -323,6 +324,20 @@ main { padding: 0; }
 .stock .led { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); flex-shrink: 0; }
 .stock.wait { color: var(--accent-deep); }
 .stock.wait .led { background: var(--accent); }
+/* Наявність по містах (з 15.12.2026): кожне місто — своє постійне місце, щоб дилер шукав
+   своє місто поглядом, а не читав підпис. Десктоп — колонка на місто: ● є, ○ немає.
+   Мобілка — обидва міста завжди в тому самому порядку, відсутнє блідим. */
+.wh-cell { text-align: center; line-height: 0; }
+.wh-span { grid-column: span 2; text-align: center; }
+.wh-span .stock { width: auto; }
+.wh-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--ink-4); }
+.wh-dot.on { background: var(--ok); box-shadow: none; }
+.wh-pt { display: none; }
+.wh-pair { display: inline-flex; align-items: center; gap: 14px; }
+.wh { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 500; color: var(--ink-4); }
+.wh.on { color: var(--ink); }
+.wh .wh-dot { width: 6px; height: 6px; box-shadow: inset 0 0 0 1.2px var(--ink-4); }
+.wh .wh-dot.on { box-shadow: none; }
 
 .ds-link {
   font-family: var(--mono);
@@ -607,7 +622,7 @@ footer {
 
   .print-table-head {
     display: grid !important;
-    grid-template-columns: 9mm minmax(0, 1fr) 22mm 22mm 24mm !important;
+    grid-template-columns: 9mm minmax(0, 1fr) 22mm 22mm 15mm 15mm !important;
     gap: 0 !important;
     border: 0.75pt solid #000;
     background: #fff !important;
@@ -666,7 +681,7 @@ footer {
   /* рядки товарів */
   .row {
     display: grid !important;
-    grid-template-columns: 9mm minmax(0, 1fr) 22mm 22mm 24mm !important;
+    grid-template-columns: 9mm minmax(0, 1fr) 22mm 22mm 15mm 15mm !important;
     gap: 0 !important;
     padding: 0 !important;
     border-left: 0.75pt solid #000 !important;
@@ -691,6 +706,9 @@ footer {
   }
 
   .row .desktop-only { display: block !important; }
+  /* @media (max-width: 860px) — без «screen», тож на папері (A4 ≈ 720 px) теж діє і ставив
+     назву в колонку № (9 мм). Скидаємо мобільне розміщення назви. */
+  .row > .prod-name { grid-column: auto !important; grid-row: auto !important; }
 
   .prod-name {
     font-size: 9.5pt !important;
@@ -730,6 +748,9 @@ footer {
     border: none !important;
   }
   .stock .led { display: none !important; }
+  .wh-cell { line-height: normal !important; text-align: center !important; }
+  .wh-dot { display: none !important; }
+  .wh-pt { display: inline !important; font-size: 9pt; color: #000; }
 
   /* замикаюча лінія таблиці */
   main > .category:last-of-type .row:last-of-type {
@@ -802,7 +823,8 @@ footer {
     <div>Найменування</div>
     <div class="th-p">Без ПДВ, $</div>
     <div class="th-p">З ПДВ, $</div>
-    <div class="th-stock">Наявність</div>
+    <div class="th-stock">Одеса</div>
+    <div class="th-stock">Київ</div>
   </div>
 </div>
 
@@ -876,7 +898,8 @@ footer {
     <div>Назва</div>
     <div class="num-col head-p1">Ціна без ПДВ</div>
     <div class="num-col head-p2">Ціна з ПДВ</div>
-    <div class="head-stock">Наявність</div>
+    <div class="head-stock head-wh">Одеса</div>
+    <div class="head-stock head-wh">Київ</div>
     <div class="head-ds">Даташит</div>
   </div>
 </div>
@@ -942,6 +965,34 @@ const curSym = name => name === 'USD' ? '$' : (name === 'EUR' ? '€' : (name ||
 // без підпису; далі бренди в порядку першої появи (ручний sort_order адмінки), усередині групи порядок
 // не міняється. head = підпис бренду перед першою позицією групи — над кожною групою, навіть
 // коли бренд у категорії один або в бренду одна позиція. Назви позицій не чіпаємо.
+// Наявність по містах (з 15.12.2026): price_list_get віддає stock_cities — ['odesa', 'kyiv'],
+// де є вільний залишок (без кількостей). Нема поля (старий снапшот react-pricelist) — як раніше, текстом.
+const WH_CITIES = [
+  { code: 'odesa', name: 'Одеса', on: 'Є в Одесі', off: 'Немає в Одесі' },
+  { code: 'kyiv',  name: 'Київ',  on: 'Є в Києві', off: 'Немає в Києві' },
+];
+const hasCities = it => it.stock === 'в наявності' && Array.isArray(it.cities) && it.cities.length > 0;
+function stockDesktopHTML(it, stockClass) {
+  if (!hasCities(it)) return `<div class="desktop-only wh-span"><span class="stock ${stockClass}"><span class="led"></span>${esc(it.stock)}</span></div>`;
+  return WH_CITIES.map(c => {
+    const on = it.cities.includes(c.code);
+    const t = on ? c.on : c.off;
+    return `<div class="desktop-only wh-cell" title="${t}"><span class="wh-dot${on ? ' on' : ''}" role="img" aria-label="${t}"></span><span class="wh-pt">${on ? 'є' : '—'}</span></div>`;
+  }).join('');
+}
+function stockMobileHTML(it, stockClass) {
+  if (!hasCities(it)) return `<span class="stock ${stockClass}"><span class="led"></span>${esc(it.stock)}</span>`;
+  return '<span class="wh-pair">' + WH_CITIES.map(c => {
+    const on = it.cities.includes(c.code);
+    return `<span class="wh${on ? ' on' : ''}" title="${on ? c.on : c.off}"><span class="wh-dot${on ? ' on' : ''}"></span>${c.name}</span>`;
+  }).join('') + '</span>';
+}
+// PDF: кружків нема — «є» / «—» у колонках міст; «в дорозі» — на обидві колонки.
+function stockPdfCells(it) {
+  if (!hasCities(it)) return [{ text: it.stock || '', style: 'tdStock', alignment: 'center', colSpan: 2 }, {}];
+  return WH_CITIES.map(c => ({ text: it.cities.includes(c.code) ? 'є' : '—', style: 'tdStock', alignment: 'center' }));
+}
+
 function brandRows(items) {
   const none = [], groups = new Map();
   items.forEach(it => {
@@ -1064,7 +1115,7 @@ function renderCatalog() {
         </div>
         <div class="price desktop-only${p1str == null ? ' empty' : ''}">${p1}</div>
         <div class="price desktop-only${p2str == null ? ' empty' : ''}">${p2}</div>
-        <div class="desktop-only"><span class="stock ${stockClass}"><span class="led"></span>${esc(it.stock)}</span></div>
+        ${stockDesktopHTML(it, stockClass)}
         <div class="desktop-only">${dsCell}</div>
 
         <div class="mobile-prices mobile-meta">
@@ -1073,7 +1124,7 @@ function renderCatalog() {
           ${p1str == null && p2str == null ? `<div class="price-line empty"><span class="lbl">ціна</span><span class="price">—</span></div>` : ''}
         </div>
         <div class="mobile-foot mobile-meta">
-          <span class="stock ${stockClass}"><span class="led"></span>${esc(it.stock)}</span>
+          ${stockMobileHTML(it, stockClass)}
           ${it.ds_url ? dsLink(it.ds_url) : ''}
         </div>
       `;
@@ -1106,6 +1157,7 @@ async function loadAll() {
         name: it.display_name || it.nom1c_description || '',
         spec: it.display_spec || '',
         stock: it.stock || 'в наявності',
+        cities: Array.isArray(it.stock_cities) ? it.stock_cities : null,
         ds_url: it.datasheet_url || null,
         promo_url: it.promo_url || null,
         brand: String(it.brand || '').trim() || null,
@@ -1283,7 +1335,8 @@ function buildPdfDocDefinition() {
       { text: 'Назва', style: 'th' },
       { text: 'Без ПДВ', style: 'th', alignment: 'center' },
       { text: 'З ПДВ', style: 'th', alignment: 'center' },
-      { text: 'Наявність', style: 'th' },
+      { text: 'Одеса', style: 'th', alignment: 'center' },
+      { text: 'Київ', style: 'th', alignment: 'center' },
     ]];
     const bhRows = new Set();  // індекси перших рядків брендових груп у body
     brandRows(c.items).forEach(({ it, head }) => {
@@ -1303,7 +1356,7 @@ function buildPdfDocDefinition() {
         ] },
         { text: p1s, alignment: 'center', style: 'tdNum' },
         { text: p2s, alignment: 'center', style: 'tdNum' },
-        { text: it.stock || '', style: 'tdStock' },
+        ...stockPdfCells(it),
       ];
       // Підпис бренду — у першому рядку групи, над назвою: рядки не рвуться (dontBreakRows), тож
       // підпис не лишається сам унизу сторінки. Інші комірки — з невидимим рядком того ж стилю,
@@ -1312,7 +1365,9 @@ function buildPdfDocDefinition() {
         bhRows.add(body.length);
         row[0].stack.unshift({ text: head.toUpperCase(), style: 'brandHead', margin: [0, 0, 0, 3] });
         for (let k = 1; k < row.length; k++) {
-          row[k] = { stack: [{ text: '\u00a0', style: 'brandHead', margin: [0, 0, 0, 3] }, row[k]] };
+          if (!Object.keys(row[k]).length) continue;  // заглушка під colSpan («в дорозі» на дві колонки)
+          const { colSpan, ...cell } = row[k];
+          row[k] = { stack: [{ text: '\u00a0', style: 'brandHead', margin: [0, 0, 0, 3] }, cell], ...(colSpan ? { colSpan } : {}) };
         }
       }
       body.push(row);
@@ -1320,7 +1375,7 @@ function buildPdfDocDefinition() {
     content.push({
       // dontBreakRows — рядок (з підписом бренду) не рветься між сторінками;
       // keepWithHeaderRows — шапка таблиці не лишається внизу сторінки без жодної позиції.
-      table: { headerRows: 1, keepWithHeaderRows: 1, dontBreakRows: true, widths: ['*', 70, 70, 80], body },
+      table: { headerRows: 1, keepWithHeaderRows: 1, dontBreakRows: true, widths: ['*', 70, 70, 40, 40], body },
       layout: {
         hLineWidth: (i, node) => (i === 0 || i === 1 || i === node.table.body.length) ? 0.6 : 0.3,
         vLineWidth: () => 0,
