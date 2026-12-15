@@ -211,7 +211,7 @@ main { padding: 0; }
   margin: 0 auto;
   padding: 14px 28px 12px;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 140px 140px 53px 53px 110px;
+  grid-template-columns: minmax(0, 1fr) 140px 140px 53px 53px 72px 96px;
   align-items: center;
   gap: 24px;
 }
@@ -224,7 +224,7 @@ main { padding: 0; }
   white-space: nowrap;
 }
 .row-head .num-col { text-align: center; }
-.row-head .head-stock, .row-head .head-ds { text-align: left; }
+.row-head .head-stock, .row-head .head-ds, .row-head .head-man { text-align: left; }
 .row-head .head-stock.head-wh { text-align: center; }
 
 .category { margin-top: 48px; scroll-margin-top: 160px; border-top: 1px solid var(--line); padding-top: 20px; }
@@ -261,10 +261,17 @@ main { padding: 0; }
 }
 .row-head .head-brand { display: none; }
 @media screen and (min-width: 1100px) {
-  .row-head-wrap .row-head, main .row { grid-template-columns: 104px minmax(0, 1fr) 140px 140px 53px 53px 110px; }
+  .row-head-wrap .row-head, main .row { grid-template-columns: 104px minmax(0, 1fr) 140px 140px 53px 53px 72px 96px; }
   .row-brand, .row-head .head-brand { display: block; }
   .brand-head { display: none; }
   .row.grp-start { margin-top: 14px; }
+}
+/* Колонка «Інструкція» (з 15.12.2026): на вужчому десктопі ціни й проміжки тісніші, щоб назвам лишалось місце. */
+@media screen and (min-width: 861px) and (max-width: 1279px) {
+  .row-head-wrap .row-head, main .row { grid-template-columns: minmax(0, 1fr) 120px 120px 53px 53px 72px 96px; gap: 16px; }
+}
+@media screen and (min-width: 1100px) and (max-width: 1279px) {
+  .row-head-wrap .row-head, main .row { grid-template-columns: 104px minmax(0, 1fr) 120px 120px 53px 53px 72px 96px; }
 }
 .cat-head h2 {
   margin: 0;
@@ -275,7 +282,7 @@ main { padding: 0; }
 
 .row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 140px 140px 53px 53px 110px;
+  grid-template-columns: minmax(0, 1fr) 140px 140px 53px 53px 72px 96px;
   align-items: center;
   gap: 24px;
   padding: 16px 4px;
@@ -443,7 +450,7 @@ footer {
   .cat-head + .brand-head { padding-top: 2px; }
 
   .row-head { padding: 12px 32px; grid-template-columns: 1fr 96px; gap: 16px; }
-  .row-head .head-p1, .row-head .head-p2, .row-head .head-ds { display: none; }
+  .row-head .head-p1, .row-head .head-p2, .row-head .head-ds, .row-head .head-man { display: none; }
   .row-head .head-stock { display: none; }
   .row-head::after {
     content: 'Ціна';
@@ -525,7 +532,8 @@ footer {
     display: flex;
     align-items: center;
     justify-content: flex-start;
-    gap: 16px;
+    flex-wrap: wrap;
+    gap: 8px 16px;
   }
   .row > .mobile-foot .stock { font-size: 11px; }
   .row > .mobile-foot .stock .led { width: 6px; height: 6px; }
@@ -706,6 +714,7 @@ footer {
   }
 
   .row .desktop-only { display: block !important; }
+  .row .desktop-only.man-cell { display: none !important; }  /* «Інструкція» — лише на екрані */
   /* @media (max-width: 860px) — без «screen», тож на папері (A4 ≈ 720 px) теж діє і ставив
      назву в колонку № (9 мм). Скидаємо мобільне розміщення назви. */
   .row > .prod-name { grid-column: auto !important; grid-row: auto !important; }
@@ -901,6 +910,7 @@ footer {
     <div class="head-stock head-wh">Одеса</div>
     <div class="head-stock head-wh">Київ</div>
     <div class="head-ds">Даташит</div>
+    <div class="head-man">Інструкція</div>
   </div>
 </div>
 
@@ -944,6 +954,13 @@ footer {
 const API = 'https://react-pricelist.doskevich.workers.dev';
 const PT_NO_VAT   = '36084004-bfb6-11f0-86f2-107c6149f3d7'; // Гуртова ціна, без ПДВ
 const PT_WITH_VAT = '6a417c18-3eec-11f1-870a-107c6149f3d7'; // РЕ, Гуртова, з ПДВ, $
+
+// Колонка «Інструкція» (з 15.12.2026): сторінка-інструкція для дилера на react.ink.
+// Бекенд поля поки не віддає — коли з'явиться manual_url, підхопиться саме; до того прив'язка за товаром 1С.
+const MANUALS = {
+  '671adec8-d901-11f1-8fe8-000c29e3981c': '/livoltek-guide/', // Livoltek AES1-5KEG1 — інвертор (AIO)
+  '3abda5cc-d902-11f1-8fe8-000c29e3981c': '/livoltek-guide/', // Livoltek AES-5KWHG1 — акумулятор
+};
 
 let DATA = [];
 
@@ -1065,6 +1082,12 @@ function renderCatalog() {
     return `<a class="ds-link" href="${esc(u)}"${page ? '' : ' target="_blank" rel="noopener"'}>${dsIcon}${page ? 'Огляд' : 'PDF'}</a>`;
   };
 
+  // «Інструкція»: сторінка на react.ink — у тій самій вкладці, як «Огляд». Мобілка — у рядку поруч із PDF.
+  const manIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M10.5 8.2v4.6l3.8-2.3z"/><path d="M8 21h8"/></svg>';
+  const manLink = u => /^(https?:\/\/|\/(?!\/))/i.test(u)
+    ? `<a class="ds-link man-link" href="${esc(u)}">${manIcon}Інструкція</a>`
+    : '';
+
   const promoIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>';
   // Сторінка товару для кінцевого клієнта (zisvitlom.in.ua) — завжди в новій вкладці.
   const promoLink = u => /^https?:\/\//i.test(u)
@@ -1117,6 +1140,7 @@ function renderCatalog() {
         <div class="price desktop-only${p2str == null ? ' empty' : ''}">${p2}</div>
         ${stockDesktopHTML(it, stockClass)}
         <div class="desktop-only">${dsCell}</div>
+        <div class="desktop-only man-cell">${it.man_url ? manLink(it.man_url) : '<span class="ds-link none">—</span>'}</div>
 
         <div class="mobile-prices mobile-meta">
           ${p2str != null ? `<div class="price-line"><span class="lbl">з ПДВ</span><span class="price">${p2}</span></div>` : ''}
@@ -1126,6 +1150,7 @@ function renderCatalog() {
         <div class="mobile-foot mobile-meta">
           ${stockMobileHTML(it, stockClass)}
           ${it.ds_url ? dsLink(it.ds_url) : ''}
+          ${it.man_url ? manLink(it.man_url) : ''}
         </div>
       `;
       sec.appendChild(row);
@@ -1160,6 +1185,7 @@ async function loadAll() {
         cities: Array.isArray(it.stock_cities) ? it.stock_cities : null,
         ds_url: it.datasheet_url || null,
         promo_url: it.promo_url || null,
+        man_url: it.manual_url || MANUALS[it.nom1c_ref_key] || null,
         brand: String(it.brand || '').trim() || null,
         no_vat: it.no_vat,
         with_vat: it.with_vat,

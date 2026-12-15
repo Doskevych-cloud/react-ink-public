@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-8P7TF4SV17"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-8P7TF4SV17');
+</script>
+<title>Інструкції Livoltek для дилерів · React</title>
+<meta name="description" content="Анімовані інструкції для дилерів React: як додати клієнта і станцію в кабінеті Livoltek, налаштувати логер PSD300-WiNet та інвертор Livoltek All-in-One.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://react.ink/livoltek-guide/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://react.ink/livoltek-guide/">
+<meta property="og:site_name" content="React">
+<meta property="og:title" content="Інструкції Livoltek для дилерів">
+<meta property="og:description" content="Додати клієнта, створити станцію, налаштувати логер PSD300-WiNet та інвертор — покроково, з підказками">
+<meta property="og:image" content="https://react.ink/assets/livoltek/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#FBFAF6;--elev:#fff;--paper2:#F4F1EA;--ink:#17191D;--ink2:#5C6068;--ink3:#8B8F97;--line:#E5E0D6;--line2:#EFEBE2;--acc:#E2872E;--accd:#B5660F}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.05;margin:0;font-weight:700}
+.band{padding-block:clamp(22px,3.4vw,48px);padding-inline:max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button{font:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.topbar{border-bottom:1px solid var(--line);padding:18px max(4vw,16px)}
+.topbar .wrap{display:flex;align-items:center;gap:16px}
+.brand{display:flex;align-items:center;gap:16px;text-decoration:none}
+.brand img{display:block;height:32px;width:auto}
+.brand span{padding-left:16px;border-left:1px solid var(--line);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);white-space:nowrap}
+.tbr{margin-left:auto;display:inline-flex;align-items:center;height:34px;padding:0 16px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:13px;font-weight:600;white-space:nowrap}
+@media(max-width:480px){.brand span{display:none}}
+</style>
+<header class="topbar"><div class="wrap"><a class="brand" href="/" aria-label="React — прайс"><img src="data:image/webp;base64,UklGRr4JAABXRUJQVlA4WAoAAAAwAAAAjQAAPwAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZBTFBItQQAAAGghm3b2Ui7kzRTDDqeWdu2bdu2bXsH6362bdtre2dtu+Npk/tHsEiP9XccETEB+F9p2W4cJIsPAF/tMd72+eC4oIAiR9otsJ+mL80MDyByg6t9RItR+dgdMORap1TrkUlSgJBrHVZoFfX0jh07dp/J1GSWMxLDCxUtktt1J1J4/qJFczvvTAjJW7RofrdkZKu5R6FlfOMLFChQqHLSDZJM1gsqMefLfSkp/7zSM04wEVRi6he7UlLWv97RLU9ITJwUaZB/zEdbUlJ2fDa1iE1HqrDNT/LbpMTEJfUs0Bda97c+kod0YmYdzqJWufFLfbuBe96hdOpe+6HBDXJ/YR376J2p1M04MN0JQCz+n4+GGbMtg5GpJNM0ud/3qjT0nexi1wn9IpXG6jmS+4tonGu8NOl9NQhC3k05NDHHOhPTSKYDCF+dQbPK2Tqi5v1s3qmOtDSDprOSEPxlDgNB+L8KyV2A1OE2SW4ZVKax5zJJ5Y94AJ2zSVI5+cMXW7JNNbpBkv7j3399IIck06sHDV606A/NH4sXLZpXywITCxYsWKLlj9kkOR+I/ZMk34q0CWJQ8cMks1pLwCGSvDo9wmF3ltpqwrFNIZk6JcxhD+5zkaT6AyRZnquZ65BlWbz/qOpSmx0HVLhN8lgeaMVmGSQ/daO6StI7RoA2NMWo3GWS2eMEaJteJ+nNDWCWZpaE+17HrG8SIA8kyb8mj9Gde57k0dyYRFLdFgb9tkbjUkkelaEr9Bs7duzIPAFD9SaIgHOp5g4v58eHJDOXw1DINFiXRaqrcOeB4VYrG4CQV+9CamF8STJ9iolTBh/7SHVUYFGPrl+/P5vkhaICANdyzYWDB8xuzoUPSWYuMZK9Bs9lk2qCkd3lcrlsVvP1BYrvI8mPnQDk4ZpVhXKZjbZhMkllQ5hBExqMSyW5J0TPOTEhIWFxIaMFFrKP9pJMby4AqHiL5MG8AgDY644ZM2ZMIxl1SPJ6P7tO/D9G5S6TzBoka2ytbpBMLQ5gpkryK9k6yP2bSnK7C0D8epI5r8QJgL3pCZ/Pl95PhiOFpHpqRG4bXOW/Vo2Ct/pJ9fKYeFGI7HbcT6r/yQAGpZO83j9PbEyIRaQOl0kqkwDIPW+TTF8/v/+Yd8+pJHflB9BPIane3Pz5x98d89MIzbwk1dsbPvnkj6sKyewmAFDjDEne2Lr+r5EWQdinPpLX8gGIfCuHJDNuev0kebm9DMDxKe9Yx5nso3lPkCb8Cz91sxKtIpQ9TZLvABDy/JxDk1eHu6CN/tGUYgT3R+beDoNWLH/UapDXZJJMqw9AjFp9y0A52MYOXSFybZrRns4mEDL5htHtuaHQt5X5N8cKczwez9qqOohb5vF41o2CVi7+4lGFTP9rmFuCsVxkzSEfmfF7f4cjweOZE6kDW9SibTlkzp7k3DYYi/aKczwez+p299e9lXJF4C7aYsMF3E0xKkrCU4NlagT8Knnvq7/OBPpTfxa9r/YzwCsnq0oPEmcrSniAOF9OxP0dHhOgmxzTnCsl4oGwzA6F5NkSAh4Ii+0gyfMlBTwQuj/3k8qZsiIeDIVSe3z+ExVFPCgKZbYfqirhwVEsXlrCM0YBAFZQOCASAwAAMBMAnQEqjgBAAD4pEIdCIaEJzQNIDAFCWkA0xnI4vfVhAPz1WmAegB0mX7c+ka0QYAvWEGBKjv0jXZPXP3H9kD9gAQACKVy1Jo1i4IVuXXxmdd6mkBP8MV6+Stt/L4CquAFmk4MmocRWZX4JJfEy2+a5ks6zmAmGbRe3h68mqJzDVcoYRcRnvc3m989EG8WEOx8D70G6dPMgAcs7DhGLQclAAP7+0B9vxz+KaUkqZuHopS/WDnMH48G+P8syCLMbtdvYLM4BysCxnpJf+OW3T/Z24d2Swu9bwg784T/s7QZtr0CbPfJ19sHqLwyd9bmzTFddcNQdOJ2DX/WRX6PJgnWBoxFegyDWLPZxzvrJpqJ+1sIIONa1is3JZLzQ6jWE+xzsufA9+W3YvU2bvAHmZEmmgRTvmu68W51Plf8Yk+h+u2ZtgwxnPQo2cwMMZ1G3Hx+USOFxlT8I9VMqvrrAEYNtFaF0EXyCGOnFXqwJxKY6+vDpBMl7zdeqPXtG9JBmMCzXHbqxC8R2qDgTCpc+T3QumEhGG5qgE3rCs0XHrOCX2gusEs9DcRhAXCVIZMFrKAw2YuTa29sMiRABEp7wEQzBsQ7CUpH/Gp4XMfjsq54joikkDeA2ERL3KCoxJc+YRGdov9VXjeMkQUq5VGyKNSfUfi9JT7MzhXgks22sSJBdyAtOv9OTQUEx23iX+YFCP2c0a431z712qUO3M2coM6sijTBQSl2Z1uoaqAtvU+xfn+f331nSdhDv1YWq1861Y7oAE65hmu8Z3IkSJfoBnC8nw5sD5Lcvw4UhZJ1PdV/cXJtbehGMPdhUAs01yIUvUFmelNYTsR8lpLpHPJqKGnuKdCBentivp3qS1JAQwOUrocpLOxjc21dPSd9HdUmRYY92sbgiXPEcvlsAgwV0MW1h/zxS8/6s6/T1QGJKPmt+JpdZe7qfG88PjOuG25gXaJjIyF5vpId5sXORM14S7DUHgCj//iBh0GwOsBNG4Yi+WRMMhXIirYqe9faadEZAdxlbH7Opn1G2bdi3cvw3BgAA" alt="React" width="71" height="32"><span>швидка дистрибуція</span></a><span class="tbr">Для дилерів</span></div></header>
+
+<style>
+.hero h1{font-size:clamp(32px,4.6vw,52px);letter-spacing:-.015em;max-width:22ch}
+.lead{margin:14px 0 0;color:var(--ink2);max-width:66ch;font-size:17px}
+.lead b{color:var(--ink)}
+.player{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:28px;margin-top:26px;align-items:start}
+@media(max-width:920px){.player{grid-template-columns:minmax(0,1fr)}}
+.screen{background:var(--elev);border:1px solid var(--line);border-radius:18px;padding:10px;box-shadow:0 20px 50px rgba(23,25,29,.08)}
+.view{position:relative;width:100%;aspect-ratio:1000/620;overflow:hidden;border-radius:10px;background:#f0f2f5;cursor:pointer}
+.view.p::after{content:"Пауза";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(23,25,29,.9);color:#FBFAF6;padding:10px 22px;border-radius:999px;font-weight:600;z-index:30}
+.cap{display:flex;gap:14px;align-items:baseline;margin-top:16px;min-height:3.3em}
+@media(min-width:601px){body:not(.rm) .cap{position:absolute;width:1px;height:1px;min-height:0;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
+.who{flex:none;font-size:13px;color:var(--ink);background:var(--paper2);border:1px solid var(--line);border-radius:999px;padding:2px 11px;font-weight:600;white-space:nowrap}
+.who.i{background:var(--acc);border-color:var(--acc)}
+.cap p{margin:0;font-size:clamp(16px,1.6vw,19px);line-height:1.45}
+.ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.ctl button{display:inline-flex;align-items:center;gap:8px;min-height:44px;min-width:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--elev);cursor:pointer;font-size:15px;font-weight:500}
+.ctl button:hover{border-color:var(--ink3)}
+.ctl .main{background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:600;min-width:150px}
+.ctl svg{width:15px;height:15px;fill:currentColor;flex:none}
+.bar{display:flex;gap:4px;flex:1 1 180px;align-items:center}
+.bar i{flex:1;height:6px;border-radius:3px;background:var(--line2);position:relative;overflow:hidden}
+.bar b{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--acc)}
+.note{margin:12px 0 0;font-size:13px;color:var(--ink3)}
+.rail h2{font-size:14px;font-weight:600;color:var(--ink3);margin:0 0 6px}
+.rail ol{list-style:none;margin:0 0 16px;padding:0}
+.rail button{display:flex;gap:12px;align-items:center;width:100%;min-height:44px;padding:6px 8px;border:0;border-radius:12px;background:transparent;text-align:left;cursor:pointer;font-size:15px;color:var(--ink2)}
+.rail button:hover{background:var(--paper2)}
+.rail .n{flex:none;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);background:var(--elev);display:grid;place-items:center;font-size:13px;font-weight:600}
+.rail .on{color:var(--ink);background:var(--paper2);font-weight:600}
+.rail .on .n{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.rail .done .n{border-color:var(--acc);color:var(--accd)}
+.secs{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.secs button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--elev);cursor:pointer;font-size:15px;font-weight:500;color:var(--ink2)}
+.secs button:hover{border-color:var(--ink3);color:var(--ink)}
+.secs button[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:600}
+.slead{margin:14px 0 0;color:var(--ink2);max-width:72ch;font-size:17px}
+.slead b{color:var(--ink)}
+.sx[hidden],.rs[hidden]{display:none!important}
+.rs{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:0 20px}
+
+#stage{position:absolute;left:0;top:0;width:1000px;height:620px;transform-origin:0 0;font:13px/1.4 Inter,Arial,sans-serif;color:#303133;background:#f0f2f5;cursor:default;text-align:left}
+#stage *{box-sizing:border-box}
+.chr{position:absolute;left:0;top:0;right:0;height:30px;background:#e3e7ed;display:flex;align-items:center;gap:12px;padding:0 12px;border-bottom:1px solid #d3d9e2;z-index:5}
+.chr i{width:10px;height:10px;border-radius:50%;background:#c4cad4;display:inline-block;margin-right:5px}
+.url{flex:1;height:20px;border-radius:10px;background:#fff;color:#5b6472;font-size:11.5px;line-height:20px;padding:0 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#page{position:absolute;left:0;top:30px;width:1000px;height:590px;overflow:hidden;background:#f0f2f5}
+#cur{position:absolute;left:0;top:0;z-index:20;transition:transform .7s cubic-bezier(.45,.05,.25,1);pointer-events:none}
+#rip{position:absolute;width:36px;height:36px;border-radius:50%;border:3px solid #ff5c8a;opacity:0;z-index:19;pointer-events:none}
+#rip.go{animation:rip .5s ease-out}
+@keyframes rip{0%{opacity:.95;transform:scale(.3)}100%{opacity:0;transform:scale(1.5)}}
+#hl{position:absolute;display:none;border:3px solid #ff5c8a;border-radius:8px;z-index:18;pointer-events:none}
+#tip{position:absolute;left:0;top:0;z-index:17;max-width:420px;background:#0a2540;color:#fff;font:600 21px/1.3 Inter,Arial,sans-serif;padding:12px 16px;border-radius:12px;box-shadow:0 10px 26px rgba(10,37,64,.3);opacity:0;pointer-events:none}
+#tip.on{opacity:1;animation:tin .25s ease-out}
+@keyframes tin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+#tip::after{content:"";position:absolute;width:14px;height:14px;background:#0a2540;transform:rotate(45deg)}
+#tip.b::after{top:-6px;left:var(--ax,30px);margin-left:-7px}
+#tip.a::after{bottom:-6px;left:var(--ax,30px);margin-left:-7px}
+#tip.l::after{right:-6px;top:50%;margin-top:-7px}
+#tip.r::after{left:-6px;top:50%;margin-top:-7px}
+#tip.c::after{display:none}
+#tip em{font-style:normal;color:#8fd3ff}
+#ban{position:absolute;left:14px;bottom:14px;z-index:16;display:flex;align-items:center;gap:10px;background:rgba(10,37,64,.92);color:#fff;border-radius:999px;padding:6px 16px 6px 6px;font:600 16px/1.2 Inter,Arial,sans-serif;pointer-events:none;white-space:nowrap}
+#banR{background:#8fd3ff;color:#0a2540;border-radius:999px;padding:4px 12px;font-size:14px}
+#ban.i #banR{background:#ff5c8a}
+.hdr{height:46px;background:#fff;display:flex;align-items:center;gap:20px;padding:0 18px;border-bottom:1px solid #e4e7ed;position:relative;z-index:3}
+.logo{font:700 18px/1 "Inter Tight",Inter,sans-serif;letter-spacing:.14em;color:#2f6fdf}
+.nav{display:flex;gap:2px;font-size:12.5px}
+.nav span{padding:5px 9px;border-radius:4px;white-space:nowrap}
+.nav .on,.nav .hv{background:#3a7be0;color:#fff}
+.me{margin-left:auto;display:flex;gap:12px;align-items:center;font-size:12.5px;white-space:nowrap}
+.me b{width:22px;height:22px;border-radius:50%;background:#3a7be0;display:inline-block}
+.menu{position:absolute;background:#fff;border-radius:4px;box-shadow:0 6px 18px rgba(0,0,0,.14);padding:6px 0;font-size:12.5px;z-index:8;display:none;min-width:150px}
+.menu div{padding:8px 16px;white-space:nowrap;color:#606266}
+.menu .hv{background:#f2f4f7;color:#303133}
+.show{display:block!important}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:30px;padding:0 14px;border-radius:4px;background:#3a7be0;color:#fff;font-size:12.5px;white-space:nowrap}
+.btn.gh{background:#f2f4f7;color:#303133;border:1px solid #e4e7ed}
+.btn.press{background:#2a5fb8}
+.fld{position:relative}
+.fld label{display:block;font-size:12px;margin-bottom:5px;white-space:nowrap}
+.fld label i{color:#f56c6c;font-style:normal;margin-right:3px}
+.inp{position:relative;height:30px;border:1px solid #dcdfe6;border-radius:4px;background:#fff;padding:0 10px;display:flex;align-items:center;font-size:12.5px;white-space:nowrap;overflow:hidden}
+.inp.ro{background:#f5f7fa;color:#606266}
+.inp .ph{color:#b4b8bf}
+.inp.foc{border-color:#3a7be0;box-shadow:0 0 0 2px rgba(58,123,224,.15)}
+.inp.sel{padding-right:26px}
+.inp.sel::after{content:"";position:absolute;right:11px;top:10px;width:6px;height:6px;border-right:1.5px solid #b4b8bf;border-bottom:1.5px solid #b4b8bf;transform:rotate(45deg)}
+.inp.ta{height:54px;align-items:flex-start;padding-top:7px}
+.caret{display:inline-block;width:1px;height:15px;background:#303133;margin-left:1px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.lg{display:grid;grid-template-columns:600px 400px;height:590px}
+.art{width:600px;height:590px;display:block}
+.lc{background:#fff;padding:70px 44px 0}
+.lc .logo{display:block;text-align:center;font-size:26px;margin-bottom:40px}
+.lt{display:flex;gap:24px;font-size:14px;margin-bottom:18px}
+.lt span{padding-bottom:5px;border-bottom:2px solid transparent;font-weight:600}
+.lt .on{color:#3a7be0;border-color:#3a7be0}
+.lc .inp{height:36px;margin-bottom:14px}
+.lc .btn{display:flex;height:36px;margin-top:16px}
+.reg{margin-top:14px;font-size:12px;text-align:right;color:#606266}
+.reg a{color:#3a7be0}
+.home{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:12px 18px}
+.home .card{margin:0;height:150px}
+.home .wide{grid-column:span 2;height:200px}
+.home .card:nth-child(4){height:200px}
+.home h4{margin:0 0 12px;font-size:13px}
+.ph2{height:12px;border-radius:6px;background:#eef1f6;margin:10px 0}
+.crumb{font-size:12px;color:#606266;padding:10px 18px 0}
+.tabs2{display:flex;gap:24px;padding:10px 18px 0;font-size:14px;font-weight:600}
+.tabs2 span{padding-bottom:6px;border-bottom:2px solid transparent}
+.tabs2 .on{color:#3a7be0;border-color:#3a7be0}
+.card{background:#fff;border-radius:6px;margin:10px 18px 0;padding:12px 14px}
+.flt{display:flex;gap:14px;align-items:flex-end}
+.flt .fld{width:165px}
+.orgbar{display:flex;gap:18px;align-items:center;margin-top:12px;font-size:12.5px}
+.org{display:grid;grid-template-columns:190px minmax(0,1fr);gap:12px;margin:10px 18px 0}
+.org .card{margin:0}
+.tree{background:#fff;border-radius:6px;padding:12px;font-size:12px}
+.tb{width:100%;border-collapse:collapse;font-size:11.5px;margin-top:10px}
+.tb th{background:#f5f7fa;text-align:left;font-weight:600;padding:8px 6px;color:#606266;white-space:nowrap}
+.tb td{padding:9px 6px;border-bottom:1px solid #ebeef5;white-space:nowrap}
+.tb tr.new td{background:#fff6f9;animation:hi 1.8s ease-out}
+@keyframes hi{0%{background:#ffd3e1}100%{background:#fff6f9}}
+.lk{color:#3a7be0}
+.mask{position:absolute;inset:0;background:rgba(0,0,0,.45);z-index:6}
+.dlg{position:absolute;left:290px;top:58px;width:420px;background:#fff;border-radius:6px;z-index:7;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;font-size:15px;font-weight:600;border-bottom:1px solid #f0f0f0}
+.dg{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;padding:16px 18px}
+.dg .full{grid-column:1/-1}
+.df{display:flex;justify-content:flex-end;gap:8px;padding:12px 18px;border-top:1px solid #f0f0f0}
+.dd{position:absolute;left:0;right:0;top:100%;margin-top:4px;background:#fff;border:1px solid #e4e7ed;border-radius:4px;box-shadow:0 6px 16px rgba(0,0,0,.12);display:none;z-index:9}
+.dd div{padding:8px 12px;font-size:12.5px}
+.dd .hv{background:#f5f7fa;color:#3a7be0}
+.ml{display:grid;grid-template-columns:160px 320px minmax(0,1fr);height:590px;background:#fff}
+.side{background:#f6f8fb;padding:14px 10px;font-size:12.5px}
+.side div{padding:7px 12px;border-radius:14px}
+.side .on{background:#dbe7fb;font-weight:600}
+.list{border-right:1px solid #e9ecf1}
+.mi{padding:11px 14px;border-bottom:1px solid #eef0f4;font-size:12px}
+.mi b{display:block;font-size:12.5px;font-weight:500}
+.mi .s{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#4b5260}
+.mi .t{float:right;color:#8a909a;font-size:11px}
+.mi.unr b,.mi.unr .s{font-weight:700;color:#202124}
+.mi.sel{background:#eaf1fd}
+.rd{padding:22px 26px;font-size:12.5px;line-height:1.6}
+.rd h3{font:600 16px/1.35 Inter,Arial,sans-serif;margin:0 0 10px}
+.from{color:#5b6472;margin-bottom:14px}
+.rd a{color:#1a62d6;text-decoration:underline;word-break:break-all;display:inline-block}
+.empty{display:grid;place-items:center;height:100%;color:#9aa1ab}
+.rg{position:relative;background:#fff;height:590px;overflow:hidden}
+.rg .top{height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;border-bottom:1px solid #eceff3;font-size:12.5px}
+.rg .in{padding:6px 64px}
+.ttl{display:flex;align-items:center;gap:12px;font-size:19px;font-weight:600;color:#3c4350}
+.rg h5{margin:8px 0 7px;font-size:14px;color:#4b5260;border-bottom:1.5px solid #3a7be0;padding-bottom:6px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px 18px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px}
+.act{display:flex;justify-content:center;gap:10px;margin-top:12px}
+.okc{position:absolute;left:50%;top:50%;width:90px;height:90px;margin:-45px 0 0 -45px;border-radius:50%;background:#67c23a;display:none;place-items:center;z-index:9;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.okc.show{display:grid!important;animation:pop .35s ease-out}
+@keyframes pop{0%{transform:scale(.4);opacity:0}100%{transform:scale(1);opacity:1}}
+.cred{display:inline-block;background:#f5f7fa;border:1px solid #e4e7ed;border-radius:4px;padding:8px 12px;margin:4px 0;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px}
+.tag2{display:inline-block;background:#d9ecff;color:#3a7be0;border-radius:3px;padding:1px 8px;font-size:11px}
+.drw{position:absolute;top:0;right:0;bottom:0;width:640px;background:#fff;z-index:7;box-shadow:-8px 0 24px rgba(0,0,0,.15)}
+.drw .dh{height:46px}
+.dsc{position:absolute;left:0;right:0;top:46px;bottom:52px;overflow:hidden}
+.dsi{padding:6px 20px;transition:transform .5s ease}
+.dft{position:absolute;left:0;right:0;bottom:0;height:52px;display:flex;justify-content:flex-end;align-items:center;gap:8px;padding:0 18px;border-top:1px solid #f0f0f0}
+.sh{font-size:14px;font-weight:600;margin:10px 0 8px}
+.row1{display:flex;gap:12px;align-items:flex-end}
+.perm{margin-top:10px;font-size:12px}
+.perm label{display:block;margin-bottom:6px}
+.perm label i{color:#f56c6c;font-style:normal;margin-right:3px}
+.rad{display:inline-flex;align-items:center;gap:6px;margin-right:18px}
+.rad i{width:14px;height:14px;border-radius:50%;border:1px solid #c0c4cc;display:inline-block}
+.rad.on{color:#3a7be0}
+.rad.on i{border:4px solid #3a7be0}
+.unit{margin-left:auto;color:#b4b8bf}
+.ttabs{display:flex;gap:18px;margin-top:12px;border-bottom:1px solid #e4e7ed;font-size:13px;font-weight:600}
+.ttabs span{padding-bottom:6px}
+.ttabs .on{color:#3a7be0;border-bottom:2px solid #3a7be0}
+.sw{display:inline-flex;align-items:center;gap:8px;margin-top:10px;color:#3a7be0;font-size:12px}
+.sw b{width:32px;height:18px;border-radius:9px;background:#3a7be0;position:relative}
+.sw b::after{content:"";position:absolute;right:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#fff}
+.sw.off{color:#606266}
+.sw.off b{background:#dcdfe6}
+.sw.off b::after{right:auto;left:2px}
+.casc{position:absolute;left:0;top:100%;margin-top:4px;display:none;background:#fff;border:1px solid #e4e7ed;border-radius:4px;box-shadow:0 6px 16px rgba(0,0,0,.12);z-index:9}
+.casc.show{display:flex!important}
+.cc{min-width:180px;padding:6px 0;font-size:12px}
+.cc+.cc{border-left:1px solid #eef0f4}
+.cc div{padding:7px 12px;white-space:nowrap;display:flex;align-items:center;gap:7px}
+.cc .rd{width:12px;height:12px;border-radius:50%;border:1px solid #c0c4cc;display:inline-block;padding:0}
+.cc .hv{background:#f5f7fa;color:#3a7be0}
+.wrap2{display:none}
+.mask2{position:absolute;inset:0;background:rgba(0,0,0,.35);z-index:10}
+.mdl{position:absolute;background:#fff;border-radius:6px;z-index:11;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.note2{font-size:11.5px;color:#606266;margin:0 18px 10px}
+.mapb{position:relative;height:330px;margin:12px 16px 16px;overflow:hidden;border-radius:4px}
+.mapb svg{display:block}
+.mapb .mq{position:absolute;left:12px;top:10px;width:300px;z-index:2}
+.mapb .dd{left:12px;right:auto;width:330px;top:44px}
+.pin{position:absolute;left:300px;top:118px;width:26px;height:34px;display:none;z-index:2}
+.mbar{position:absolute;left:60px;right:120px;bottom:12px;height:30px;border-radius:15px;background:#fff;font-size:12px;display:none;align-items:center;padding:0 14px;z-index:2;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.mbar.show{display:flex!important}
+.mapb .btn{position:absolute;right:12px;bottom:12px;z-index:2}
+.warn{color:#e6782b;font-size:11.5px;margin:4px 0 12px}
+.tiles{display:flex;gap:10px}
+.tile{width:90px;height:72px;border:1px solid #ebeef5;border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:11px;color:#303133}
+.tile.on{border-color:#3a7be0;color:#3a7be0;background:#f4f8ff}
+.toast{position:absolute;left:50%;top:14px;transform:translateX(-50%);display:none;background:#f0f9eb;border:1px solid #e1f3d8;color:#529b2e;padding:9px 18px;border-radius:4px;z-index:15;font-size:13px}
+.tag2.on{background:#e1f3d8;color:#529b2e}
+#stage.app .chr{display:none}
+#stage.app #page{top:0;height:620px;background:linear-gradient(160deg,#eef2f7 0%,#dbe3ee 100%)}
+.desk{position:relative;width:1000px;height:620px}
+.invcap{position:absolute;left:50px;top:62px;width:190px;text-align:center;font:600 12.5px/1.2 Inter,Arial,sans-serif;color:#5b6472}
+.inv{position:absolute;left:50px;top:90px;width:190px;height:410px;border-radius:16px;background:linear-gradient(90deg,#fbfbf9 0%,#efeeea 70%,#e5e3de 100%);box-shadow:0 16px 34px rgba(20,40,70,.2),inset 0 0 0 1px #dedcd6}
+.inv .lab{position:absolute;left:18px;top:40px;font:600 21px/1 "Inter Tight",Inter,sans-serif;letter-spacing:.08em;color:#6b717a}
+.inv .seam{position:absolute;left:0;right:0;top:318px;height:1px;background:#d9d7d1}
+.leds{position:absolute;left:98px;top:150px}
+.led{display:flex;align-items:center;gap:7px;height:13px;margin-bottom:4px;font:700 9.5px/1 Inter,Arial,sans-serif;color:#2b2f36}
+.led b,.sb5 b{display:block;width:22px;height:5px;border-radius:3px;background:#40454d}
+.led b.g,.sb5 b.g{background:#5fe382;box-shadow:0 0 7px rgba(95,227,130,.9)}
+.soc{display:flex;align-items:center;gap:7px;margin-top:14px;font:700 9.5px/1 Inter,Arial,sans-serif;color:#2b2f36}
+.sb5{display:flex;flex-direction:column;gap:4px}
+.stick{position:absolute;left:176px;top:496px;width:16px;height:52px;border-radius:4px;background:linear-gradient(90deg,#3a4656,#283240)}
+.stick::before{content:"";position:absolute;left:4px;top:8px;width:8px;height:3px;border-radius:2px;background:#5fe382}
+.stl{position:absolute;left:200px;top:514px;font:600 12px/1.2 Inter,Arial,sans-serif;color:#5b6472;white-space:nowrap}
+.phone{position:absolute;left:640px;top:10px;width:290px;height:600px;border-radius:40px;background:#1b2230;padding:9px;box-shadow:0 22px 44px rgba(20,40,70,.3)}
+.pscr{position:relative;width:272px;height:582px;border-radius:32px;overflow:hidden;background:#eef2f8;font:12px/1.35 Inter,Arial,sans-serif;color:#1f2733}
+.sbar{height:28px;display:flex;align-items:center;justify-content:space-between;padding:4px 22px 0;font:600 11px/1 Inter,Arial,sans-serif}
+.sbar span{display:flex;align-items:center;gap:4px}
+.sbar svg{width:13px;height:13px}
+.ah{position:relative;height:40px;display:flex;align-items:center;justify-content:center;font:600 14.5px/1 Inter,Arial,sans-serif}
+.ah .bk{position:absolute;left:12px;top:6px;width:28px;height:28px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:17px;line-height:1;color:#333}
+.ah.al{justify-content:flex-start;padding-left:48px}
+.ah.al .bk{background:transparent}
+.arow{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:9px;margin:7px 12px;padding:0 12px;height:40px;font-size:12.5px}
+.arow::after{content:"›";color:#9aa3b0;font-size:18px;line-height:1}
+.arow.press,.tilea.press,.wi.press,.co.press,.ddp div.press,.adf .press,.alink.press{background:#e2ebfb}
+.asec{font-size:11.5px;color:#6b7380;margin:12px 14px 6px}
+.tiles2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 12px}
+.tilea{background:#fff;border-radius:10px;height:84px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;font-size:11.5px}
+.tilea svg{width:30px;height:30px}
+.tilea .wc{color:#2f72e4;display:flex}
+.abtn{display:flex;align-items:center;justify-content:center;height:40px;border-radius:10px;background:#2f72e4;color:#fff;font-weight:600;font-size:13px;margin:14px 14px 0;white-space:nowrap}
+.abtn.bot{position:absolute;left:0;right:0;bottom:22px;margin:0 14px}
+.abtn.press{background:#1d56bb}
+.inp.ain{height:40px;border-radius:9px;border-color:#e1e6ee;padding:0 10px;gap:8px;font-size:12px;margin-top:10px}
+.ain svg{width:15px;height:15px;flex:none;color:#8a93a1}
+.ain .x{margin-left:auto;color:#8a93a1}
+.alhead{position:relative;height:118px;display:grid;place-items:center;background:linear-gradient(180deg,#cddffa,#eef2f8)}
+.alhead .lg2{font:600 24px/1 "Inter Tight",Inter,sans-serif;letter-spacing:.12em;color:#1f2a3a}
+.alhead small{position:absolute;right:16px;top:6px;font-size:10.5px;color:#4b5563}
+.albody{position:relative;height:436px;background:#fff;border-radius:18px 18px 0 0;padding:14px 16px 0}
+.alt{display:flex;justify-content:space-around;font-size:12.5px;margin-bottom:4px}
+.alt span{padding-bottom:6px;border-bottom:2px solid transparent}
+.alt .on{color:#2f72e4;border-color:#2f72e4;font-weight:600}
+.albody .inp.ain{background:#f6f8fb}
+.alrow{display:flex;justify-content:space-between;font-size:11px;color:#4b5563;margin-top:12px}
+.albody .abtn{margin:16px 0 0}
+.alrow2{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;margin-top:12px}
+.alink{color:#2f72e4;font-weight:600;padding:5px 6px;border-radius:6px}
+.alfoot{position:absolute;left:0;right:0;bottom:24px;text-align:center;font-size:10.5px;color:#6b7380}
+.alfoot a{color:#2f72e4}
+.wrow{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:12px;margin:6px 12px;padding:0 14px;height:44px;font-size:13px;font-weight:600}
+.tgl{width:34px;height:20px;border-radius:10px;background:#2f72e4;position:relative}
+.tgl::after{content:"";position:absolute;right:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff}
+.wl{background:#fff;border-radius:12px;margin:0 12px;overflow:hidden}
+.wi{display:flex;justify-content:space-between;align-items:center;padding:9px 14px;border-bottom:1px solid #eef0f4}
+.wi:last-child{border-bottom:0}
+.wi b{display:block;font-size:12.5px;font-weight:600}
+.wi small{display:block;font-size:10.5px;color:#7a828f;margin-top:2px}
+.wi svg{width:16px;height:16px;color:#4b5563;flex:none}
+.wi.cn b,.wi.cn small{color:#2f72e4}
+.ov{position:absolute;inset:0;display:none;z-index:3}
+.amk{position:absolute;inset:0;background:rgba(0,0,0,.35)}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:18px 18px 0 0;padding:16px 16px 26px}
+.sheet>b{display:block;font-size:13.5px;margin-bottom:4px}
+.shb{display:flex;justify-content:flex-end;gap:16px;align-items:center;margin-top:14px;font-size:12.5px;color:#4b5563}
+.shb .abtn{margin:0;height:34px;padding:0 18px}
+.co{padding:10px 4px;border-bottom:1px solid #eef0f4;font-size:12.5px}
+.co:last-child{border-bottom:0}
+.pf{position:relative;height:236px;margin:4px 12px 0;background:#fff;border-radius:12px}
+.pf svg.pfl{position:absolute;left:0;top:0;width:248px;height:236px}
+.pfln{fill:none;stroke:#cdd8ea;stroke-width:2}
+.pfln.fl{stroke:#2f72e4;stroke-dasharray:3 5;animation:dash .9s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-16}}
+.pfn{position:absolute;width:86px;text-align:center;font-size:10.5px;line-height:1.25;color:#4b5563}
+.pfn i{display:grid;place-items:center;width:38px;height:38px;margin:0 auto 4px;border-radius:50%;background:#eef3fb}
+.pfn i svg{width:21px;height:21px}
+.pfn b{display:block;color:#1f2733;font-size:11.5px}
+.pfinv{position:absolute;left:106px;top:78px;width:36px;height:76px;border-radius:6px;background:linear-gradient(180deg,#3b7ff0,#1b4fb0)}
+.pfinv i{position:absolute;left:9px;top:12px;width:18px;height:6px;border-radius:2px;background:#bfe0ff}
+.pfs{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10.5px;color:#6b7380;margin:6px 0 2px}
+.pfs b{color:#2f72e4;font-size:12px}
+.pfs .ok{color:#3aa45c}
+.srv{background:#fff;border-radius:12px;margin:4px 12px;padding:12px;font-size:11.5px;line-height:1.4}
+.sv1{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-radius:6px}
+.sv1 b{font-weight:600;color:#1f2733;white-space:nowrap}
+.sv1.press{background:#e2ebfb}
+.svl{margin-top:8px;color:#4b5563}
+.svd{position:relative;display:flex;justify-content:space-between;align-items:center;height:36px;border-bottom:1px solid #e5e8ee;font-size:12.5px;font-weight:600;color:#1f2733}
+.svd.press{background:#e2ebfb}
+.svd>i{font-style:normal;color:#8a93a1}
+.ddp{position:absolute;left:-6px;right:-6px;top:100%;margin-top:4px;background:#fff;border-radius:10px;box-shadow:0 8px 22px rgba(0,0,0,.18);display:none;z-index:2;overflow:hidden;font-weight:400}
+.ddp div{padding:8px 12px;border-bottom:1px solid #eef0f4}
+.ddp b{display:block;font-size:12px}
+.ddp small{display:block;color:#7a828f;font-size:10.5px}
+.svdesc{margin-top:8px;color:#4b5563}
+.svwarn{display:none;margin-top:8px;color:#e5484d}
+.svnote{margin-top:10px;color:#8a93a1;font-size:10.5px}
+.adlg{position:absolute;left:22px;right:22px;top:190px;background:#fff;border-radius:14px;text-align:center;padding:16px 14px 0}
+.adlg>b{font-size:14px}
+.adlg p{margin:8px 0 12px;font-size:11.5px;color:#4b5563;line-height:1.45}
+.adf{display:flex;border-top:1px solid #eef0f4;margin:0 -14px}
+.adf span{flex:1;height:42px;display:grid;place-items:center;font-size:12.5px;border-radius:0 0 14px 14px}
+.adf span+span{border-left:1px solid #eef0f4;color:#2f72e4;font-weight:600}
+.wsel{padding:4px 14px 0}
+.wsel h6,.cap2 h6{margin:0;font-size:12.5px;line-height:1.35}
+.wsel small,.cap2 small{display:block;color:#7a828f;font-size:10.5px;margin-top:5px;line-height:1.4}
+.wsel .acard{background:#fff;border-radius:12px;padding:10px 10px 12px;margin-top:10px}
+.wsel .acard small{margin:0}
+.wsel .lk2{color:#2f72e4;margin-top:8px}
+.wsel .abtn{margin:18px 0 0}
+.cap2{background:#fff;border-radius:12px;margin:4px 12px;padding:12px;font-size:11.5px;line-height:1.45}
+.cap2 .bl{color:#2f72e4}
+.mini{margin:12px 4px;border:1px solid #eef0f4;border-radius:10px;overflow:hidden}
+.mini .wi{padding:7px 10px}
+.dn{position:relative;height:110px;margin:26px 8px 0}
+.dn svg{display:block;width:256px;height:110px}
+.dnl{fill:none;stroke:#8fb4ee;stroke-width:2;stroke-dasharray:4 4}
+.dn.run .dnl{animation:dash .8s linear infinite}
+.dn.ok .dnl{stroke:#3aa45c;stroke-dasharray:none;animation:none}
+.dnck{opacity:0;transition:opacity .3s}
+.dn.ok .dnck{opacity:1}
+.dnok{display:none;text-align:center;color:#3aa45c;font-weight:600;font-size:13px;margin-top:4px}
+#tip{background:#17191D;color:#FBFAF6;font-family:"Schibsted Grotesk",Inter,Arial,sans-serif;box-shadow:0 10px 26px rgba(23,25,29,.28)}
+#tip::after{background:#17191D}
+#tip em{color:#E2872E}
+body.cam #ban{display:none}
+body.cam #tip{font-size:18px;padding:10px 13px}
+@media(max-width:600px){.screen{padding:5px;border-radius:14px}.view{border-radius:9px}}
+#ban{background:rgba(23,25,29,.92);font-family:"Schibsted Grotesk",Inter,Arial,sans-serif}
+#banR{background:#FBFAF6;color:#17191D}
+#ban.i #banR{background:#E2872E;color:#17191D}
+#rip,#hl{border-color:#E2872E}
+#stage.app #page{background:linear-gradient(160deg,#F4F1EA 0%,#E6E0D3 100%)}
+.invcap,.stl{color:#5C6068}
+.invsvg{position:absolute;left:24px;top:62px;width:270px;height:510px;overflow:visible}
+.invcap{left:94px;top:50px;width:180px}
+#rv{position:absolute;left:649px;top:19px;width:272px;height:582px;border-radius:32px;object-fit:contain;background:#000;display:none;z-index:2;pointer-events:none}
+#rv.on{display:block}
+#spd{position:absolute;left:858px;top:66px;z-index:3;display:none;padding:3px 10px;border-radius:999px;background:#E2872E;color:#17191D;font:700 13px/1.2 "Schibsted Grotesk",Inter,Arial,sans-serif}
+#spd.on{display:block}
+.va{position:absolute}
+.shot{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;background:#000;border-radius:32px;z-index:1}
+.sinp{position:absolute;display:none;z-index:3;background:#2b2c2e;color:#e8e8e8;font:500 12.5px Inter,Arial,sans-serif;padding-left:3px}
+.sinp.on{display:block}
+.holdr{position:absolute;width:48px;height:48px;border-radius:50%;background:conic-gradient(#E2872E var(--p,0deg),rgba(226,135,46,.25) 0);-webkit-mask:radial-gradient(circle,transparent 15px,#000 16px);mask:radial-gradient(circle,transparent 15px,#000 16px);z-index:19;pointer-events:none}
+</style>
+<main class="band hero"><div class="wrap">
+<h1>Інструкції Livoltek для дилерів</h1>
+<p class="lead">Чотири анімації з підказками прямо в кадрі: додати клієнта, створити йому станцію, налаштувати логер PSD300-WiNet та інвертор. Анімація програється сама. Щоб поставити її на паузу, натисніть на екран.</p>
+<div class="secs" role="tablist" aria-label="Розділи">
+ <button type="button" role="tab" data-sec="client" aria-selected="true">1. Додати клієнта</button>
+ <button type="button" role="tab" data-sec="site" aria-selected="false">2. Додати станцію</button>
+ <button type="button" role="tab" data-sec="logger" aria-selected="false">3. Логер PSD300-WiNet</button>
+ <button type="button" role="tab" data-sec="inverter" aria-selected="false">4. Налаштування інвертора</button>
+</div>
+<p class="slead sx" data-sec="client">Створіть клієнту акаунт (End-user) у своєму кабінеті Livoltek. Логін і початковий пароль Livoltek надішле клієнту на пошту.</p>
+<p class="slead sx" data-sec="site" hidden>Створіть станцію для клієнта з розділу 1: клієнт, ваша компанія як інсталятор, адреса, тип системи й логер.</p>
+<p class="slead sx" data-sec="logger" hidden>Логер <b>PSD300-WiNet</b> підключають до інтернету біля інвертора, у застосунку <b>My Livoltek</b>: сервер Europe Site з портом L, Wi‑Fi роутера 2,4 ГГц і нова прошивка логера.</p>
+<p class="slead sx" data-sec="inverter" hidden>Через той самий локальний режим (розділ 3, кроки 1–2) налаштуйте інвертор: режим <b>Backup</b>, резерв заряду 100% і заряд від мережі. Там же видно, чи є нова прошивка.</p>
+<div class="player">
+ <div>
+  <div class="screen"><div class="view" id="view" title="Пауза або продовження">
+   <div id="stage">
+    <div class="chr"><span><i></i><i></i><i></i></span><div class="url" id="url">evs.livoltek-portal.com</div></div>
+    <div id="page"></div>
+    <video id="rv" src="rec.mp4" muted playsinline preload="auto"></video>
+    <div id="spd">×8</div>
+    <div id="hl"></div>
+    <div id="ban"><b id="banR">Кабінет Livoltek</b><span id="banT">Крок 1 з 5 · Меню End-user</span></div>
+    <div id="tip" aria-hidden="true"></div>
+    <div id="rip"></div>
+    <svg id="cur" width="22" height="26" viewBox="0 0 22 26" aria-hidden="true"><path d="M2 2v19l5-4.6 3.6 7.6 3.2-1.5-3.6-7.5H17z" fill="#fff" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/></svg>
+   </div>
+  </div></div>
+  <div class="cap" aria-live="polite"><span class="who" id="who">Кабінет Livoltek</span><p id="cap">Наведіть на System Management → Organizations і натисніть End-user.</p></div>
+  <div class="ctl">
+   <button class="main" id="bPlay" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg><span>Пауза</span></button>
+   <button id="bPrev" type="button" aria-label="Попередній крок"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11 2L4 8l7 6z"/></svg></button>
+   <button id="bNext" type="button" aria-label="Наступний крок"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 2l7 6-7 6z"/></svg></button>
+   <button id="bAgain" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2a6 6 0 1 0 6 6h-2a4 4 0 1 1-4-4v3l4-4-4-4z"/></svg><span>Спочатку</span></button>
+   <div class="bar" id="bar"></div>
+  </div>
+  <p class="note sx" data-sec="client site">Дані на анімації умовні, інтерфейс кабінету спрощено.</p>
+  <p class="note sx" data-sec="logger" hidden>Кроки 3, 4 і 8 — кадри з відео налаштування PSD300-WiNet, 5–7 — запис екрана з реального налаштування, очікування прискорено у 8 разів. У кроках 1, 2 і 9 дані умовні, інтерфейс спрощено.</p>
+  <p class="note sx" data-sec="inverter" hidden>Кадри з відео налаштування PSD300-WiNet, застосунок My Livoltek 4.6.3. Номер інвертора приховано.</p>
+ </div>
+ <nav class="rail" id="rail" aria-label="Кроки">
+  <div class="rs" data-sec="client">
+   <div><h2>У кабінеті Livoltek</h2><ol>
+    <li><button type="button" data-i="0"><span class="n">1</span>Меню End-user</button></li>
+    <li><button type="button" data-i="1"><span class="n">2</span>Новий клієнт</button></li>
+    <li><button type="button" data-i="2"><span class="n">3</span>Дані клієнта</button></li>
+    <li><button type="button" data-i="3"><span class="n">4</span>Клієнт у списку</button></li>
+   </ol></div>
+   <div><h2>Клієнт</h2><ol>
+    <li><button type="button" data-i="4"><span class="n">5</span>Лист із логіном і паролем</button></li>
+   </ol></div>
+  </div>
+  <div class="rs" data-sec="site" hidden>
+   <div><h2>У кабінеті Livoltek</h2><ol>
+    <li><button type="button" data-i="0"><span class="n">1</span>Нова станція</button></li>
+    <li><button type="button" data-i="1"><span class="n">2</span>Клієнт станції</button></li>
+    <li><button type="button" data-i="2"><span class="n">3</span>Інсталятор і адреса</button></li>
+    <li><button type="button" data-i="3"><span class="n">4</span>Система і тарифи</button></li>
+    <li><button type="button" data-i="4"><span class="n">5</span>Логер станції</button></li>
+   </ol></div>
+   <div><h2>Результат</h2><ol>
+    <li><button type="button" data-i="5"><span class="n">6</span>Станція в списку</button></li>
+   </ol></div>
+  </div>
+  <div class="rs" data-sec="logger" hidden>
+   <div><h2>Біля інвертора</h2><ol>
+    <li><button type="button" data-i="0"><span class="n">1</span>Локальний режим</button></li>
+    <li><button type="button" data-i="1"><span class="n">2</span>Мережа логера</button></li>
+    <li><button type="button" data-i="2"><span class="n">3</span>⚙ → Network</button></li>
+    <li><button type="button" data-i="3"><span class="n">4</span>Europe Site і Port L</button></li>
+    <li><button type="button" data-i="4"><span class="n">5</span>Wi‑Fi роутера</button></li>
+    <li><button type="button" data-i="5"><span class="n">6</span>Підключення до логера</button></li>
+    <li><button type="button" data-i="6"><span class="n">7</span>Запуск налаштування</button></li>
+    <li><button type="button" data-i="7"><span class="n">8</span>Прошивка логера</button></li>
+   </ol></div>
+   <div><h2>У кабінеті Livoltek</h2><ol>
+    <li><button type="button" data-i="8"><span class="n">9</span>Станція Online</button></li>
+   </ol></div>
+  </div>
+  <div class="rs" data-sec="inverter" hidden>
+   <div><h2>Біля інвертора</h2><ol>
+    <li><button type="button" data-i="0"><span class="n">1</span>Налаштування</button></li>
+    <li><button type="button" data-i="1"><span class="n">2</span>Час інвертора</button></li>
+    <li><button type="button" data-i="2"><span class="n">3</span>Режим Backup</button></li>
+    <li><button type="button" data-i="3"><span class="n">4</span>Резерв 100%</button></li>
+    <li><button type="button" data-i="4"><span class="n">5</span>Заряд від мережі</button></li>
+    <li><button type="button" data-i="5"><span class="n">6</span>Прошивка інвертора</button></li>
+   </ol></div>
+  </div>
+ </nav>
+</div>
+</div></main>
+
+<style>
+.upd h2{font-size:clamp(26px,3vw,36px)}
+.upd .lead2{margin:10px 0 0;color:var(--ink2);max-width:66ch;font-size:17px}
+.ust{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin:22px 0 0;padding:0;list-style:none;counter-reset:u}
+.ust li{position:relative;background:var(--elev);border:1px solid var(--line);border-radius:16px;padding:20px 22px 22px 72px;counter-increment:u}
+.ust li::before{content:counter(u);position:absolute;left:22px;top:20px;width:34px;height:34px;border-radius:50%;background:var(--acc);color:var(--ink);display:grid;place-items:center;font-weight:700}
+.ust b{display:block;font-size:19px;line-height:1.25;margin:5px 0 8px}
+.ust p{margin:0;color:var(--ink2)}
+</style>
+<section class="band upd"><div class="wrap">
+<h2>Оновлення прошивки</h2>
+<p class="lead2">З коробки інвертор нормально запускається і без мережі, в режимі off-grid. Але йому потрібне оновлення прошивки. Попередьте клієнта про ці правила.</p>
+<ol class="ust">
+ <li><b>Оновлюйте, коли є мережа</b><p>Щоб оновлення пройшло без проблем, інвертор має бути підключений до мережі.</p></li>
+ <li><b>Після оновлення — мережа і заряд до 100%</b><p>Для нормальної роботи після оновлення потрібні мережа й заряд акумулятора до 100%.</p></li>
+ <li><b>Мережа зникла — нічого страшного</b><p>Якщо мережа пропала під час оновлення або до заряду 100%, інвертор продовжить сам, коли вона повернеться.</p></li>
+</ol>
+</div></section>
+
+<style>
+.tips{background:var(--paper2);border-block:1px solid var(--line)}
+.tips h2,.foot h2{font-size:clamp(26px,3vw,36px)}
+.tg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin-top:22px}
+.tg>div{background:var(--elev);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.tg h3{font-size:18px;margin-bottom:8px}
+.tg p{margin:0;color:var(--ink2)}
+.tg b{color:var(--ink)}
+</style>
+<section class="band tips"><div class="wrap">
+<h2>Корисно знати</h2>
+<div class="tg">
+ <div><h3>Клієнт не отримав лист?</h3><p>Лист з логіном і паролем приходить від <b>hi@livoltek.com</b> з темою «Ваш обліковий запис кінцевого користувача створено». Попросіть клієнта перевірити «Спам», а в Gmail — ще й вкладку «Оновлення».</p></div>
+ <div><h3>Клієнта ще немає?</h3><p>Його можна створити прямо у формі станції: біля поля <b>End-user Account</b> натисніть <b>+ Add</b>. Форма та сама, що в розділі 1.</p></div>
+ <div><h3>COM світиться, а станція Offline?</h3><p>Вогник <b>COM</b> рівний зелений — Wi‑Fi є. Тоді відкрийте ⚙ → Inverter Settings → Network → <b>Server Domain</b>, затисніть <b>Europe Site</b> на 3 секунди й перевірте, що <b>Port</b> — L. Збережіть і пройдіть кроки ще раз: скидати логер не потрібно.</p></div>
+ <div><h3>Мережа логера</h3><p>Телефон підключається до Wi‑Fi логера з назвою <b>LTKAP-…</b>, пароль за замовчуванням <b>admin123456</b>. На Android, коли телефон попередить, що інтернету немає, виберіть <b>«Завжди підключатися»</b>. Мережі не видно? У Go Local Mode виберіть <b>Bluetooth Mode</b>, далі кроки ті самі.</p></div>
+ <div><h3>Тільки 2,4 ГГц</h3><p>Логер працює лише з Wi‑Fi 2,4 ГГц. Якщо роутер роздає тільки 5 ГГц, увімкніть у ньому 2,4 ГГц.</p></div>
+ <div><h3>Вогники інвертора</h3><p><b>COM</b>: рівний зелений — зв’язок у нормі; швидко блимає червоним — немає Wi‑Fi; повільно блимає червоним — від’єднано лічильник. <b>SOC</b> — заряд акумулятора: 3 смужки з 5 означають 40–60%.</p></div>
+</div>
+</div></section>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const view=$('#view'),stage=$('#stage'),page=$('#page'),cur=$('#cur'),rip=$('#rip'),hl=$('#hl'),url=$('#url'),who=$('#who'),cap=$('#cap');
+const tipEl=$('#tip'),ban=$('#ban'),banR=$('#banR'),banT=$('#banT'),bar=$('#bar');
+const bPlay=$('#bPlay'),bPrev=$('#bPrev'),bNext=$('#bNext'),bAgain=$('#bAgain');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(RM)document.body.classList.add('rm');
+let k=1,cam=false,camW=1000,camX=0,camGoal=0,camRaf=0,camT=0,camLW=0,camLast='',camTick=null;
+const camApply=()=>{const t=(cam?'translate('+(-camX*k).toFixed(2)+'px,0) ':'')+'scale('+k+')';if(t!==camLast){camLast=t;stage.style.transform=t}};
+const fit=()=>{const w=view.clientWidth;if(!w)return;
+ if(w!==camLW){camLW=w;cam=w<600;document.body.classList.toggle('cam',cam);
+  if(cam){const mh=Math.max(380,Math.min(innerHeight*.7,620));camW=Math.round(Math.max(360,Math.min(640,w*620/mh)));view.style.aspectRatio=camW+'/620'}
+  else{camW=1000;view.style.aspectRatio=''}}
+ k=w/camW;camApply();if(cam&&camTick&&!camRaf){camT=0;camRaf=requestAnimationFrame(camTick)}};
+const fitObs=new ResizeObserver(fit);fitObs.observe(view);fit();
+
+const RC='UA0032UAF8(React)';
+const F=(id,l,req,val,kind)=>{const c=kind==='ro'?' ro':kind==='rs'?' ro sel':kind==='s'?' sel':'';const ph=(kind==='s'||kind==='rs')?'Please select':'Please enter';return '<div class="fld"><label>'+(req?'<i>*</i>':'')+l+'</label><div class="inp'+c+'"'+(id?' id="'+id+'"':'')+'>'+(val!=null?val:'<span class="v"></span><span class="ph">'+ph+'</span>')+'</div></div>'};
+const PH='<span class="v"></span><span class="ph">Please select</span>';
+const NAV=['Homepage','Sites','Devices ▾','O&amp;M ▾','Customer Service ▾','System Management ▾'],NID=['nHome','nSites','nDev','nOM','nCS','nSys'];
+const hdr=on=>`<div class="hdr"><span class="logo">LIVOLTEK</span><div class="nav">${NAV.map((t,i)=>`<span id="${NID[i]}"${i===on?' class="on"':''}>${t}</span>`).join('')}</div><div class="me"><span>English ▾</span><b></b><span>sunmontazh ▾</span></div></div>`;
+const BARS=[40,62,55,80,74,96,88,70,92,60,84,78].map((h,i)=>`<rect x="${i*46+8}" y="${130-h}" width="28" height="${h}" rx="3" fill="#cfe0fb"/>`).join('');
+const HOME=`<div class="home"><div class="card"><h4>Generation Status</h4><div class="ph2" style="width:72%"></div><div class="ph2" style="width:48%"></div><div class="ph2" style="width:60%"></div></div><div class="card"><h4>Site Status</h4><svg width="92" height="92" viewBox="0 0 96 96"><circle cx="48" cy="48" r="36" fill="none" stroke="#e6eaf1" stroke-width="12"/><circle cx="48" cy="48" r="36" fill="none" stroke="#3a7be0" stroke-width="12" stroke-dasharray="160 227" transform="rotate(-90 48 48)"/></svg></div><div class="card"><h4>Daily Alarms</h4><div class="ph2" style="width:80%"></div><div class="ph2" style="width:44%"></div></div><div class="card"><h4>Inverter</h4><div class="ph2"></div><div class="ph2" style="width:58%"></div><div class="ph2" style="width:70%"></div></div><div class="card wide"><h4>PV Yield</h4><svg width="100%" height="130" viewBox="0 0 560 130" preserveAspectRatio="none">${BARS}</svg></div></div>`;
+const MENUS='<div class="menu" id="m1"><div id="mOrg">Organizations ‹</div></div><div class="menu" id="m2"><div id="mO">Organization</div><div>Member</div><div id="mIR">Invitation Review</div><div>Device Library</div><div id="mEU">End-user</div></div>';
+const EUROWS=[['bondar.home','Olena Bondar','bondar@example.com','2026-11-28 12:05'],['melnyk.home','Petro Melnyk','melnyk@example.com','2026-11-02 16:40']];
+const EUPAGE=nw=>hdr(5)+`<div class="crumb">System Management / Organizations / End-user</div><div class="card"><div class="flt">${F('','Login Account')}${F('','Name')}${F('','Email')}${F('','Register Type',0,null,'s')}<span class="btn" style="margin-left:auto">Search</span><span class="btn gh">Reset</span></div></div><div class="card"><span class="btn" id="bAddEU">+ Add End-user</span><table class="tb"><tr><th>No.</th><th>Login Account</th><th>Name</th><th>Region</th><th>Email</th><th>Register Type</th><th>Type</th><th>Creation Time</th></tr>${(nw?[['koval.home','Ivan Koval','client@example.com','2026-12-15 09:20']]:[]).concat(EUROWS).map((r,i)=>{const n=nw&&i===0;return `<tr${n?' class="new" id="euRow"':''}><td>${i+1}</td><td${n?' id="euNew"':''}>${r[0]}</td><td>${r[1]}</td><td>Ukraine</td><td>${r[2]}</td><td>System creation</td><td>General User</td><td>${r[3]}</td></tr>`}).join('')}</table></div>`;
+const EUFORM=`<div class="mask"></div><div class="dlg" style="left:250px;top:50px;width:500px"><div class="dh">Add End-user<span>×</span></div><div class="g2" style="padding:14px 18px">${F('efLogin','Login Account',1)}${F('efName','Full Name(Optional)')}<div class="fld"><label>Password</label><div class="inp ro" id="efPw">••••••••</div></div><div class="fld"><label>Type</label><div class="inp sel" id="efType">General User</div></div>${F('','Mobile Phone(Optional)')}${F('efMail','Email',1)}<div class="fld"><label><i>*</i>Region</label><div class="inp sel" id="efReg">${PH}</div><div class="dd" id="ddEfReg"><div>Poland</div><div id="oUA2">Ukraine</div><div>United Kingdom</div></div></div></div><div class="fld" style="margin:0 18px 14px"><label>Note</label><div class="inp ta"><span class="ph">Please enter</span></div></div><div class="df"><span class="btn gh">Cancel</span><span class="btn" id="efOk">Confirm</span></div></div>`;
+const CMAIL=open=>`<div class="ml"><div class="side"><div class="on">Вхідні</div><div>Надіслані</div><div>Чернетки</div><div>Спам</div></div><div class="list"><div class="mi unr${open?' sel':''}" id="cm1"><span class="t">09:20</span><b>Livoltek</b><span class="s">Ваш обліковий запис кінцевого користувача створено</span></div><div class="mi"><span class="t">Вчора</span><b>SunMontazh</b><span class="s">Комерційна пропозиція на СЕС 10 кВт</span></div></div><div class="rd">${open?`<h3>Ваш обліковий запис кінцевого користувача створено</h3><div class="from"><b>Livoltek</b> &lt;hi@livoltek.com&gt; · кому: client@example.com</div><p>Dear Customer,<br>Thanks for choosing Livoltek as your preferred inverter manufacturer!<br>Your account is as follows:</p><p class="cred" id="cmCred">Username: koval.home<br>Initial Password: ••••••••</p><p>Welcome to visit us on www.livoltek-portal.com</p><p>Best Regards,<br>Livoltek</p>`:'<div class="empty">Виберіть лист</div>'}</div></div>`;
+const SROWS=[['Bondar house','UA0032ABCD(SunMontazh)','2026-11-28 12:10'],['Melnyk house','UA0032ABCD(SunMontazh)','2026-11-02 16:45']];
+const SITES=nw=>hdr(1)+`<div class="card"><div class="flt">${F('','Site Name')}${F('','Installer')}${F('','System Type',0,null,'s')}${F('','Site Status',0,null,'s')}<span class="btn" style="margin-left:auto">Search</span><span class="btn gh">Reset</span></div></div><div class="card"><span class="btn" id="bAddSite">+ Add Site</span><table class="tb"><tr><th>No.</th><th>Site Name</th><th>Site Status</th><th>System Type</th><th>Installer</th><th>Region</th><th>Creation Time</th></tr>${(nw?[['Koval house','UA0032ABCD(SunMontazh)','2026-12-15 09:30']]:[]).concat(SROWS).map((r,i)=>{const n=nw&&i===0;return `<tr${n?' class="new" id="stNewRow"':''}><td>${i+1}</td><td class="lk">${r[0]}</td><td${n?' id="stNewSt"':''}><span class="tag2${n?'':' on'}">${n?'Being built':'Online'}</span></td><td>Residential solar energy storage (ess)</td><td>${r[1]}</td><td>Ukraine</td><td>${r[2]}</td></tr>`}).join('')}</table></div>`;
+const CASC=`<div class="casc" id="casc"><div class="cc"><div id="cDealer"><i class="rd"></i>UA0032ABCD(SunMontazh)</div></div></div>`;
+const DRAWER=(o={})=>`<div class="mask"></div><div class="drw"><div class="dh">Add Site<span>×</span></div><div class="dsc"><div class="dsi" id="dsi"${o.sys?' style="transform:translateY(-70px)"':''}><div class="sh">Customer Info.</div><div class="row1"><div class="fld" style="flex:1"><label><i>*</i>End-user Account</label><div class="inp" id="euIn">${o.eu?'koval.home(client@example.com)':'<span class="v"></span><span class="ph">Please input End-user account or email</span>'}</div><div class="dd" id="euDD"><div id="euOpt">koval.home(client@example.com)</div></div></div><span class="btn" id="euAdd">⊕ Add</span></div><div class="sh">Basic Info.</div><div class="g2"><div class="fld"><label><i>*</i>Installer</label><div class="inp sel" id="dsInst">${o.basic?'UA0032ABCD(SunMontazh)':PH}</div>${CASC}</div>${o.basic?F('','Site Name',1,'Koval house'):F('dsName','Site Name',1)}<div class="fld"><label><i>*</i>Site address</label><div class="inp" id="dsAddr">${o.basic?'Prykladna St, 1, Odesa, Ukraine':'<span class="v"></span><span class="ph">Please click icon and select site address</span>'}</div></div><div class="fld"><label><i>*</i>Timezone</label><div class="inp sel" id="dsTz">${o.basic?'Kyiv':PH}</div><div class="dd" id="ddTz"><div>Kaliningrad</div><div id="oKyiv">Kyiv</div><div>Minsk</div></div></div></div><div class="perm"><label><i>*</i>I have obtained owner’s permission to access to this site.</label><span class="rad${o.basic?' on':''}" id="dsYes"><i></i>Yes</span><span class="rad"><i></i>No</span></div><div class="sh">System Info.</div><div class="g2"><div class="fld"><label><i>*</i>System Type</label><div class="inp sel" id="dsType">${o.sys?'Residential solar energy storage (ess)':PH}</div><div class="dd" id="ddType"><div>Residential solar only</div><div id="oEss">Residential solar energy storage (ess)</div><div>Residential EV Charger</div><div>C&amp;I solar energy storage</div></div></div><div class="fld" id="pvF"${o.sys?'':' style="visibility:hidden"'}><label><i>*</i>PV capacity</label><div class="inp" id="dsPV">${o.sys?'10<span class="unit">kWp</span>':'<span class="v"></span><span class="ph">Please enter</span><span class="unit">kWp</span>'}</div></div><div class="fld"><label><i>*</i>Currency Selection</label><div class="inp sel" id="dsCur">Ukraine  UAH, ₴</div></div></div><div class="ttabs"><span class="on">Buying Tariffs</span><span>Feed-in Tariffs</span></div><span class="sw${o.sys?' off':''}" id="dsTar"><b></b>Enable Buying Tariffs</span><div class="fld" id="rateF" style="width:200px;margin-top:8px${o.sys?';display:none':''}"><label>Rate type</label><div class="inp sel"><span class="ph">Please select</span></div></div></div></div><div class="dft"><span class="btn gh">Cancel</span><span class="btn" id="dsOk">Confirm</span></div></div>`;
+const MAPSVG=`<svg width="568" height="330" viewBox="0 0 568 330" aria-hidden="true"><rect width="568" height="330" fill="#e9eee4"/><path d="M440 0h128v330H480c-18-70-28-140-40-200z" fill="#a9d3f0"/><g fill="#d9e2d2"><rect x="140" y="105" width="130" height="90" rx="4"/><rect x="20" y="20" width="80" height="55" rx="4"/><rect x="310" y="225" width="100" height="60" rx="4"/><rect x="150" y="225" width="110" height="60" rx="4"/></g><g stroke="#fff" stroke-width="10" fill="none"><path d="M0 90h440"/><path d="M0 210h460"/><path d="M120 0v330"/><path d="M290 0v330"/><path d="M0 300 430 40"/></g><path d="M0 150h450" stroke="#f6d27a" stroke-width="6"/><text x="160" y="254" font-size="13" fill="#6b7a5e" font-family="Inter,Arial,sans-serif">Odesa</text></svg>`;
+const PIN='<svg viewBox="0 0 26 34" width="26" height="34" aria-hidden="true"><path d="M13 33S2 20 2 12a11 11 0 0 1 22 0c0 8-11 21-11 21z" fill="#e53935"/><circle cx="13" cy="12" r="4" fill="#fff"/></svg>';
+const MAPW=`<div class="wrap2" id="mapWrap"><div class="mask2"></div><div class="mdl" style="left:200px;top:40px;width:600px"><div class="dh">Site address<span>×</span></div><div class="mapb">${MAPSVG}<div class="inp mq" id="mapQ"><span class="v"></span><span class="ph">Search Map</span></div><div class="dd" id="mapDD"><div id="mapSug">Prykladna St, 1, Odesa, Odesa Oblast, Ukraine</div></div><div class="pin" id="mapPin">${PIN}</div><div class="mbar" id="mapBar">Prykladna St, 1, Odesa, Odesa Oblast, Ukraine</div><span class="btn" id="mapOk">Confirm</span></div></div></div>`;
+const TIPBOX=`<div class="mask2"></div><div class="mdl" style="left:330px;top:200px;width:340px"><div class="dh">Tips<span>×</span></div><p style="margin:0;padding:16px 18px;font-size:13px">Add new device?</p><div class="df"><span class="btn gh">Cancel</span><span class="btn" id="tbOk">Confirm</span></div></div>`;
+const STICK='<svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="11" y="2" width="9" height="25" rx="3" transform="rotate(35 15 15)" fill="#3a7be0"/><rect x="13" y="6" width="5" height="4" rx="1" transform="rotate(35 15 15)" fill="#cfe0fb"/></svg>';
+const DEV=`<div class="mask"></div><div class="drw" style="width:580px"><div class="dh">Add Device<span>×</span></div><div class="dsc"><div class="dsi"><p class="warn">ⓘ Datalogger Supports PSD300、400、1000、2000 series data loggers.</p><div class="tiles"><div class="tile on" id="tPSD">${STICK}PSD200</div><div class="tile">${STICK}PSD200-4G</div><div class="tile" id="dvDL">${STICK}Datalogger</div><div class="tile">${STICK}Build in</div><div class="tile">Others</div></div><div class="fld" style="width:280px;margin-top:18px"><label><i>*</i>Device Model</label><div class="inp sel" id="dvModel">${PH}</div><div class="dd" id="ddDv"><div>PSD1000-WiNet</div><div>PSD1000-4G</div><div>PSD2000</div><div>PSD400-WiNet</div><div>PSD300(A/X/S)</div><div id="dvM300">PSD300-WiNet</div></div></div><div class="fld" style="margin-top:14px"><label><i>*</i>Device SN</label><div class="inp" id="dvSN"><span class="v"></span><span class="ph">Please enter</span></div></div></div></div><div class="dft"><span class="btn gh">Cancel</span><span class="btn" id="dvOk">Confirm</span></div></div><div class="toast" id="toast">✓ Add Successfully</div>`;
+
+let run=0,paused=false,done=false,idx=0,cx=520,cy=330,spent=0,track=true,secK='invite',S=[],est=[],segs=[],steps=[];
+const sleep=async(ms,id)=>{if(id!==run)throw 0;if(RM)return;let left=ms;while(left>0){await new Promise(r=>setTimeout(r,40));if(id!==run)throw 0;if(!paused){left-=40;if(track&&segs[idx]){spent+=40;segs[idx].style.width=Math.min(97,spent/est[idx]*100)+'%'}}}};
+const at=s=>page.querySelector(s);
+const box=el=>{const r=el.getBoundingClientRect(),s=stage.getBoundingClientRect();return{x:(r.left-s.left)/k,y:(r.top-s.top)/k,w:r.width/k,h:r.height/k}};
+const place=(x,y,ms)=>{cur.style.transitionDuration=(RM?0:ms)+'ms';cur.style.transform='translate('+(x-2)+'px,'+(y-2)+'px)';cx=x;cy=y};
+const move=async(s,id)=>{const el=typeof s==='string'?at(s):s;const b=box(el);const x=b.x+(el.classList.contains('inp')?Math.min(48,b.w/2):b.w/2),y=b.y+b.h/2;const ms=Math.round(Math.max(320,Math.min(950,Math.hypot(x-cx,y-cy)*1.3)));place(x,y,ms);await sleep(ms+100,id);return el};
+const click=async(s,id)=>{const el=await move(s,id);rip.style.left=(cx-18)+'px';rip.style.top=(cy-18)+'px';rip.classList.remove('go');void rip.offsetWidth;rip.classList.add('go');el.classList.add('press');await sleep(170,id);el.classList.remove('press');await sleep(230,id);return el};
+const type=async(s,text,id,mask)=>{const el=await click(s,id);el.classList.add('foc');const ph=el.querySelector('.ph');if(ph)ph.remove();const v=el.querySelector('.v');const c=document.createElement('span');c.className='caret';v.after(c);for(const ch of text){v.textContent+=mask?'•':ch;await sleep(46,id)}await sleep(280,id);c.remove();el.classList.remove('foc')};
+const ring=async(s,id,ms)=>{const el=typeof s==='string'?at(s):s;const b=box(el);Object.assign(hl.style,{left:(b.x-5)+'px',top:(b.y-5)+'px',width:(b.w+10)+'px',height:(b.h+10)+'px',display:'block'});await sleep(ms||900,id);hl.style.display='none'};
+const pick=(s,val)=>{const t=at(s);const ph=t.querySelector('.ph');if(ph)ph.remove();t.querySelector('.v').textContent=val};
+const setVal=(s,h)=>{at(s).innerHTML=h};
+const showE=s=>at(s).classList.add('show'),hideE=s=>at(s).classList.remove('show');
+
+const say=(h,s,pref)=>{
+ tipEl.innerHTML=h;tipEl.className='';
+ const b=s?box(typeof s==='string'?at(s):s):null;
+ let side=b?(pref||'b'):'c',mw=cam?Math.min(420,camW-44):420;if(cam&&(side==='l'||side==='r'))side='b';
+ if(side==='l')mw=Math.min(420,b.x-28);else if(side==='r')mw=Math.min(420,1000-(b.x+b.w)-28);
+ if((side==='l'||side==='r')&&mw<180){side='b';mw=420}
+ tipEl.style.maxWidth=mw+'px';tipEl.style.left='0px';tipEl.style.top='0px';
+ const tw=tipEl.offsetWidth,th=tipEl.offsetHeight;let x,y;
+ if(side==='c'){x=cam?Math.max(8,Math.min(992-tw,camMid()-tw/2)):(1000-tw)/2;y=(620-th)/2}
+ else if(side==='l'||side==='r'){x=side==='l'?b.x-tw-16:b.x+b.w+16;y=Math.max(36,Math.min(612-th,b.y+b.h/2-th/2))}
+ else{if(side==='b'&&b.y+b.h+14+th>612)side='a';if(side==='a'&&b.y-14-th<36)side='b';y=side==='b'?b.y+b.h+14:b.y-th-14;x=Math.max(12,Math.min(988-tw,b.x+b.w/2-tw/2));tipEl.style.setProperty('--ax',Math.max(18,Math.min(tw-18,b.x+b.w/2-x))+'px')}
+ if(cam)y=Math.max(8,Math.min(612-th,y));tipEl.style.left=x+'px';tipEl.style.top=y+'px';tipEl.className=side+' on';
+ if(!RM)cap.textContent=tipEl.textContent;
+};
+const hint=async(h,s,id,pref,ms)=>{say(h,s,pref);await sleep(ms||900,id)};
+const menuNav=async(id,target,label)=>{const n=box(at('#nSys')),m1=at('#m1'),m2=at('#m2');m1.style.left=n.x+'px';m1.style.top=(n.y-30+n.h+6)+'px';
+ await hint('Наведіть на <em>System Management</em>','#nSys',id,'l',1000);await move('#nSys',id);at('#nSys').classList.add('hv');m1.classList.add('show');await sleep(350,id);
+ await hint('Далі — <em>Organizations</em>','#mOrg',id,'l',800);await move('#mOrg',id);at('#mOrg').classList.add('hv');const a=box(at('#mOrg'));m2.style.left=(n.x+box(m1).w+4)+'px';m2.style.top=(a.y-30-6)+'px';m2.classList.add('show');await sleep(350,id);
+ await hint('Натисніть <em>'+label+'</em>',target,id,'b',800);await move(target,id);at(target).classList.add('hv');await click(target,id);await sleep(300,id)};
+
+const IC={
+ wifi:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2.5 8.5a14 14 0 0 1 19 0M5.5 12a9.5 9.5 0 0 1 13 0M8.6 15.4a5 5 0 0 1 6.8 0"/><circle cx="12" cy="19" r="1.4" fill="currentColor" stroke="none"/></svg>',
+ bt:'<svg viewBox="0 0 24 24" fill="none" stroke="#2f72e4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7l10 10-5 4V3l5 4L7 17"/></svg>',
+ user:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>',
+ lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>',
+ sig:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 12h2v3H1zM5 9h2v6H5zM9 6h2v9H9zM13 3h2v12h-2z" fill="currentColor"/></svg>',
+ bat:'<svg viewBox="0 0 24 14" aria-hidden="true" style="width:21px"><rect x="1" y="1" width="19" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="3" y="3" width="13" height="8" rx="1.5" fill="currentColor"/><rect x="21" y="4.5" width="2" height="5" rx="1" fill="currentColor"/></svg>',
+ sun:'<svg viewBox="0 0 24 24" fill="none" stroke="#2f72e4" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16l-2 9H6z"/><path d="M5 9.5h14M10 5l-1 9M15 5l-.5 9M12 14v5M8 19h8"/></svg>',
+ batt:'<svg viewBox="0 0 24 24" fill="none" stroke="#3aa45c" stroke-width="1.6" aria-hidden="true"><rect x="7" y="4" width="10" height="17" rx="2"/><path d="M10 2.5h4"/><rect x="9" y="12" width="6" height="7" fill="#3aa45c" stroke="none"/></svg>',
+ grid:'<svg viewBox="0 0 24 24" fill="none" stroke="#7c5cd6" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 7 22M12 2l5 20M8.5 9h7M7.5 14h9M6 22h12M5 6h14"/></svg>',
+ home:'<svg viewBox="0 0 24 24" fill="none" stroke="#e08a2b" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 3l9 8M5 9.5V21h14V9.5M10 21v-6h4v6"/></svg>'
+};
+const SB=`<div class="sbar"><span>10:24</span><span>${IC.sig}${IC.wifi}${IC.bat}</span></div>`;
+const INVH=`<div class="invcap">Livoltek All-in-One</div><svg class="invsvg" viewBox="0 0 270 510" aria-hidden="true"><defs><linearGradient id="ivF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#eff0f2"/></linearGradient><linearGradient id="ivS" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d9dde2"/><stop offset="1" stop-color="#eaecef"/></linearGradient><filter id="ivG" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur stdDeviation="1.6"/></filter></defs><ellipse cx="148" cy="488" rx="122" ry="9" fill="#17191D" opacity=".10"/><g id="lInv"><polygon points="70,18 38,29.4 38,462.6 70,474" fill="url(#ivS)" stroke="#d1d5db"/><polygon points="44,52.2 51,50.0 51,62.6 44,64.7" fill="#cdd2d8"/><polygon points="56,59.2 63,57.1 63,69.9 56,71.9" fill="#cdd2d8"/><polygon points="44,74.3 51,72.3 51,84.9 44,86.7" fill="#cdd2d8"/><polygon points="56,81.7 63,79.8 63,92.7 56,94.4" fill="#cdd2d8"/><polygon points="44,96.3 51,94.6 51,107.2 44,108.8" fill="#cdd2d8"/><polygon points="56,104.2 63,102.6 63,115.4 56,116.9" fill="#cdd2d8"/><polygon points="44,118.4 51,116.9 51,129.6 44,130.9" fill="#cdd2d8"/><polygon points="56,126.7 63,125.3 63,138.2 56,139.4" fill="#cdd2d8"/><polygon points="44,140.5 51,139.3 51,151.9 44,152.9" fill="#cdd2d8"/><polygon points="56,149.2 63,148.1 63,160.9 56,161.9" fill="#cdd2d8"/><polygon points="44,162.5 51,161.6 51,174.2 44,175.0" fill="#cdd2d8"/><polygon points="56,171.7 63,170.8 63,183.7 56,184.4" fill="#cdd2d8"/><polygon points="44,184.6 51,183.9 51,196.5 44,197.1" fill="#cdd2d8"/><polygon points="56,194.2 63,193.6 63,206.4 56,206.9" fill="#cdd2d8"/><polygon points="44,206.7 51,206.2 51,218.8 44,219.1" fill="#cdd2d8"/><polygon points="56,216.7 63,216.3 63,229.2 56,229.4" fill="#cdd2d8"/><polygon points="44,228.7 51,228.5 51,241.1 44,241.2" fill="#cdd2d8"/><polygon points="56,239.2 63,239.1 63,251.9 56,251.9" fill="#cdd2d8"/><polygon points="44,250.8 51,250.9 51,263.5 44,263.3" fill="#cdd2d8"/><polygon points="56,261.6 63,261.8 63,274.7 56,274.4" fill="#cdd2d8"/><polygon points="44,272.9 51,273.2 51,285.8 44,285.3" fill="#cdd2d8"/><polygon points="56,284.1 63,284.6 63,297.4 56,296.9" fill="#cdd2d8"/><polygon points="44,294.9 51,295.5 51,308.1 44,307.4" fill="#cdd2d8"/><polygon points="56,306.6 63,307.3 63,320.2 56,319.4" fill="#cdd2d8"/><polygon points="44,317.0 51,317.8 51,330.4 44,329.5" fill="#cdd2d8"/><polygon points="56,329.1 63,330.1 63,342.9 56,341.9" fill="#cdd2d8"/><polygon points="44,339.1 51,340.1 51,352.7 44,351.5" fill="#cdd2d8"/><polygon points="56,351.6 63,352.8 63,365.7 56,364.4" fill="#cdd2d8"/><polygon points="44,361.1 51,362.4 51,375.1 44,373.6" fill="#cdd2d8"/><polygon points="56,374.1 63,375.6 63,388.4 56,386.9" fill="#cdd2d8"/><polygon points="44,383.2 51,384.8 51,397.4 44,395.7" fill="#cdd2d8"/><polygon points="56,396.6 63,398.3 63,411.2 56,409.3" fill="#cdd2d8"/><polygon points="44,405.3 51,407.1 51,419.7 44,417.7" fill="#cdd2d8"/><polygon points="56,419.1 63,421.1 63,433.9 56,431.8" fill="#cdd2d8"/><polygon points="44,427.3 51,429.4 51,442.0 44,439.8" fill="#cdd2d8"/><rect x="70" y="18" width="180" height="456" rx="5" fill="url(#ivF)" stroke="#dde0e5"/><path d="M70 168H250M38 171.9L70 168" stroke="#d3d7dc" stroke-width="1.6" fill="none"/><text x="88" y="104" font-family="Inter,Arial,sans-serif" font-size="17" font-weight="600" textLength="82" lengthAdjust="spacing" fill="#9aa0a8">LIVOLT</text><rect x="175" y="91.6" width="10" height="2.6" rx="1.3" fill="#9aa0a8"/><rect x="175" y="96.8" width="10" height="2.6" rx="1.3" fill="#9aa0a8"/><rect x="175" y="102.0" width="10" height="2.6" rx="1.3" fill="#9aa0a8"/><text x="189" y="104" font-family="Inter,Arial,sans-serif" font-size="17" font-weight="600" fill="#9aa0a8">K</text><g id="lSys"><rect x="205" y="77" width="20" height="6.5" rx="3" fill="#5fe382" opacity=".55" filter="url(#ivG)"/><rect x="206" y="78" width="18" height="4.5" rx="2.25" fill="#5fe382"/><text x="229" y="82.6" font-family="Inter,Arial,sans-serif" font-size="7.5" font-weight="700" fill="#4b5059">SYS</text></g><g id="lCom"><rect x="205" y="87" width="20" height="6.5" rx="3" fill="#5fe382" opacity=".55" filter="url(#ivG)"/><rect x="206" y="88" width="18" height="4.5" rx="2.25" fill="#5fe382"/><text x="229" y="92.6" font-family="Inter,Arial,sans-serif" font-size="7.5" font-weight="700" fill="#4b5059">COM</text></g><g id="lSoc"><rect x="206" y="104" width="18" height="4.5" rx="2.25" fill="#454a52"/><rect x="206" y="112" width="18" height="4.5" rx="2.25" fill="#454a52"/><rect x="205" y="119" width="20" height="6.5" rx="3" fill="#5fe382" opacity=".55" filter="url(#ivG)"/><rect x="206" y="120" width="18" height="4.5" rx="2.25" fill="#5fe382"/><rect x="205" y="127" width="20" height="6.5" rx="3" fill="#5fe382" opacity=".55" filter="url(#ivG)"/><rect x="206" y="128" width="18" height="4.5" rx="2.25" fill="#5fe382"/><rect x="205" y="135" width="20" height="6.5" rx="3" fill="#5fe382" opacity=".55" filter="url(#ivG)"/><rect x="206" y="136" width="18" height="4.5" rx="2.25" fill="#5fe382"/><rect x="229" y="116" width="7" height="12" rx="1.5" fill="none" stroke="#4b5059" stroke-width="1.2"/><rect x="231" y="114.8" width="3" height="1.6" fill="#4b5059"/><rect x="230.6" y="122" width="3.8" height="4.6" fill="#4b5059"/><text x="229" y="110.6" font-family="Inter,Arial,sans-serif" font-size="7.5" font-weight="700" fill="#4b5059">SOC</text></g><rect x="82" y="474" width="16" height="8" rx="1.5" fill="#c3c8cf"/><rect x="222" y="474" width="16" height="8" rx="1.5" fill="#c3c8cf"/><rect x="42" y="463.0" width="9" height="7" rx="1.5" fill="#b9bec6"/></g><g id="lLog"><rect x="43" y="177.2" width="14" height="7" rx="2" fill="#1d242d"/><rect x="44" y="183.2" width="12" height="46" rx="3" fill="#2b3440"/><circle cx="50" cy="192.2" r="1.9" fill="#5fe382"/><circle cx="50" cy="199.2" r="1.9" fill="#5fe382"/></g><path d="M35 207.2H40" stroke="#8B8F97"/><text x="32" y="211.2" text-anchor="end" font-family="Schibsted Grotesk,Inter,Arial,sans-serif" font-size="12" font-weight="600" fill="#5C6068">Логер</text></svg>`;
+const APP=h=>`<div class="desk">${INVH}<div class="phone"><div class="pscr" id="pscr">${SB}${h}</div></div></div>`;
+const scr=h=>{at('#pscr').innerHTML=SB+h};
+const AH=t=>`<div class="ah"><span class="bk">‹</span>${t}</div>`;
+const WI=(id,n,s,cn)=>`<div class="wi${cn?' cn':''}"${id?` id="${id}"`:''}><div><b>${n}</b><small${id?` id="${id}S"`:''}>${s}</small></div>${IC.wifi}</div>`;
+const A_LOGIN=`<div class="alhead"><small>⊕ English</small><span class="lg2">LIVOLTEK</span></div><div class="albody"><div class="alt"><span class="on">End-user</span><span>Distributor/Installer</span></div><div class="inp ain">${IC.user}<span class="ph">Account/Email</span></div><div class="inp ain">${IC.lock}<span class="ph">Please enter password</span></div><div class="alrow"><span>○ Remember Me</span><span>Forgot Password?</span></div><span class="abtn">Login</span><div class="alrow2"><span class="alink">End-user Demo</span><span class="alink" id="aGoLocal">Go Local Mode</span></div><div class="alfoot">Don’t have an account? <a>Register</a></div></div>`;
+const A_GOLOCAL=AH('Go Local Mode')+`<div class="arow">Quick Installation</div><div class="asec">Local Access</div><div class="tiles2"><div class="tilea" id="aBtMode">${IC.bt}Bluetooth Mode</div><div class="tilea" id="aWifiMode"><span class="wc">${IC.wifi}</span>Wi-Fi Mode</div></div><div class="asec">WiFi Dongle Connection</div><div class="tiles2"><div class="tilea">${STICK}PSD200-F1</div><div class="tilea">${STICK}PSD300-WiFi</div><div class="tilea">${STICK}PS1000-WiFi</div></div>`;
+const A_WLAN=`<div class="ah al"><span class="bk">←</span>WLAN</div><div class="wrow">WLAN<span class="tgl"></span></div><div class="asec">Доступні мережі</div><div class="wl">${WI('aLtk','LTKAP-L12345678','Захищено')}${WI('aOff','Koval-Home','Підключено',1)}${WI('','Koval-Home-5G','Захищено')}${WI('','Neighbour_WiFi','Захищено')}</div><div class="ov" id="aPwDlg"><div class="amk"></div><div class="sheet"><b>LTKAP-L12345678</b><div class="inp ain" id="aLtkPw">${IC.lock}<span class="v"></span><span class="ph">Пароль</span></div><div class="shb"><span>Скасувати</span><span class="abtn" id="aConn">Підключити</span></div></div></div>`;
+const PFN=(id,x,y,ic,l,v)=>`<div class="pfn"${id?` id="${id}"`:''} style="left:${x}px;top:${y}px"><i>${ic}</i>${l}<b>${v}</b></div>`;
+const SITESL=upd=>hdr(1)+`<div class="card"><div class="flt">${F('','Site Name')}${F('','System Type',0,null,'s')}${F('','Site Status',0,null,'s')}<span class="btn" style="margin-left:auto" id="slSearch">Search</span><span class="btn gh">Reset</span></div></div><div class="card"><table class="tb"><tr><th>No.</th><th>Site Name</th><th>Site Status</th><th>Installer</th><th>Battery SOC(%)</th><th>Creation Time</th><th>Update Time</th></tr><tr${upd?' class="new"':''} id="slRow"><td>1</td><td class="lk">Koval house</td><td id="slSt"><span class="tag2${upd?' on':''}">${upd?'Online':'Being built'}</span></td><td>UA0032ABCD(SunMontazh)</td><td>${upd?'53':'0'}</td><td>2026-12-15 09:30</td><td>${upd?'2026-12-15 10:42':''}</td></tr><tr><td>2</td><td class="lk">Bondar house</td><td><span class="tag2 on">Online</span></td><td>UA0032ABCD(SunMontazh)</td><td>81</td><td>2026-11-28 12:10</td><td>2026-12-15 10:40</td></tr><tr><td>3</td><td class="lk">Melnyk house</td><td><span class="tag2 on">Online</span></td><td>UA0032ABCD(SunMontazh)</td><td>64</td><td>2026-11-02 16:45</td><td>2026-12-15 10:39</td></tr></table></div>`;
+
+const BI='Біля інвертора',MR='Кабінет Livoltek';
+const rv=$('#rv'),spd=$('#spd');let vlive=false;
+const VS=0.45469,VX=5.05;
+const VA=(id,x,y,w,h)=>`<div class="va" id="${id}" style="left:${(VX+x*VS).toFixed(1)}px;top:${(y*VS).toFixed(1)}px;width:${(w*VS).toFixed(1)}px;height:${(h*VS).toFixed(1)}px"></div>`;
+const vseek=t=>{const f=()=>{try{rv.currentTime=t}catch(e){}};if(rv.readyState>=1)f();else rv.addEventListener('loadedmetadata',f,{once:true})};
+const vgo=async(t,still,id)=>{if(id!==run)throw 0;vseek(RM?still:t);if(RM)return;vlive=true;try{await rv.play()}catch(e){}};
+const vat=async(t,id)=>{if(RM)return;let budget=Math.max(0,t-rv.currentTime)*1000+6000;
+ while(rv.currentTime<t-0.03&&!rv.ended&&budget>0){await new Promise(r=>setTimeout(r,40));if(id!==run)throw 0;
+  if(paused){if(!rv.paused)rv.pause()}else{if(rv.paused&&!rv.ended)rv.play().catch(()=>{});budget-=40;if(track&&segs[idx]){spent+=40;segs[idx].style.width=Math.min(97,spent/est[idx]*100)+'%'}}}};
+const vstop=()=>{vlive=false;rv.pause()};
+const ripple=()=>{rip.style.left=(cx-18)+'px';rip.style.top=(cy-18)+'px';rip.classList.remove('go');void rip.offsetWidth;rip.classList.add('go')};
+const vtap=async(s,t,id)=>{await move(s,id);await vat(t,id);if(!RM)ripple()};
+const V1=[
+ {who:BI,inst:1,app:1,vid:1,t:'Wi‑Fi роутера',url:'',sum:'Виберіть Wi-Fi роутера (тільки 2,4 ГГц) і введіть пароль. Застосунок перевірить мережу: коли підключення в нормі, натисніть «Наступний крок».',
+  html:()=>APP(VA('vSsid',22,515,532,52)+VA('vPw',22,602,532,52)+VA('vNext',22,1165,536,70)+VA('vTest',70,430,436,120)+VA('vNext2',115,898,350,62)),
+  go:async id=>{await vgo(0,4.8,id);
+   if(RM){say('Підключення в нормі — натисніть <em>Наступний крок</em>','#vNext2','l');return}
+   say('Виберіть Wi‑Fi роутера — тільки <em>2,4 ГГц</em>','#vSsid','l');await move('#vSsid',id);await vat(1.0,id);
+   say('Введіть пароль від Wi‑Fi роутера','#vPw','l');await move('#vPw',id);await vat(1.8,id);
+   say('Натисніть <em>Наступний крок</em>','#vNext','l');await vtap('#vNext',2.55,id);
+   await vat(3.0,id);say('Застосунок перевіряє мережу','#vTest','l');
+   await vat(4.2,id);say('Підключення в нормі — <em>Наступний крок</em>','#vNext2','l');await vtap('#vNext2',6.15,id);
+   await vat(6.3,id);vstop()}},
+ {who:BI,inst:1,app:1,vid:1,t:'Підключення до логера',url:'',sum:'Застосунок просить підключити телефон до Wi-Fi логера LTKAP-… (пароль admin123456). У налаштуваннях телефона виберіть цю мережу, введіть пароль, поверніться в My Livoltek і натисніть «Далі (Налаштувати мережу)».',
+  html:()=>APP(VA('vAp',20,322,536,68)+VA('vScr',60,300,456,520)+VA('vWifi',20,530,536,70)+VA('vLtk',40,920,520,60)+VA('vPass',50,628,490,62)+VA('vJoin',494,160,60,60)+VA('vConn',40,640,500,60)+VA('vNextAp',18,956,540,64)+VA('vLoad',200,620,180,120)),
+  go:async id=>{await vgo(6.3,28,id);
+   if(RM){say('Поверніться в застосунок і натисніть <em>Далі (Налаштувати мережу)</em>','#vNextAp','l');return}
+   await vat(6.7,id);say('Підключіть телефон до Wi‑Fi логера <em>LTKAP-…</em>, пароль <em>admin123456</em>. Уже підключені? Одразу «Далі»','#vAp','l');
+   await vat(8.9,id);say('Відкрийте налаштування Wi‑Fi телефона','#vScr','l');
+   await vat(10.0,id);say('Розділ <em>Wi‑Fi</em>','#vWifi','l');await vtap('#vWifi',10.95,id);
+   await vat(12.2,id);say('Знайдіть мережу логера <em>LTKAP-…</em>','#vLtk','l');await vat(13.4,id);await vtap('#vLtk',14.1,id);
+   await vat(14.8,id);say('Пароль — <em>admin123456</em>','#vPass','l');await move('#vPass',id);
+   await vat(19.6,id);say('Підтвердьте — галочка вгорі','#vJoin','l');await vtap('#vJoin',20.6,id);
+   await vat(21.8,id);say('Телефон підключено до мережі логера','#vConn','l');
+   await vat(24.3,id);say('Поверніться в застосунок <em>My Livoltek</em>','#vScr','l');
+   await vat(26.8,id);say('Натисніть <em>Далі (Налаштувати мережу)</em>','#vNextAp','l');await vtap('#vNextAp',30.5,id);
+   await vat(31.3,id);say('Застосунок підключається до логера — зачекайте','#vLoad','l');
+   await vat(40.3,id);vstop()}},
+ {who:BI,inst:1,app:1,vid:1,t:'Запуск налаштування',url:'',sum:'На схемі телефон → логер → роутер → сервер натисніть «Запустіть налаштування». Це триває 1–2 хвилини, у записі очікування прискорено. Три галочки — готово, натисніть «Закінчити». COM на інверторі світиться рівним зеленим.',
+  html:()=>APP(VA('vDiag',10,270,556,160)+VA('vStart',22,614,534,64)+VA('vLoad2',180,575,216,130)+VA('vChk',60,418,500,40)),
+  go:async id=>{await vgo(40.3,55.2,id);
+   if(RM){say('Три галочки — натисніть <em>Закінчити</em>','#vStart','l');return}
+   await vat(40.5,id);say('Схема: телефон → логер → роутер → сервер','#vDiag','l');
+   await vat(41.0,id);say('Натисніть <em>Запустіть налаштування</em>','#vStart','l');await vtap('#vStart',41.95,id);
+   await vat(42.25,id);spd.classList.add('on');say('Налаштування триває 1–2 хвилини. Не закривайте застосунок','#vLoad2','l');
+   await vat(44.2,id);say('Логер і роутер — галочки. Чекаємо на сервер','#vChk','l');
+   await vat(50.62,id);spd.classList.remove('on');
+   await vat(52.1,id);say('Три галочки: логер підключився до роутера й сервера','#vChk','l');
+   await vat(54.3,id);say('Натисніть <em>Закінчити</em>','#vStart','l');await vtap('#vStart',55.25,id);
+   vstop();await sleep(1400,id);
+   await hint('<em>COM</em> на інверторі світиться рівним зеленим','#lCom',id,'b',1300);await ring('#lCom',id,1000);
+   await hint('Готово: логер підключено до роутера й сервера. Далі — прошивка логера',null,id,null,2600)}}
+];
+const SS=582/1238,SX=(272-529*SS)/2;
+const SV=(id,x,y,w,h)=>`<div class="va" id="${id}" style="left:${(SX+x*SS).toFixed(1)}px;top:${(y*SS).toFixed(1)}px;width:${(w*SS).toFixed(1)}px;height:${(h*SS).toFixed(1)}px"></div>`;
+const SHOT=n=>`<img class="shot" id="shot" src="img/${n}.jpg" alt="">`;
+const shot=n=>{const im=at('#shot');if(im)im.src='img/'+n+'.jpg'};
+['l2b','l3','l4a','l4b0','l4b','l9a','l9b','l9c','i1','i2b','i2c','i3a','i3b','i5'].forEach(n=>{const i=new Image();i.src='img/'+n+'.jpg'});
+const hold=async(s,ms,id)=>{const el=await move(s,id);const r=document.createElement('div');r.className='holdr';r.style.left=(cx-24)+'px';r.style.top=(cy-24)+'px';stage.appendChild(r);el.classList.add('press');
+ let t=0;try{while(t<ms){await sleep(40,id);t+=40;r.style.setProperty('--p',Math.min(360,t/ms*360).toFixed(0)+'deg')}}finally{r.remove();el.classList.remove('press')}return el};
+
+const L_NET=[
+ {who:BI,inst:1,app:1,t:'⚙ → Network',url:'',sum:'Застосунок відкриє сторінку інвертора зі статусом Device online. Натисніть ⚙ угорі праворуч, далі Inverter Settings → Network.',
+  html:()=>APP(SHOT('l2b')+SV('sOnline',358,154,154,46)+SV('sGear',458,72,56,56)+SV('sInvSet',24,158,482,92)+SV('sNet',24,318,482,52)),
+  go:async id=>{await sleep(400,id);
+   await hint('Сторінка інвертора: <em>Device online</em> — телефон бачить інвертор через логер','#sOnline',id,'b',2000);
+   await hint('Натисніть ⚙ угорі праворуч','#sGear',id,'l',900);await click('#sGear',id);shot('l3');await sleep(500,id);
+   await hint('Розділ <em>Inverter Settings</em>','#sInvSet',id,'l',1000);
+   await hint('Натисніть <em>Network</em>','#sNet',id,'l',800);await click('#sNet',id);shot('l4a');await sleep(400,id)}},
+ {who:BI,inst:1,app:1,t:'Europe Site і Port L',url:'',sum:'Network → Server Domain. Country/Region — Ukraine, сервер — Europe Site. Затисніть Europe Site на 3 секунди: з’явиться поле Port, у ньому має бути L. Натисніть Save, далі — Network configurations.',
+  html:()=>APP(SHOT('l4a')+SV('sSrv',22,132,486,73)+SV('sNetCfg',22,222,486,71)+SV('sCountry',24,203,482,69)+SV('sEu',24,396,482,127)+SV('sPort',24,900,482,113)+SV('sSave',24,1078,482,85)),
+  go:async id=>{await sleep(400,id);
+   await hint('Натисніть <em>Server Domain</em>','#sSrv',id,'l',900);await click('#sSrv',id);shot('l4b0');await sleep(500,id);
+   await hint('Country/Region — <em>Ukraine</em>','#sCountry',id,'l',1300);
+   await hint('Сервер — <em>Europe Site</em>, для Європи','#sEu',id,'l',1400);
+   await hint('Затисніть <em>Europe Site</em> і тримайте 3 секунди','#sEu',id,'l',900);await hold('#sEu',3000,id);shot('l4b');await sleep(400,id);
+   await hint('З’явилося поле <em>Port</em>. Має бути <em>L</em> — якщо інше, виберіть L','#sPort',id,'l',2200);await ring('#sPort',id,900);
+   await hint('Натисніть <em>Save</em>','#sSave',id,'l',800);await click('#sSave',id);shot('l4a');await sleep(500,id);
+   await hint('Далі — <em>Network configurations</em>: Wi‑Fi роутера','#sNetCfg',id,'l',1300);await click('#sNetCfg',id);await sleep(300,id)}}
+];
+
+const L_FW={who:BI,inst:1,app:1,t:'Прошивка логера',url:'',sum:'Підключіть телефон до інтернету (домашній Wi‑Fi) і відкрийте ⚙ → Upgrade. Біля Wi‑Fi — це прошивка логера — з’явиться New. Виберіть Upgrade server version, знову підключіть телефон до Wi‑Fi логера LTKAP-… і натисніть Confirm. Після OTA Success логер перезапуститься: зачекайте 2 хвилини.',
+ html:()=>APP(SHOT('l9a')+SV('fWifi',22,537,486,75)+SV('fOk',418,728,104,48)+SV('fSrv',20,980,490,56)+SV('fBar',30,640,470,75)+SV('fOta',67,512,396,210)+SV('fOtaOk',180,662,170,54)),
+ go:async id=>{await sleep(400,id);
+  await hint('Для оновлення потрібен інтернет: підключіть телефон до домашнього Wi‑Fi і відкрийте ⚙ → <em>Upgrade</em>','#pscr',id,'l',2800);
+  await hint('<em>Wi‑Fi</em> — це прошивка логера. <em>New</em> — є нова версія','#fWifi',id,'l',1900);
+  await hint('Виберіть <em>Upgrade server version</em>','#fSrv',id,'l',1300);
+  await hint('Перед <em>Confirm</em> знову підключіть телефон до Wi‑Fi логера <em>LTKAP-…</em>','#fOk',id,'l',2300);await click('#fOk',id);shot('l9b');await sleep(500,id);
+  await hint('Прошивка передається на логер. Не виходьте із застосунку','#fBar',id,'l',2000);shot('l9c');await sleep(400,id);
+  await hint('<em>OTA Success</em>: логер перезапускається. Зачекайте 2 хвилини','#fOta',id,'l',2300);await click('#fOtaOk',id);await sleep(300,id)}};
+
+const S_INVR=[
+ {who:BI,inst:1,app:1,t:'Налаштування',url:'',sum:'Підключіться до інвертора в локальному режимі, як у розділі 3 (кроки 1–2). На сторінці інвертора натисніть ⚙: в Inverter Settings є Device Control і System mode.',
+  html:()=>APP(SHOT('l2b')+SV('sOnline',358,154,154,46)+SV('sGear',458,72,56,56)+SV('iDevCtl',24,382,482,52)+SV('iSysMode',24,446,482,52)),
+  go:async id=>{await sleep(400,id);
+   await hint('Локальний режим, як у розділі 3: сторінка інвертора, <em>Device online</em>','#sOnline',id,'b',2000);
+   await hint('Натисніть ⚙ угорі праворуч','#sGear',id,'l',900);await click('#sGear',id);shot('l3');await sleep(500,id);
+   await hint('Тут <em>Device Control</em> і <em>System mode</em>','#iSysMode',id,'l',1500);
+   await hint('Спершу <em>Device Control</em>','#iDevCtl',id,'l',800);await click('#iDevCtl',id);shot('i1');await sleep(400,id)}},
+ {who:BI,inst:1,app:1,t:'Час інвертора',url:'',sum:'Device Control: перевірте дату й час інвертора. Якщо не збігаються з телефоном, натисніть Sync with phone. Кнопки Reboot, Power Off і Manually battery activation без потреби не натискайте.',
+  html:()=>APP(SHOT('i1')+SV('iTime',22,165,486,58)+SV('iSync',10,236,505,42)+SV('iBtns',18,305,495,402)),
+  go:async id=>{await sleep(400,id);
+   await hint('Перевірте дату й час інвертора','#iTime',id,'l',1500);await ring('#iTime',id,800);
+   await hint('Не збігаються з телефоном? <em>Sync with phone</em>','#iSync',id,'l',1600);await move('#iSync',id);
+   await hint('Ці кнопки без потреби не натискайте','#iBtns',id,'l',1600)}},
+ {who:BI,inst:1,app:1,t:'Режим Backup',url:'',sum:'Назад → System mode → Work mode. У полі Strategy виберіть Backup і натисніть Confirm. Застосунок напише: The setting is successful.',
+  html:()=>APP(SHOT('i2b')+SV('iStrat',24,298,482,70)+SV('iBackup',190,1080,150,44)+SV('iConf',418,728,104,48)+SV('iToast',74,563,383,105)),
+  go:async id=>{await sleep(400,id);
+   await hint('Назад → <em>System mode</em> → <em>Work mode</em>. Поле <em>Strategy</em>','#iStrat',id,'l',1900);
+   await hint('Виберіть <em>Backup</em>','#iBackup',id,'l',900);await click('#iBackup',id);
+   await hint('Натисніть <em>Confirm</em>','#iConf',id,'l',700);await click('#iConf',id);shot('i2c');await sleep(400,id);
+   await hint('Режим <em>Backup</em> збережено','#iToast',id,'l',1600)}},
+ {who:BI,inst:1,app:1,t:'Резерв 100%',url:'',sum:'Натисніть Reserve SoC for backup, введіть 100 і Confirm. Акумулятор триматиме повний заряд на випадок відключень.',
+  html:()=>APP(SHOT('i2c')+SV('iRes',24,745,482,112)+SV('iIn',96,298,338,58)+SV('iResOk',266,392,198,65)+SV('iVal',410,765,85,45)+`<div class="sinp" id="iTyped" style="left:${(SX+100*SS).toFixed(1)}px;top:${(304*SS).toFixed(1)}px;width:${(130*SS).toFixed(1)}px;height:${(48*SS).toFixed(1)}px;line-height:${(48*SS).toFixed(1)}px"></div>`),
+  go:async id=>{await sleep(400,id);
+   await hint('Натисніть <em>Reserve SoC for backup</em>','#iRes',id,'l',1000);await click('#iRes',id);shot('i3a');await sleep(400,id);
+   await hint('Введіть <em>100</em>','#iIn',id,'l',900);await click('#iIn',id);
+   const t=at('#iTyped');t.classList.add('on');for(const v of ['1','10','100']){t.textContent=v;await sleep(160,id)}await sleep(300,id);
+   await hint('Натисніть <em>Confirm</em>','#iResOk',id,'l',700);await click('#iResOk',id);t.classList.remove('on');shot('i3b');await sleep(400,id);
+   await hint('Резерв — <em>100%</em>: акумулятор триматиме повний заряд на випадок відключень','#iRes',id,'l',2400);await ring('#iVal',id,900)}},
+ {who:BI,inst:1,app:1,t:'Заряд від мережі',url:'',sum:'Grid charging має бути увімкнено: акумулятор заряджається від мережі. Enable ToU schedule — вимкнено.',
+  html:()=>APP(SHOT('i3b')+SV('iGrid',400,995,84,50)+SV('iTou',400,892,84,50)+SV('iGridRow',24,978,482,82)+SV('iTouRow',24,876,482,82)),
+  go:async id=>{await sleep(400,id);
+   await hint('<em>Grid charging</em> увімкнено: акумулятор заряджається від мережі','#iGridRow',id,'l',2000);await ring('#iGrid',id,900);
+   await hint('<em>Enable ToU schedule</em> — вимкнено','#iTouRow',id,'l',1600);await ring('#iTou',id,800)}},
+ {who:BI,inst:1,app:1,t:'Прошивка інвертора',url:'',sum:'Підключіть телефон до інтернету і відкрийте ⚙ → Upgrade. New біля DSP1, ARM і BMS означає, що для інвертора є нова прошивка. Оновлюйте, коли є мережа, а після оновлення зарядіть акумулятор до 100% — правила нижче на сторінці.',
+  html:()=>APP(SHOT('i5')+SV('iFw',22,183,486,340)),
+  go:async id=>{await sleep(400,id);
+   await hint('⚙ → <em>Upgrade</em>. Щоб побачити нові версії, телефону потрібен інтернет','#pscr',id,'l',2400);
+   await hint('<em>New</em> біля DSP1, ARM і BMS — є нова прошивка інвертора','#iFw',id,'l',2200);await ring('#iFw',id,900);
+   await hint('Оновлюйте, коли є мережа. Після оновлення — заряд до <em>100%</em>. Правила — нижче на сторінці',null,id,null,3000)}}
+];
+const S_LOG=[
+ {who:BI,inst:1,app:1,t:'Локальний режим',url:'',sum:'Станьте біля інвертора з телефоном, відкрийте My Livoltek і натисніть Go Local Mode → Wi-Fi Mode. Входити в акаунт не треба. Мережі логера не видно — виберіть Bluetooth Mode, далі все те саме.',html:()=>APP(A_LOGIN),
+  go:async id=>{await sleep(400,id);
+   await hint('Станьте біля інвертора з телефоном: Wi‑Fi і Bluetooth увімкнені','#lInv',id,'r',1800);
+   await hint('Вогник <em>COM</em> показує зв’язок логера. Після налаштування він світитиметься рівним зеленим','#lCom',id,'b',2400);await ring('#lCom',id,900);
+   await hint('Відкрийте застосунок <em>My Livoltek</em>. Входити в акаунт не треба','#pscr',id,'l',1700);
+   await hint('Натисніть <em>Go Local Mode</em>','#aGoLocal',id,'l',900);await click('#aGoLocal',id);scr(A_GOLOCAL);await sleep(500,id);
+   await hint('Мережі логера не видно? Тоді <em>Bluetooth Mode</em>, далі все те саме','#aBtMode',id,'l',2000);
+   await hint('Виберіть <em>Wi‑Fi Mode</em>','#aWifiMode',id,'l',900);await click('#aWifiMode',id);await sleep(300,id)}},
+ {who:BI,inst:1,app:1,t:'Мережа логера',url:'',sum:'Телефон відкриє налаштування Wi-Fi. Підключіться до мережі логера LTKAP-…; пароль за замовчуванням admin123456. На Android, коли телефон попередить, що інтернету немає, виберіть «Завжди підключатися». Потім поверніться в застосунок.',html:()=>APP(A_WLAN),
+  go:async id=>{await sleep(400,id);
+   await hint('Телефон відкриє налаштування Wi‑Fi. Виберіть мережу логера <em>LTKAP-…</em>','#aLtk',id,'l',1700);await click('#aLtk',id);showE('#aPwDlg');await sleep(400,id);
+   await hint('Пароль за замовчуванням — <em>admin123456</em>','#aLtkPw',id,'l',1400);await type('#aLtkPw','admin123456',id,1);
+   await hint('Натисніть <em>Підключити</em>','#aConn',id,'l',700);await click('#aConn',id);hideE('#aPwDlg');setVal('#aLtkS','Підключено');at('#aLtk').classList.add('cn');setVal('#aOffS','Збережено');at('#aOff').classList.remove('cn');await sleep(600,id);
+   await hint('На Android телефон попередить, що інтернету немає — виберіть <em>Завжди підключатися</em>','#aLtk',id,'l',2400);
+   await hint('Підключено. Поверніться в застосунок <em>My Livoltek</em>','#aLtk',id,'l',1500)}},
+ ...L_NET,
+ ...V1,L_FW,
+ {who:MR,t:'Станція Online',url:'evs.livoltek-portal.com/#/agent/powerManagement',sum:'Коли логер передасть дані, станція у вашому кабінеті Livoltek стане Online: з’являться заряд і час оновлення.',html:()=>SITESL(false),
+  go:async id=>{await sleep(400,id);
+   await hint('Поки дані не прийшли, станція — <em>Being built</em>','#slSt',id,'b',1600);
+   await hint('Натисніть <em>Search</em>, щоб оновити список','#slSearch',id,'l',1400);await click('#slSearch',id);page.innerHTML=SITESL(true);await sleep(500,id);
+   await hint('<em>Online</em>, є заряд і час оновлення — логер працює','#slSt',id,'b',600);await move('#slSt',id);await ring('#slRow',id,1900);
+   await hint('Станція Offline? Перевірте Server Domain: Europe Site і Port L. Або напишіть менеджеру React',null,id,null,3000)}}
+];
+
+const S_CLIENT=[
+ {who:MR,t:'Меню End-user',url:'evs.livoltek-portal.com/#/agent/IndexPage',sum:'Наведіть на System Management → Organizations і натисніть End-user.',html:()=>hdr(0)+HOME+MENUS,
+  go:async id=>{await sleep(400,id);await menuNav(id,'#mEU','End-user');await sleep(300,id)}},
+ {who:MR,t:'Новий клієнт',url:'evs.livoltek-portal.com/#/agent/userManage',sum:'На сторінці End-user — усі ваші клієнти. Натисніть + Add End-user.',html:()=>EUPAGE(false),
+  go:async id=>{await sleep(400,id);
+   await hint('Тут список ваших клієнтів (End-user)','#bAddEU',id,'b',1300);
+   await hint('Натисніть <em>+ Add End-user</em>','#bAddEU',id,'r',800);await click('#bAddEU',id);await sleep(300,id)}},
+ {who:MR,t:'Дані клієнта',url:'evs.livoltek-portal.com/#/agent/userManage',sum:'Логін, ім’я, пошта й регіон клієнта. Пароль підставляється сам, тип — General User. Confirm.',html:()=>EUPAGE(false)+EUFORM,
+  go:async id=>{await sleep(400,id);
+   await hint('Логін клієнта — латиницею, без пробілів','#efLogin',id,'b',1100);await type('#efLogin','koval.home',id);
+   await hint('Ім’я клієнта — за бажанням','#efName',id,'b',700);await type('#efName','Ivan Koval',id);
+   await hint('Пароль підставляється сам — клієнт отримає його листом','#efPw',id,'l',1400);await move('#efPw',id);
+   await hint('Тип — <em>General User</em>, не міняйте','#efType',id,'r',1100);await move('#efType',id);
+   await hint('Пошта клієнта — на неї прийдуть логін і пароль','#efMail',id,'r',1200);await type('#efMail','client@example.com',id);
+   await hint('Регіон — <em>Ukraine</em>','#efReg',id,'l',800);await click('#efReg',id);showE('#ddEfReg');await sleep(300,id);await click('#oUA2',id);hideE('#ddEfReg');setVal('#efReg','Ukraine');await sleep(200,id);
+   await hint('Натисніть <em>Confirm</em>','#efOk',id,'r',700);await click('#efOk',id);await sleep(300,id)}},
+ {who:MR,t:'Клієнт у списку',url:'evs.livoltek-portal.com/#/agent/userManage',sum:'Клієнт з’явився у списку End-user. Логін і початковий пароль Livoltek надсилає йому на пошту.',html:()=>EUPAGE(true),
+  go:async id=>{await sleep(400,id);
+   await hint('Новий клієнт — <em>koval.home</em>','#euNew',id,'b',500);await move('#euNew',id);await ring('#euRow',id,1800);
+   await hint('Логін і початковий пароль Livoltek надішле клієнту на пошту. Далі — розділ 2: станція для цього клієнта',null,id,null,2800)}},
+ {who:'Клієнт',inst:1,t:'Лист із логіном і паролем',url:'mail.example.com/inbox',sum:'Клієнт отримує лист від Livoltek з логіном і початковим паролем — з ними він входить у застосунок My Livoltek або на сайті у вкладці End-user.',html:()=>CMAIL(false),
+  go:async id=>{await sleep(400,id);
+   await hint('Клієнту приходить лист від <em>hi@livoltek.com</em>','#cm1',id,'r',1300);await click('#cm1',id);page.innerHTML=CMAIL(true);await sleep(700,id);
+   await hint('Логін і початковий пароль','#cmCred',id,'l',1200);await move('#cmCred',id);await ring('#cmCred',id,1300);
+   await hint('З ними клієнт входить у застосунок <em>My Livoltek</em> або на сайті у вкладці <em>End-user</em>',null,id,null,2800)}}
+];
+
+const S_SITE=[
+ {who:MR,t:'Нова станція',url:'evs.livoltek-portal.com/#/agent/IndexPage',sum:'Відкрийте Sites і натисніть + Add Site.',html:()=>hdr(0)+HOME,
+  go:async id=>{await sleep(400,id);
+   await hint('Відкрийте розділ <em>Sites</em>','#nSites',id,'b',900);await click('#nSites',id);url.textContent='evs.livoltek-portal.com/#/agent/powerManagement';page.innerHTML=SITES(false);await sleep(400,id);
+   await hint('Натисніть <em>+ Add Site</em>','#bAddSite',id,'r',800);await click('#bAddSite',id);await sleep(300,id)}},
+ {who:MR,t:'Клієнт станції',url:'evs.livoltek-portal.com/#/agent/powerManagement',sum:'У полі End-user Account знайдіть клієнта з розділу 1 за логіном або поштою. Якщо клієнта ще немає, його можна створити тут же кнопкою + Add.',html:()=>SITES(false)+DRAWER(),
+  go:async id=>{await sleep(400,id);
+   await hint('Знайдіть клієнта з розділу 1 — за логіном або поштою','#euIn',id,'l',1300);await type('#euIn','koval',id);showE('#euDD');await sleep(400,id);
+   await hint('Виберіть клієнта','#euOpt',id,'l',700);await click('#euOpt',id);hideE('#euDD');setVal('#euIn','koval.home(client@example.com)');await sleep(300,id);
+   await hint('Клієнта ще немає? Його можна створити тут же — <em>+ Add</em>','#euAdd',id,'b',1600)}},
+ {who:MR,t:'Інсталятор і адреса',url:'evs.livoltek-portal.com/#/agent/powerManagement',sum:'Інсталятор — ваша компанія, вона одна в списку. Далі назва станції, адреса на мапі, часовий пояс Kyiv і дозвіл власника — Yes.',html:()=>SITES(false)+DRAWER({eu:1})+MAPW,
+  go:async id=>{await sleep(400,id);
+   await hint('Поле <em>Installer</em> — це ваша компанія','#dsInst',id,'l',1100);await click('#dsInst',id);at('#casc').classList.add('show');await sleep(300,id);
+   await hint('У списку тільки ваша компанія — виберіть її','#cDealer',id,'r',1300);await click('#cDealer',id);at('#casc').classList.remove('show');setVal('#dsInst','UA0032ABCD(SunMontazh)');await sleep(200,id);
+   await hint('Назва станції','#dsName',id,'b',700);await type('#dsName','Koval house',id);
+   await hint('Адреса — натисніть і знайдіть на мапі','#dsAddr',id,'l',900);await click('#dsAddr',id);showE('#mapWrap');await sleep(400,id);
+   await type('#mapQ','Prykladna St 1, Odesa',id);showE('#mapDD');await sleep(300,id);await click('#mapSug',id);hideE('#mapDD');showE('#mapPin');showE('#mapBar');await sleep(700,id);
+   await hint('Перевірте адресу й натисніть <em>Confirm</em>','#mapOk',id,'l',800);await click('#mapOk',id);hideE('#mapWrap');setVal('#dsAddr','Prykladna St, 1, Odesa, Ukraine');
+   await hint('Часовий пояс — <em>Kyiv</em>','#dsTz',id,'l',800);await click('#dsTz',id);showE('#ddTz');await sleep(250,id);await click('#oKyiv',id);hideE('#ddTz');setVal('#dsTz','Kyiv');
+   await hint('Власник дав доступ — <em>Yes</em>','#dsYes',id,'r',900);await click('#dsYes',id);at('#dsYes').classList.add('on');await sleep(300,id)}},
+ {who:MR,t:'Система і тарифи',url:'evs.livoltek-portal.com/#/agent/powerManagement',sum:'Тип системи, потужність панелей у кВт·пік, валюта UAH. Тарифи вимкніть — інакше кабінет вимагатиме Rate type. Confirm.',html:()=>SITES(false)+DRAWER({eu:1,basic:1}),
+  go:async id=>{await sleep(400,id);at('#dsi').style.transform='translateY(-70px)';await sleep(600,id);
+   await hint('Тип системи','#dsType',id,'l',700);await click('#dsType',id);showE('#ddType');await sleep(300,id);await click('#oEss',id);hideE('#ddType');setVal('#dsType','Residential solar energy storage (ess)');at('#pvF').style.visibility='visible';await sleep(300,id);
+   await hint('Потужність панелей, кВт·пік','#dsPV',id,'b',800);await type('#dsPV','10',id);
+   await hint('Валюта підставляється сама — <em>UAH</em>','#dsCur',id,'l',1000);await move('#dsCur',id);
+   await hint('Вимкніть <em>Enable Buying Tariffs</em>, інакше кабінет вимагатиме Rate type','#dsTar',id,'r',1400);await click('#dsTar',id);at('#dsTar').classList.add('off');at('#rateF').style.display='none';await sleep(300,id);
+   await hint('Натисніть <em>Confirm</em>','#dsOk',id,'l',700);await click('#dsOk',id);await sleep(300,id)}},
+ {who:MR,t:'Логер станції',url:'evs.livoltek-portal.com/#/agent/powerManagement',sum:'На питання Add new device? — Confirm. Тип Datalogger, модель PSD300-WiNet, SN з наліпки логера, Confirm.',html:()=>SITES(false)+DRAWER({eu:1,basic:1,sys:1})+TIPBOX,
+  go:async id=>{await sleep(400,id);
+   await hint('Кабінет питає, чи додати пристрій — <em>Confirm</em>','#tbOk',id,'r',1100);await click('#tbOk',id);page.innerHTML=SITES(false)+DEV;await sleep(400,id);
+   await hint('Тип пристрою — <em>Datalogger</em>','#dvDL',id,'b',900);await click('#dvDL',id);at('#tPSD').classList.remove('on');at('#dvDL').classList.add('on');
+   await hint('Модель логера','#dvModel',id,'l',700);await click('#dvModel',id);showE('#ddDv');await sleep(300,id);
+   await hint('<em>PSD300-WiNet</em> — як на коробці','#dvM300',id,'r',800);await click('#dvM300',id);hideE('#ddDv');setVal('#dvModel','PSD300-WiNet');
+   await hint('SN — з наліпки на коробці логера','#dvSN',id,'l',1200);await type('#dvSN','P32A0L12345678',id);
+   await hint('Натисніть <em>Confirm</em>','#dvOk',id,'l',700);await click('#dvOk',id);showE('#toast');await sleep(1300,id)}},
+ {who:MR,t:'Станція в списку',url:'evs.livoltek-portal.com/#/agent/powerManagement',sum:'Станція з’явилася в Sites зі статусом Being built. Далі — розділ 3: налаштуйте логер PSD300-WiNet у застосунку My Livoltek.',html:()=>SITES(true),
+  go:async id=>{await sleep(400,id);
+   await hint('Нова станція в списку — <em>Being built</em>','#stNewSt',id,'b',500);await move('#stNewSt',id);await ring('#stNewRow',id,1800);
+   await hint('Далі — розділ 3: налаштуйте логер <em>PSD300-WiNet</em> у застосунку <em>My Livoltek</em>',null,id,null,3000)}}
+];
+
+const IP='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z"/></svg>',IS='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg>';
+const setBtn=()=>{let t,ic;if(done){t='Ще раз';ic=IP}else if(RM){t='Далі';ic=IP}else if(paused){t='Продовжити';ic=IP}else{t='Пауза';ic=IS}bPlay.innerHTML=ic+'<span>'+t+'</span>';view.classList.toggle('p',paused&&!done&&!RM);if(vlive){if(paused)rv.pause();else rv.play().catch(()=>{})}};
+const show=i=>{idx=i;spent=0;track=true;hl.style.display='none';tipEl.className='';const s=S[i];stage.classList.toggle('app',!!s.app);rv.classList.toggle('on',!!s.vid);spd.classList.remove('on');if(!s.vid)vstop();url.textContent=s.url;page.innerHTML=s.html();who.textContent=s.who;who.className='who'+(s.inst?' i':'');cap.textContent=RM?s.sum:'';banR.textContent=s.who;banT.textContent='Крок '+(i+1)+' з '+S.length+' · '+s.t;ban.className=s.inst?'i':'';steps.forEach((b,j)=>{b.classList.toggle('on',j===i);b.classList.toggle('done',j<i);if(j===i)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});segs.forEach((b,j)=>{b.style.width=j<i?'100%':'0%'})};
+const play=async i=>{const id=++run;done=false;show(i);setBtn();try{await S[i].go(id);track=false;segs[i].style.width='100%';if(spent>0)est[i]=spent;if(i===S.length-1){done=true;setBtn();return}if(RM)return;await sleep(1700,id);play(i+1)}catch(e){if(e!==0)console.error(e)}};
+
+const SEC={client:{S:S_CLIENT,est:[6000,4000,20000,6000,9000]},site:{S:S_SITE,est:[6000,7000,26000,15000,16000,7500]},logger:{S:S_LOG,est:[14500,11000,6500,17000,6500,34500,21000,15500,11000]},inverter:{S:S_INVR,est:[6500,5500,6500,8500,5000,8000]}};
+const setSec=(key,go)=>{if(!SEC[key])key='client';secK=key;S=SEC[key].S;est=SEC[key].est.slice();
+ $$('.secs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.sec===key?'true':'false'));
+ $$('.sx').forEach(p=>{p.hidden=!p.dataset.sec.split(' ').includes(key)});
+ $$('.rs').forEach(r=>{r.hidden=r.dataset.sec!==key});
+ steps=$$('.rs[data-sec="'+key+'"] button');
+ bar.innerHTML=S.map(()=>'<i><b></b></i>').join('');segs=[...bar.querySelectorAll('b')];
+ paused=false;done=false;
+ if(go)play(0);else{run++;show(0);setBtn()}};
+bPlay.addEventListener('click',e=>{e.stopPropagation();if(done){paused=false;play(0)}else if(RM){play(Math.min(S.length-1,idx+1))}else{paused=!paused;setBtn()}});
+view.addEventListener('click',()=>bPlay.click());
+bPrev.addEventListener('click',()=>{paused=false;play(Math.max(0,idx-1))});
+bNext.addEventListener('click',()=>{paused=false;play(Math.min(S.length-1,idx+1))});
+bAgain.addEventListener('click',()=>{paused=false;play(0)});
+$$('.rs button').forEach(b=>b.addEventListener('click',()=>{paused=false;play(+b.dataset.i)}));
+$$('.secs button').forEach(b=>b.addEventListener('click',()=>{const key=b.dataset.sec;if(location.hash!=='#'+key)location.hash=key;else setSec(key,true)}));
+addEventListener('hashchange',()=>{const key=location.hash.slice(1);if(SEC[key]&&key!==secK)setSec(key,true)});
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')bNext.click();else if(e.key==='ArrowLeft')bPrev.click()});
+const start=SEC[location.hash.slice(1)]?location.hash.slice(1):'client';
+const PH_L=649,PH_R=921;
+const camMid=()=>stage.classList.contains('app')?(PH_L+PH_R)/2:camGoal+camW/2;
+const camAim=()=>{const app=stage.classList.contains('app');let a0=1e9,a1=-1e9;
+ const add=(p,q)=>{if(p<a0)a0=p;if(q>a1)a1=q};
+ if(tipEl.classList.contains('on'))add(tipEl.offsetLeft-10,tipEl.offsetLeft+tipEl.offsetWidth+10);
+ if(hl.style.display==='block')add(hl.offsetLeft-8,hl.offsetLeft+hl.offsetWidth+8);
+ const useCur=!app||cx>PH_L-80;let g=app?(PH_L+PH_R)/2-camW/2:camGoal;
+ const into=(p,q)=>{if(q-p>camW-8)return(p+q)/2-camW/2;let h=g;if(p<h+4)h=p-4;if(q>h+camW-4)h=q-camW+4;return h};
+ if(a1>a0){const c0=Math.min(a0,cx-40),c1=Math.max(a1,cx+40);g=useCur&&c1-c0<=camW-8?into(c0,c1):into(a0,a1)}
+ else if(useCur)g=into(cx-40,cx+40);
+ camGoal=Math.max(0,Math.min(1000-camW,g))};
+camTick=t=>{camRaf=0;if(!cam)return;camAim();const dt=camT?Math.min(64,t-camT):16;camT=t;const d=camGoal-camX;
+ if(RM||Math.abs(d)<.3)camX=camGoal;else camX+=d*(1-Math.exp(-dt/170));camApply();camRaf=requestAnimationFrame(camTick)};
+place(cx,cy,0);setSec(start,false);
+if(cam){camAim();camX=camGoal;camApply();if(!camRaf)camRaf=requestAnimationFrame(camTick)}
+(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>play(0));
+}
+</script>
+</body>
+</html>
