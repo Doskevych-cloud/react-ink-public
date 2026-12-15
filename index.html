@@ -951,7 +951,7 @@ const PT_WITH_VAT = '6a417c18-3eec-11f1-870a-107c6149f3d7'; // РЕ, Гурто�
 // Інструкції для дилерів (з 15.12.2026) — у колонці «Документи» під даташитом, на мобілці — поруч із PDF.
 // Поки бекенд не віддає manual_url, прив'язка за моделлю в назві (той самий список — у cabinet.html).
 const MANUAL_MODELS = [
-  [/AES1-5KEG1|AES-5KWH-?G1/i, '/livoltek-guide/'],   // Livoltek All-in-One: інвертор і акумулятор
+  [/AES1-5KEG1/i, '/livoltek-guide/'],   // Livoltek All-in-One — лише інвертор: для акумулятора та сама інструкція
 ];
 const manualFor = (name, url) => url || (MANUAL_MODELS.find(([re]) => re.test(name || '')) || [])[1] || null;
 
