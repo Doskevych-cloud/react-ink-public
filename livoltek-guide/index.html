@@ -11,7 +11,7 @@ gtag('js', new Date());
 gtag('config', 'G-8P7TF4SV17');
 </script>
 <title>Інструкції Livoltek для дилерів · React</title>
-<meta name="description" content="Анімовані інструкції для дилерів React: як додати клієнта і станцію в кабінеті Livoltek, налаштувати логер PSD300-WiNet та інвертор Livoltek All-in-One.">
+<meta name="description" content="Анімовані інструкції для дилерів React: як у застосунку My Livoltek додати клієнта і станцію, налаштувати логер PSD300-WiNet та інвертор Livoltek All-in-One.">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://react.ink/livoltek-guide/">
 <meta property="og:type" content="website">
@@ -403,28 +403,34 @@ body.cam #tip{font-size:18px;padding:10px 13px}
 #stage.app #page{background:linear-gradient(160deg,#F4F1EA 0%,#E6E0D3 100%)}
 .invcap,.stl{color:#5C6068}
 .invsvg{position:absolute;left:24px;top:62px;width:270px;height:510px;overflow:visible}
+.phone{left:355px}
+.invbox{position:absolute;left:0;top:0;width:1000px;height:620px;transform:translateX(341px)}
 .invcap{left:94px;top:50px;width:180px}
-#rv{position:absolute;left:649px;top:19px;width:272px;height:582px;border-radius:32px;object-fit:contain;background:#000;display:none;z-index:2;pointer-events:none}
+#rv{position:absolute;left:364px;top:19px;width:272px;height:582px;border-radius:32px;object-fit:contain;background:#000;display:none;z-index:2;pointer-events:none}
 #rv.on{display:block}
-#spd{position:absolute;left:858px;top:66px;z-index:3;display:none;padding:3px 10px;border-radius:999px;background:#E2872E;color:#17191D;font:700 13px/1.2 "Schibsted Grotesk",Inter,Arial,sans-serif}
+#spd{position:absolute;left:573px;top:66px;z-index:3;display:none;padding:3px 10px;border-radius:999px;background:#E2872E;color:#17191D;font:700 13px/1.2 "Schibsted Grotesk",Inter,Arial,sans-serif}
 #spd.on{display:block}
 .va{position:absolute}
 .shot{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;background:#000;border-radius:32px;z-index:1}
 .sinp{position:absolute;display:none;z-index:3;background:#2b2c2e;color:#e8e8e8;font:500 12.5px Inter,Arial,sans-serif;padding-left:3px}
 .sinp.on{display:block}
+.tinp{position:absolute;display:none;z-index:3;background:#fff;color:#1c1c1e;font-family:Inter,Arial,sans-serif;font-weight:400;padding-left:2px;white-space:nowrap;overflow:hidden}
+.tinp.on{display:block}
+.tinp.on::after{content:"";display:inline-block;width:1px;height:1.1em;margin-left:1px;vertical-align:-0.15em;background:#2f6fde;animation:tcar 1s steps(1) infinite}
+@keyframes tcar{50%{opacity:0}}
 .holdr{position:absolute;width:48px;height:48px;border-radius:50%;background:conic-gradient(#E2872E var(--p,0deg),rgba(226,135,46,.25) 0);-webkit-mask:radial-gradient(circle,transparent 15px,#000 16px);mask:radial-gradient(circle,transparent 15px,#000 16px);z-index:19;pointer-events:none}
 </style>
 <main class="band hero"><div class="wrap">
 <h1>Інструкції Livoltek для дилерів</h1>
-<p class="lead">Чотири анімації з підказками прямо в кадрі: додати клієнта, створити йому станцію, налаштувати логер PSD300-WiNet та інвертор. Анімація програється сама. Щоб поставити її на паузу, натисніть на екран.</p>
+<p class="lead">Чотири анімації з підказками прямо в кадрі: додати клієнта, створити йому станцію, налаштувати логер PSD300-WiNet та інвертор — усе з телефона, у застосунку My Livoltek. Анімація програється сама. Щоб поставити її на паузу, натисніть на екран.</p>
 <div class="secs" role="tablist" aria-label="Розділи">
  <button type="button" role="tab" data-sec="client" aria-selected="true">1. Додати клієнта</button>
  <button type="button" role="tab" data-sec="site" aria-selected="false">2. Додати станцію</button>
  <button type="button" role="tab" data-sec="logger" aria-selected="false">3. Логер PSD300-WiNet</button>
  <button type="button" role="tab" data-sec="inverter" aria-selected="false">4. Налаштування інвертора</button>
 </div>
-<p class="slead sx" data-sec="client">Створіть клієнту акаунт (End-user) у своєму кабінеті Livoltek. Логін і початковий пароль Livoltek надішле клієнту на пошту.</p>
-<p class="slead sx" data-sec="site" hidden>Створіть станцію для клієнта з розділу 1: клієнт, ваша компанія як інсталятор, адреса, тип системи й логер.</p>
+<p class="slead sx" data-sec="client">Клієнта (End-user) створюють у застосунку <b>My Livoltek</b>, прямо у формі нової станції. Логін і початковий пароль Livoltek надішле клієнту на пошту.</p>
+<p class="slead sx" data-sec="site" hidden>У тій самій формі заповніть станцію: назва, адреса, дозвіл власника, тип системи й тарифи. Потім додайте до станції логер <b>PSD300-WiNet</b>.</p>
 <p class="slead sx" data-sec="logger" hidden>Логер <b>PSD300-WiNet</b> підключають до інтернету біля інвертора, у застосунку <b>My Livoltek</b>: сервер Europe Site з портом L, Wi‑Fi роутера 2,4 ГГц і нова прошивка логера.</p>
 <p class="slead sx" data-sec="inverter" hidden>Через той самий локальний режим (розділ 3, кроки 1–2) налаштуйте інвертор: режим <b>Backup</b>, резерв заряду 100% і заряд від мережі. Там же видно, чи є нова прошивка.</p>
 <div class="player">
@@ -450,32 +456,33 @@ body.cam #tip{font-size:18px;padding:10px 13px}
    <button id="bAgain" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2a6 6 0 1 0 6 6h-2a4 4 0 1 1-4-4v3l4-4-4-4z"/></svg><span>Спочатку</span></button>
    <div class="bar" id="bar"></div>
   </div>
-  <p class="note sx" data-sec="client site">Дані на анімації умовні, інтерфейс кабінету спрощено.</p>
+  <p class="note sx" data-sec="client site">Кадри із запису екрана iPhone, застосунок My Livoltek. Дані клієнта й номер логера умовні, пароль приховано, інші станції у списку розмито.</p>
   <p class="note sx" data-sec="logger" hidden>Кроки 3, 4 і 8 — кадри з відео налаштування PSD300-WiNet, 5–7 — запис екрана з реального налаштування, очікування прискорено у 8 разів. У кроках 1, 2 і 9 дані умовні, інтерфейс спрощено.</p>
   <p class="note sx" data-sec="inverter" hidden>Кадри з відео налаштування PSD300-WiNet, застосунок My Livoltek 4.6.3. Номер інвертора приховано.</p>
  </div>
  <nav class="rail" id="rail" aria-label="Кроки">
   <div class="rs" data-sec="client">
-   <div><h2>У кабінеті Livoltek</h2><ol>
-    <li><button type="button" data-i="0"><span class="n">1</span>Меню End-user</button></li>
-    <li><button type="button" data-i="1"><span class="n">2</span>Новий клієнт</button></li>
-    <li><button type="button" data-i="2"><span class="n">3</span>Дані клієнта</button></li>
-    <li><button type="button" data-i="3"><span class="n">4</span>Клієнт у списку</button></li>
+   <div><h2>У застосунку My Livoltek</h2><ol>
+    <li><button type="button" data-i="0"><span class="n">1</span>Нова станція</button></li>
+    <li><button type="button" data-i="1"><span class="n">2</span>Поле Owner</button></li>
+    <li><button type="button" data-i="2"><span class="n">3</span>Новий клієнт</button></li>
+    <li><button type="button" data-i="3"><span class="n">4</span>Дані клієнта</button></li>
+    <li><button type="button" data-i="4"><span class="n">5</span>Create End-user</button></li>
+    <li><button type="button" data-i="5"><span class="n">6</span>Клієнт у формі</button></li>
    </ol></div>
    <div><h2>Клієнт</h2><ol>
-    <li><button type="button" data-i="4"><span class="n">5</span>Лист із логіном і паролем</button></li>
+    <li><button type="button" data-i="6"><span class="n">7</span>Лист із логіном і паролем</button></li>
    </ol></div>
   </div>
   <div class="rs" data-sec="site" hidden>
-   <div><h2>У кабінеті Livoltek</h2><ol>
-    <li><button type="button" data-i="0"><span class="n">1</span>Нова станція</button></li>
-    <li><button type="button" data-i="1"><span class="n">2</span>Клієнт станції</button></li>
-    <li><button type="button" data-i="2"><span class="n">3</span>Інсталятор і адреса</button></li>
-    <li><button type="button" data-i="3"><span class="n">4</span>Система і тарифи</button></li>
-    <li><button type="button" data-i="4"><span class="n">5</span>Логер станції</button></li>
-   </ol></div>
-   <div><h2>Результат</h2><ol>
+   <div><h2>У застосунку My Livoltek</h2><ol>
+    <li><button type="button" data-i="0"><span class="n">1</span>Назва й інсталятор</button></li>
+    <li><button type="button" data-i="1"><span class="n">2</span>Адреса</button></li>
+    <li><button type="button" data-i="2"><span class="n">3</span>Дозвіл власника</button></li>
+    <li><button type="button" data-i="3"><span class="n">4</span>Тип системи</button></li>
+    <li><button type="button" data-i="4"><span class="n">5</span>Тарифи</button></li>
     <li><button type="button" data-i="5"><span class="n">6</span>Станція в списку</button></li>
+    <li><button type="button" data-i="6"><span class="n">7</span>Логер станції</button></li>
    </ol></div>
   </div>
   <div class="rs" data-sec="logger" hidden>
@@ -539,7 +546,8 @@ body.cam #tip{font-size:18px;padding:10px 13px}
 <h2>Корисно знати</h2>
 <div class="tg">
  <div><h3>Клієнт не отримав лист?</h3><p>Лист з логіном і паролем приходить від <b>hi@livoltek.com</b> з темою «Ваш обліковий запис кінцевого користувача створено». Попросіть клієнта перевірити «Спам», а в Gmail — ще й вкладку «Оновлення».</p></div>
- <div><h3>Клієнта ще немає?</h3><p>Його можна створити прямо у формі станції: біля поля <b>End-user Account</b> натисніть <b>+ Add</b>. Форма та сама, що в розділі 1.</p></div>
+ <div><h3>Клієнт уже є?</h3><p>У формі станції в полі <b>Owner</b> відкрийте вкладку <b>Search</b> і знайдіть клієнта за логіном або поштою. Новий акаунт створювати не треба.</p></div>
+ <div><h3>Зручніше з комп’ютера?</h3><p>Те саме є в кабінеті <b>evs.livoltek-portal.com</b>, вкладка Distributor/Installer. Клієнт: System Management → Organizations → End-user → <b>+ Add End-user</b>. Станція: Sites → <b>+ Add Site</b>.</p></div>
  <div><h3>COM світиться, а станція Offline?</h3><p>Вогник <b>COM</b> рівний зелений — Wi‑Fi є. Тоді відкрийте ⚙ → Inverter Settings → Network → <b>Server Domain</b>, затисніть <b>Europe Site</b> на 3 секунди й перевірте, що <b>Port</b> — L. Збережіть і пройдіть кроки ще раз: скидати логер не потрібно.</p></div>
  <div><h3>Мережа логера</h3><p>Телефон підключається до Wi‑Fi логера з назвою <b>LTKAP-…</b>, пароль за замовчуванням <b>admin123456</b>. На Android, коли телефон попередить, що інтернету немає, виберіть <b>«Завжди підключатися»</b>. Мережі не видно? У Go Local Mode виберіть <b>Bluetooth Mode</b>, далі кроки ті самі.</p></div>
  <div><h3>Тільки 2,4 ГГц</h3><p>Логер працює лише з Wi‑Fi 2,4 ГГц. Якщо роутер роздає тільки 5 ГГц, увімкніть у ньому 2,4 ГГц.</p></div>
@@ -563,28 +571,11 @@ const fit=()=>{const w=view.clientWidth;if(!w)return;
  k=w/camW;camApply();if(cam&&camTick&&!camRaf){camT=0;camRaf=requestAnimationFrame(camTick)}};
 const fitObs=new ResizeObserver(fit);fitObs.observe(view);fit();
 
-const RC='UA0032UAF8(React)';
 const F=(id,l,req,val,kind)=>{const c=kind==='ro'?' ro':kind==='rs'?' ro sel':kind==='s'?' sel':'';const ph=(kind==='s'||kind==='rs')?'Please select':'Please enter';return '<div class="fld"><label>'+(req?'<i>*</i>':'')+l+'</label><div class="inp'+c+'"'+(id?' id="'+id+'"':'')+'>'+(val!=null?val:'<span class="v"></span><span class="ph">'+ph+'</span>')+'</div></div>'};
-const PH='<span class="v"></span><span class="ph">Please select</span>';
 const NAV=['Homepage','Sites','Devices ▾','O&amp;M ▾','Customer Service ▾','System Management ▾'],NID=['nHome','nSites','nDev','nOM','nCS','nSys'];
 const hdr=on=>`<div class="hdr"><span class="logo">LIVOLTEK</span><div class="nav">${NAV.map((t,i)=>`<span id="${NID[i]}"${i===on?' class="on"':''}>${t}</span>`).join('')}</div><div class="me"><span>English ▾</span><b></b><span>sunmontazh ▾</span></div></div>`;
-const BARS=[40,62,55,80,74,96,88,70,92,60,84,78].map((h,i)=>`<rect x="${i*46+8}" y="${130-h}" width="28" height="${h}" rx="3" fill="#cfe0fb"/>`).join('');
-const HOME=`<div class="home"><div class="card"><h4>Generation Status</h4><div class="ph2" style="width:72%"></div><div class="ph2" style="width:48%"></div><div class="ph2" style="width:60%"></div></div><div class="card"><h4>Site Status</h4><svg width="92" height="92" viewBox="0 0 96 96"><circle cx="48" cy="48" r="36" fill="none" stroke="#e6eaf1" stroke-width="12"/><circle cx="48" cy="48" r="36" fill="none" stroke="#3a7be0" stroke-width="12" stroke-dasharray="160 227" transform="rotate(-90 48 48)"/></svg></div><div class="card"><h4>Daily Alarms</h4><div class="ph2" style="width:80%"></div><div class="ph2" style="width:44%"></div></div><div class="card"><h4>Inverter</h4><div class="ph2"></div><div class="ph2" style="width:58%"></div><div class="ph2" style="width:70%"></div></div><div class="card wide"><h4>PV Yield</h4><svg width="100%" height="130" viewBox="0 0 560 130" preserveAspectRatio="none">${BARS}</svg></div></div>`;
-const MENUS='<div class="menu" id="m1"><div id="mOrg">Organizations ‹</div></div><div class="menu" id="m2"><div id="mO">Organization</div><div>Member</div><div id="mIR">Invitation Review</div><div>Device Library</div><div id="mEU">End-user</div></div>';
-const EUROWS=[['bondar.home','Olena Bondar','bondar@example.com','2026-11-28 12:05'],['melnyk.home','Petro Melnyk','melnyk@example.com','2026-11-02 16:40']];
-const EUPAGE=nw=>hdr(5)+`<div class="crumb">System Management / Organizations / End-user</div><div class="card"><div class="flt">${F('','Login Account')}${F('','Name')}${F('','Email')}${F('','Register Type',0,null,'s')}<span class="btn" style="margin-left:auto">Search</span><span class="btn gh">Reset</span></div></div><div class="card"><span class="btn" id="bAddEU">+ Add End-user</span><table class="tb"><tr><th>No.</th><th>Login Account</th><th>Name</th><th>Region</th><th>Email</th><th>Register Type</th><th>Type</th><th>Creation Time</th></tr>${(nw?[['koval.home','Ivan Koval','client@example.com','2026-12-15 09:20']]:[]).concat(EUROWS).map((r,i)=>{const n=nw&&i===0;return `<tr${n?' class="new" id="euRow"':''}><td>${i+1}</td><td${n?' id="euNew"':''}>${r[0]}</td><td>${r[1]}</td><td>Ukraine</td><td>${r[2]}</td><td>System creation</td><td>General User</td><td>${r[3]}</td></tr>`}).join('')}</table></div>`;
-const EUFORM=`<div class="mask"></div><div class="dlg" style="left:250px;top:50px;width:500px"><div class="dh">Add End-user<span>×</span></div><div class="g2" style="padding:14px 18px">${F('efLogin','Login Account',1)}${F('efName','Full Name(Optional)')}<div class="fld"><label>Password</label><div class="inp ro" id="efPw">••••••••</div></div><div class="fld"><label>Type</label><div class="inp sel" id="efType">General User</div></div>${F('','Mobile Phone(Optional)')}${F('efMail','Email',1)}<div class="fld"><label><i>*</i>Region</label><div class="inp sel" id="efReg">${PH}</div><div class="dd" id="ddEfReg"><div>Poland</div><div id="oUA2">Ukraine</div><div>United Kingdom</div></div></div></div><div class="fld" style="margin:0 18px 14px"><label>Note</label><div class="inp ta"><span class="ph">Please enter</span></div></div><div class="df"><span class="btn gh">Cancel</span><span class="btn" id="efOk">Confirm</span></div></div>`;
-const CMAIL=open=>`<div class="ml"><div class="side"><div class="on">Вхідні</div><div>Надіслані</div><div>Чернетки</div><div>Спам</div></div><div class="list"><div class="mi unr${open?' sel':''}" id="cm1"><span class="t">09:20</span><b>Livoltek</b><span class="s">Ваш обліковий запис кінцевого користувача створено</span></div><div class="mi"><span class="t">Вчора</span><b>SunMontazh</b><span class="s">Комерційна пропозиція на СЕС 10 кВт</span></div></div><div class="rd">${open?`<h3>Ваш обліковий запис кінцевого користувача створено</h3><div class="from"><b>Livoltek</b> &lt;hi@livoltek.com&gt; · кому: client@example.com</div><p>Dear Customer,<br>Thanks for choosing Livoltek as your preferred inverter manufacturer!<br>Your account is as follows:</p><p class="cred" id="cmCred">Username: koval.home<br>Initial Password: ••••••••</p><p>Welcome to visit us on www.livoltek-portal.com</p><p>Best Regards,<br>Livoltek</p>`:'<div class="empty">Виберіть лист</div>'}</div></div>`;
-const SROWS=[['Bondar house','UA0032ABCD(SunMontazh)','2026-11-28 12:10'],['Melnyk house','UA0032ABCD(SunMontazh)','2026-11-02 16:45']];
-const SITES=nw=>hdr(1)+`<div class="card"><div class="flt">${F('','Site Name')}${F('','Installer')}${F('','System Type',0,null,'s')}${F('','Site Status',0,null,'s')}<span class="btn" style="margin-left:auto">Search</span><span class="btn gh">Reset</span></div></div><div class="card"><span class="btn" id="bAddSite">+ Add Site</span><table class="tb"><tr><th>No.</th><th>Site Name</th><th>Site Status</th><th>System Type</th><th>Installer</th><th>Region</th><th>Creation Time</th></tr>${(nw?[['Koval house','UA0032ABCD(SunMontazh)','2026-12-15 09:30']]:[]).concat(SROWS).map((r,i)=>{const n=nw&&i===0;return `<tr${n?' class="new" id="stNewRow"':''}><td>${i+1}</td><td class="lk">${r[0]}</td><td${n?' id="stNewSt"':''}><span class="tag2${n?'':' on'}">${n?'Being built':'Online'}</span></td><td>Residential solar energy storage (ess)</td><td>${r[1]}</td><td>Ukraine</td><td>${r[2]}</td></tr>`}).join('')}</table></div>`;
-const CASC=`<div class="casc" id="casc"><div class="cc"><div id="cDealer"><i class="rd"></i>UA0032ABCD(SunMontazh)</div></div></div>`;
-const DRAWER=(o={})=>`<div class="mask"></div><div class="drw"><div class="dh">Add Site<span>×</span></div><div class="dsc"><div class="dsi" id="dsi"${o.sys?' style="transform:translateY(-70px)"':''}><div class="sh">Customer Info.</div><div class="row1"><div class="fld" style="flex:1"><label><i>*</i>End-user Account</label><div class="inp" id="euIn">${o.eu?'koval.home(client@example.com)':'<span class="v"></span><span class="ph">Please input End-user account or email</span>'}</div><div class="dd" id="euDD"><div id="euOpt">koval.home(client@example.com)</div></div></div><span class="btn" id="euAdd">⊕ Add</span></div><div class="sh">Basic Info.</div><div class="g2"><div class="fld"><label><i>*</i>Installer</label><div class="inp sel" id="dsInst">${o.basic?'UA0032ABCD(SunMontazh)':PH}</div>${CASC}</div>${o.basic?F('','Site Name',1,'Koval house'):F('dsName','Site Name',1)}<div class="fld"><label><i>*</i>Site address</label><div class="inp" id="dsAddr">${o.basic?'Prykladna St, 1, Odesa, Ukraine':'<span class="v"></span><span class="ph">Please click icon and select site address</span>'}</div></div><div class="fld"><label><i>*</i>Timezone</label><div class="inp sel" id="dsTz">${o.basic?'Kyiv':PH}</div><div class="dd" id="ddTz"><div>Kaliningrad</div><div id="oKyiv">Kyiv</div><div>Minsk</div></div></div></div><div class="perm"><label><i>*</i>I have obtained owner’s permission to access to this site.</label><span class="rad${o.basic?' on':''}" id="dsYes"><i></i>Yes</span><span class="rad"><i></i>No</span></div><div class="sh">System Info.</div><div class="g2"><div class="fld"><label><i>*</i>System Type</label><div class="inp sel" id="dsType">${o.sys?'Residential solar energy storage (ess)':PH}</div><div class="dd" id="ddType"><div>Residential solar only</div><div id="oEss">Residential solar energy storage (ess)</div><div>Residential EV Charger</div><div>C&amp;I solar energy storage</div></div></div><div class="fld" id="pvF"${o.sys?'':' style="visibility:hidden"'}><label><i>*</i>PV capacity</label><div class="inp" id="dsPV">${o.sys?'10<span class="unit">kWp</span>':'<span class="v"></span><span class="ph">Please enter</span><span class="unit">kWp</span>'}</div></div><div class="fld"><label><i>*</i>Currency Selection</label><div class="inp sel" id="dsCur">Ukraine  UAH, ₴</div></div></div><div class="ttabs"><span class="on">Buying Tariffs</span><span>Feed-in Tariffs</span></div><span class="sw${o.sys?' off':''}" id="dsTar"><b></b>Enable Buying Tariffs</span><div class="fld" id="rateF" style="width:200px;margin-top:8px${o.sys?';display:none':''}"><label>Rate type</label><div class="inp sel"><span class="ph">Please select</span></div></div></div></div><div class="dft"><span class="btn gh">Cancel</span><span class="btn" id="dsOk">Confirm</span></div></div>`;
-const MAPSVG=`<svg width="568" height="330" viewBox="0 0 568 330" aria-hidden="true"><rect width="568" height="330" fill="#e9eee4"/><path d="M440 0h128v330H480c-18-70-28-140-40-200z" fill="#a9d3f0"/><g fill="#d9e2d2"><rect x="140" y="105" width="130" height="90" rx="4"/><rect x="20" y="20" width="80" height="55" rx="4"/><rect x="310" y="225" width="100" height="60" rx="4"/><rect x="150" y="225" width="110" height="60" rx="4"/></g><g stroke="#fff" stroke-width="10" fill="none"><path d="M0 90h440"/><path d="M0 210h460"/><path d="M120 0v330"/><path d="M290 0v330"/><path d="M0 300 430 40"/></g><path d="M0 150h450" stroke="#f6d27a" stroke-width="6"/><text x="160" y="254" font-size="13" fill="#6b7a5e" font-family="Inter,Arial,sans-serif">Odesa</text></svg>`;
-const PIN='<svg viewBox="0 0 26 34" width="26" height="34" aria-hidden="true"><path d="M13 33S2 20 2 12a11 11 0 0 1 22 0c0 8-11 21-11 21z" fill="#e53935"/><circle cx="13" cy="12" r="4" fill="#fff"/></svg>';
-const MAPW=`<div class="wrap2" id="mapWrap"><div class="mask2"></div><div class="mdl" style="left:200px;top:40px;width:600px"><div class="dh">Site address<span>×</span></div><div class="mapb">${MAPSVG}<div class="inp mq" id="mapQ"><span class="v"></span><span class="ph">Search Map</span></div><div class="dd" id="mapDD"><div id="mapSug">Prykladna St, 1, Odesa, Odesa Oblast, Ukraine</div></div><div class="pin" id="mapPin">${PIN}</div><div class="mbar" id="mapBar">Prykladna St, 1, Odesa, Odesa Oblast, Ukraine</div><span class="btn" id="mapOk">Confirm</span></div></div></div>`;
-const TIPBOX=`<div class="mask2"></div><div class="mdl" style="left:330px;top:200px;width:340px"><div class="dh">Tips<span>×</span></div><p style="margin:0;padding:16px 18px;font-size:13px">Add new device?</p><div class="df"><span class="btn gh">Cancel</span><span class="btn" id="tbOk">Confirm</span></div></div>`;
+const CMAIL=open=>`<div class="ml"><div class="side"><div class="on">Вхідні</div><div>Надіслані</div><div>Чернетки</div><div>Спам</div></div><div class="list"><div class="mi unr${open?' sel':''}" id="cm1"><span class="t">09:20</span><b>Livoltek</b><span class="s">Ваш обліковий запис кінцевого користувача створено</span></div><div class="mi"><span class="t">Вчора</span><b>SunMontazh</b><span class="s">Комерційна пропозиція на СЕС 10 кВт</span></div></div><div class="rd">${open?`<h3>Ваш обліковий запис кінцевого користувача створено</h3><div class="from"><b>Livoltek</b> &lt;hi@livoltek.com&gt; · кому: ivanov2026@hmail.com</div><p>Dear Customer,<br>Thanks for choosing Livoltek as your preferred inverter manufacturer!<br>Your account is as follows:</p><p class="cred" id="cmCred">Username: ivanov2026<br>Initial Password: ••••••••</p><p>Welcome to visit us on www.livoltek-portal.com</p><p>Best Regards,<br>Livoltek</p>`:'<div class="empty">Виберіть лист</div>'}</div></div>`;
 const STICK='<svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="11" y="2" width="9" height="25" rx="3" transform="rotate(35 15 15)" fill="#3a7be0"/><rect x="13" y="6" width="5" height="4" rx="1" transform="rotate(35 15 15)" fill="#cfe0fb"/></svg>';
-const DEV=`<div class="mask"></div><div class="drw" style="width:580px"><div class="dh">Add Device<span>×</span></div><div class="dsc"><div class="dsi"><p class="warn">ⓘ Datalogger Supports PSD300、400、1000、2000 series data loggers.</p><div class="tiles"><div class="tile on" id="tPSD">${STICK}PSD200</div><div class="tile">${STICK}PSD200-4G</div><div class="tile" id="dvDL">${STICK}Datalogger</div><div class="tile">${STICK}Build in</div><div class="tile">Others</div></div><div class="fld" style="width:280px;margin-top:18px"><label><i>*</i>Device Model</label><div class="inp sel" id="dvModel">${PH}</div><div class="dd" id="ddDv"><div>PSD1000-WiNet</div><div>PSD1000-4G</div><div>PSD2000</div><div>PSD400-WiNet</div><div>PSD300(A/X/S)</div><div id="dvM300">PSD300-WiNet</div></div></div><div class="fld" style="margin-top:14px"><label><i>*</i>Device SN</label><div class="inp" id="dvSN"><span class="v"></span><span class="ph">Please enter</span></div></div></div></div><div class="dft"><span class="btn gh">Cancel</span><span class="btn" id="dvOk">Confirm</span></div></div><div class="toast" id="toast">✓ Add Successfully</div>`;
 
 let run=0,paused=false,done=false,idx=0,cx=520,cy=330,spent=0,track=true,secK='invite',S=[],est=[],segs=[],steps=[];
 const sleep=async(ms,id)=>{if(id!==run)throw 0;if(RM)return;let left=ms;while(left>0){await new Promise(r=>setTimeout(r,40));if(id!==run)throw 0;if(!paused){left-=40;if(track&&segs[idx]){spent+=40;segs[idx].style.width=Math.min(97,spent/est[idx]*100)+'%'}}}};
@@ -595,7 +586,6 @@ const move=async(s,id)=>{const el=typeof s==='string'?at(s):s;const b=box(el);co
 const click=async(s,id)=>{const el=await move(s,id);rip.style.left=(cx-18)+'px';rip.style.top=(cy-18)+'px';rip.classList.remove('go');void rip.offsetWidth;rip.classList.add('go');el.classList.add('press');await sleep(170,id);el.classList.remove('press');await sleep(230,id);return el};
 const type=async(s,text,id,mask)=>{const el=await click(s,id);el.classList.add('foc');const ph=el.querySelector('.ph');if(ph)ph.remove();const v=el.querySelector('.v');const c=document.createElement('span');c.className='caret';v.after(c);for(const ch of text){v.textContent+=mask?'•':ch;await sleep(46,id)}await sleep(280,id);c.remove();el.classList.remove('foc')};
 const ring=async(s,id,ms)=>{const el=typeof s==='string'?at(s):s;const b=box(el);Object.assign(hl.style,{left:(b.x-5)+'px',top:(b.y-5)+'px',width:(b.w+10)+'px',height:(b.h+10)+'px',display:'block'});await sleep(ms||900,id);hl.style.display='none'};
-const pick=(s,val)=>{const t=at(s);const ph=t.querySelector('.ph');if(ph)ph.remove();t.querySelector('.v').textContent=val};
 const setVal=(s,h)=>{at(s).innerHTML=h};
 const showE=s=>at(s).classList.add('show'),hideE=s=>at(s).classList.remove('show');
 
@@ -633,14 +623,14 @@ const IC={
 };
 const SB=`<div class="sbar"><span>10:24</span><span>${IC.sig}${IC.wifi}${IC.bat}</span></div>`;
 const INVH=`<div class="invcap">Livoltek All-in-One</div><svg class="invsvg" viewBox="0 0 270 510" aria-hidden="true"><defs><linearGradient id="ivF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#eff0f2"/></linearGradient><linearGradient id="ivS" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d9dde2"/><stop offset="1" stop-color="#eaecef"/></linearGradient><filter id="ivG" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur stdDeviation="1.6"/></filter></defs><ellipse cx="148" cy="488" rx="122" ry="9" fill="#17191D" opacity=".10"/><g id="lInv"><polygon points="70,18 38,29.4 38,462.6 70,474" fill="url(#ivS)" stroke="#d1d5db"/><polygon points="44,52.2 51,50.0 51,62.6 44,64.7" fill="#cdd2d8"/><polygon points="56,59.2 63,57.1 63,69.9 56,71.9" fill="#cdd2d8"/><polygon points="44,74.3 51,72.3 51,84.9 44,86.7" fill="#cdd2d8"/><polygon points="56,81.7 63,79.8 63,92.7 56,94.4" fill="#cdd2d8"/><polygon points="44,96.3 51,94.6 51,107.2 44,108.8" fill="#cdd2d8"/><polygon points="56,104.2 63,102.6 63,115.4 56,116.9" fill="#cdd2d8"/><polygon points="44,118.4 51,116.9 51,129.6 44,130.9" fill="#cdd2d8"/><polygon points="56,126.7 63,125.3 63,138.2 56,139.4" fill="#cdd2d8"/><polygon points="44,140.5 51,139.3 51,151.9 44,152.9" fill="#cdd2d8"/><polygon points="56,149.2 63,148.1 63,160.9 56,161.9" fill="#cdd2d8"/><polygon points="44,162.5 51,161.6 51,174.2 44,175.0" fill="#cdd2d8"/><polygon points="56,171.7 63,170.8 63,183.7 56,184.4" fill="#cdd2d8"/><polygon points="44,184.6 51,183.9 51,196.5 44,197.1" fill="#cdd2d8"/><polygon points="56,194.2 63,193.6 63,206.4 56,206.9" fill="#cdd2d8"/><polygon points="44,206.7 51,206.2 51,218.8 44,219.1" fill="#cdd2d8"/><polygon points="56,216.7 63,216.3 63,229.2 56,229.4" fill="#cdd2d8"/><polygon points="44,228.7 51,228.5 51,241.1 44,241.2" fill="#cdd2d8"/><polygon points="56,239.2 63,239.1 63,251.9 56,251.9" fill="#cdd2d8"/><polygon points="44,250.8 51,250.9 51,263.5 44,263.3" fill="#cdd2d8"/><polygon points="56,261.6 63,261.8 63,274.7 56,274.4" fill="#cdd2d8"/><polygon points="44,272.9 51,273.2 51,285.8 44,285.3" fill="#cdd2d8"/><polygon points="56,284.1 63,284.6 63,297.4 56,296.9" fill="#cdd2d8"/><polygon points="44,294.9 51,295.5 51,308.1 44,307.4" fill="#cdd2d8"/><polygon points="56,306.6 63,307.3 63,320.2 56,319.4" fill="#cdd2d8"/><polygon points="44,317.0 51,317.8 51,330.4 44,329.5" fill="#cdd2d8"/><polygon points="56,329.1 63,330.1 63,342.9 56,341.9" fill="#cdd2d8"/><polygon points="44,339.1 51,340.1 51,352.7 44,351.5" fill="#cdd2d8"/><polygon points="56,351.6 63,352.8 63,365.7 56,364.4" fill="#cdd2d8"/><polygon points="44,361.1 51,362.4 51,375.1 44,373.6" fill="#cdd2d8"/><polygon points="56,374.1 63,375.6 63,388.4 56,386.9" fill="#cdd2d8"/><polygon points="44,383.2 51,384.8 51,397.4 44,395.7" fill="#cdd2d8"/><polygon points="56,396.6 63,398.3 63,411.2 56,409.3" fill="#cdd2d8"/><polygon points="44,405.3 51,407.1 51,419.7 44,417.7" fill="#cdd2d8"/><polygon points="56,419.1 63,421.1 63,433.9 56,431.8" fill="#cdd2d8"/><polygon points="44,427.3 51,429.4 51,442.0 44,439.8" fill="#cdd2d8"/><rect x="70" y="18" width="180" height="456" rx="5" fill="url(#ivF)" stroke="#dde0e5"/><path d="M70 168H250M38 171.9L70 168" stroke="#d3d7dc" stroke-width="1.6" fill="none"/><text x="88" y="104" font-family="Inter,Arial,sans-serif" font-size="17" font-weight="600" textLength="82" lengthAdjust="spacing" fill="#9aa0a8">LIVOLT</text><rect x="175" y="91.6" width="10" height="2.6" rx="1.3" fill="#9aa0a8"/><rect x="175" y="96.8" width="10" height="2.6" rx="1.3" fill="#9aa0a8"/><rect x="175" y="102.0" width="10" height="2.6" rx="1.3" fill="#9aa0a8"/><text x="189" y="104" font-family="Inter,Arial,sans-serif" font-size="17" font-weight="600" fill="#9aa0a8">K</text><g id="lSys"><rect x="205" y="77" width="20" height="6.5" rx="3" fill="#5fe382" opacity=".55" filter="url(#ivG)"/><rect x="206" y="78" width="18" height="4.5" rx="2.25" fill="#5fe382"/><text x="229" y="82.6" font-family="Inter,Arial,sans-serif" font-size="7.5" font-weight="700" fill="#4b5059">SYS</text></g><g id="lCom"><rect x="205" y="87" width="20" height="6.5" rx="3" fill="#5fe382" opacity=".55" filter="url(#ivG)"/><rect x="206" y="88" width="18" height="4.5" rx="2.25" fill="#5fe382"/><text x="229" y="92.6" font-family="Inter,Arial,sans-serif" font-size="7.5" font-weight="700" fill="#4b5059">COM</text></g><g id="lSoc"><rect x="206" y="104" width="18" height="4.5" rx="2.25" fill="#454a52"/><rect x="206" y="112" width="18" height="4.5" rx="2.25" fill="#454a52"/><rect x="205" y="119" width="20" height="6.5" rx="3" fill="#5fe382" opacity=".55" filter="url(#ivG)"/><rect x="206" y="120" width="18" height="4.5" rx="2.25" fill="#5fe382"/><rect x="205" y="127" width="20" height="6.5" rx="3" fill="#5fe382" opacity=".55" filter="url(#ivG)"/><rect x="206" y="128" width="18" height="4.5" rx="2.25" fill="#5fe382"/><rect x="205" y="135" width="20" height="6.5" rx="3" fill="#5fe382" opacity=".55" filter="url(#ivG)"/><rect x="206" y="136" width="18" height="4.5" rx="2.25" fill="#5fe382"/><rect x="229" y="116" width="7" height="12" rx="1.5" fill="none" stroke="#4b5059" stroke-width="1.2"/><rect x="231" y="114.8" width="3" height="1.6" fill="#4b5059"/><rect x="230.6" y="122" width="3.8" height="4.6" fill="#4b5059"/><text x="229" y="110.6" font-family="Inter,Arial,sans-serif" font-size="7.5" font-weight="700" fill="#4b5059">SOC</text></g><rect x="82" y="474" width="16" height="8" rx="1.5" fill="#c3c8cf"/><rect x="222" y="474" width="16" height="8" rx="1.5" fill="#c3c8cf"/><rect x="42" y="463.0" width="9" height="7" rx="1.5" fill="#b9bec6"/></g><g id="lLog"><rect x="43" y="177.2" width="14" height="7" rx="2" fill="#1d242d"/><rect x="44" y="183.2" width="12" height="46" rx="3" fill="#2b3440"/><circle cx="50" cy="192.2" r="1.9" fill="#5fe382"/><circle cx="50" cy="199.2" r="1.9" fill="#5fe382"/></g><path d="M35 207.2H40" stroke="#8B8F97"/><text x="32" y="211.2" text-anchor="end" font-family="Schibsted Grotesk,Inter,Arial,sans-serif" font-size="12" font-weight="600" fill="#5C6068">Логер</text></svg>`;
-const APP=h=>`<div class="desk">${INVH}<div class="phone"><div class="pscr" id="pscr">${SB}${h}</div></div></div>`;
+const INVSOLO=`<div class="desk"><div class="invbox">${INVH}</div></div>`;
+const APP=h=>`<div class="desk"><div class="phone"><div class="pscr" id="pscr">${SB}${h}</div></div></div>`;
 const scr=h=>{at('#pscr').innerHTML=SB+h};
 const AH=t=>`<div class="ah"><span class="bk">‹</span>${t}</div>`;
 const WI=(id,n,s,cn)=>`<div class="wi${cn?' cn':''}"${id?` id="${id}"`:''}><div><b>${n}</b><small${id?` id="${id}S"`:''}>${s}</small></div>${IC.wifi}</div>`;
 const A_LOGIN=`<div class="alhead"><small>⊕ English</small><span class="lg2">LIVOLTEK</span></div><div class="albody"><div class="alt"><span class="on">End-user</span><span>Distributor/Installer</span></div><div class="inp ain">${IC.user}<span class="ph">Account/Email</span></div><div class="inp ain">${IC.lock}<span class="ph">Please enter password</span></div><div class="alrow"><span>○ Remember Me</span><span>Forgot Password?</span></div><span class="abtn">Login</span><div class="alrow2"><span class="alink">End-user Demo</span><span class="alink" id="aGoLocal">Go Local Mode</span></div><div class="alfoot">Don’t have an account? <a>Register</a></div></div>`;
 const A_GOLOCAL=AH('Go Local Mode')+`<div class="arow">Quick Installation</div><div class="asec">Local Access</div><div class="tiles2"><div class="tilea" id="aBtMode">${IC.bt}Bluetooth Mode</div><div class="tilea" id="aWifiMode"><span class="wc">${IC.wifi}</span>Wi-Fi Mode</div></div><div class="asec">WiFi Dongle Connection</div><div class="tiles2"><div class="tilea">${STICK}PSD200-F1</div><div class="tilea">${STICK}PSD300-WiFi</div><div class="tilea">${STICK}PS1000-WiFi</div></div>`;
 const A_WLAN=`<div class="ah al"><span class="bk">←</span>WLAN</div><div class="wrow">WLAN<span class="tgl"></span></div><div class="asec">Доступні мережі</div><div class="wl">${WI('aLtk','LTKAP-L12345678','Захищено')}${WI('aOff','Koval-Home','Підключено',1)}${WI('','Koval-Home-5G','Захищено')}${WI('','Neighbour_WiFi','Захищено')}</div><div class="ov" id="aPwDlg"><div class="amk"></div><div class="sheet"><b>LTKAP-L12345678</b><div class="inp ain" id="aLtkPw">${IC.lock}<span class="v"></span><span class="ph">Пароль</span></div><div class="shb"><span>Скасувати</span><span class="abtn" id="aConn">Підключити</span></div></div></div>`;
-const PFN=(id,x,y,ic,l,v)=>`<div class="pfn"${id?` id="${id}"`:''} style="left:${x}px;top:${y}px"><i>${ic}</i>${l}<b>${v}</b></div>`;
 const SITESL=upd=>hdr(1)+`<div class="card"><div class="flt">${F('','Site Name')}${F('','System Type',0,null,'s')}${F('','Site Status',0,null,'s')}<span class="btn" style="margin-left:auto" id="slSearch">Search</span><span class="btn gh">Reset</span></div></div><div class="card"><table class="tb"><tr><th>No.</th><th>Site Name</th><th>Site Status</th><th>Installer</th><th>Battery SOC(%)</th><th>Creation Time</th><th>Update Time</th></tr><tr${upd?' class="new"':''} id="slRow"><td>1</td><td class="lk">Koval house</td><td id="slSt"><span class="tag2${upd?' on':''}">${upd?'Online':'Being built'}</span></td><td>UA0032ABCD(SunMontazh)</td><td>${upd?'53':'0'}</td><td>2026-12-15 09:30</td><td>${upd?'2026-12-15 10:42':''}</td></tr><tr><td>2</td><td class="lk">Bondar house</td><td><span class="tag2 on">Online</span></td><td>UA0032ABCD(SunMontazh)</td><td>81</td><td>2026-11-28 12:10</td><td>2026-12-15 10:40</td></tr><tr><td>3</td><td class="lk">Melnyk house</td><td><span class="tag2 on">Online</span></td><td>UA0032ABCD(SunMontazh)</td><td>64</td><td>2026-11-02 16:45</td><td>2026-12-15 10:39</td></tr></table></div>`;
 
 const BI='Біля інвертора',MR='Кабінет Livoltek';
@@ -693,6 +683,7 @@ const V1=[
    await vat(52.1,id);say('Три галочки: логер підключився до роутера й сервера','#vChk','l');
    await vat(54.3,id);say('Натисніть <em>Закінчити</em>','#vStart','l');await vtap('#vStart',55.25,id);
    vstop();await sleep(1400,id);
+   page.innerHTML=INVSOLO;await sleep(400,id);
    await hint('<em>COM</em> на інверторі світиться рівним зеленим','#lCom',id,'b',1300);await ring('#lCom',id,1000);
    await hint('Готово: логер підключено до роутера й сервера. Далі — прошивка логера',null,id,null,2600)}}
 ];
@@ -776,10 +767,11 @@ const S_INVR=[
    await hint('Оновлюйте, коли є мережа. Після оновлення — заряд до <em>100%</em>. Правила — нижче на сторінці',null,id,null,3000)}}
 ];
 const S_LOG=[
- {who:BI,inst:1,app:1,t:'Локальний режим',url:'',sum:'Станьте біля інвертора з телефоном, відкрийте My Livoltek і натисніть Go Local Mode → Wi-Fi Mode. Входити в акаунт не треба. Мережі логера не видно — виберіть Bluetooth Mode, далі все те саме.',html:()=>APP(A_LOGIN),
+ {who:BI,inst:1,app:1,t:'Локальний режим',url:'',sum:'Станьте біля інвертора з телефоном, відкрийте My Livoltek і натисніть Go Local Mode → Wi-Fi Mode. Входити в акаунт не треба. Мережі логера не видно — виберіть Bluetooth Mode, далі все те саме.',html:()=>INVSOLO,
   go:async id=>{await sleep(400,id);
    await hint('Станьте біля інвертора з телефоном: Wi‑Fi і Bluetooth увімкнені','#lInv',id,'r',1800);
    await hint('Вогник <em>COM</em> показує зв’язок логера. Після налаштування він світитиметься рівним зеленим','#lCom',id,'b',2400);await ring('#lCom',id,900);
+   page.innerHTML=APP(A_LOGIN);await sleep(400,id);
    await hint('Відкрийте застосунок <em>My Livoltek</em>. Входити в акаунт не треба','#pscr',id,'l',1700);
    await hint('Натисніть <em>Go Local Mode</em>','#aGoLocal',id,'l',900);await click('#aGoLocal',id);scr(A_GOLOCAL);await sleep(500,id);
    await hint('Мережі логера не видно? Тоді <em>Bluetooth Mode</em>, далі все те саме','#aBtMode',id,'l',2000);
@@ -801,80 +793,125 @@ const S_LOG=[
    await hint('Станція Offline? Перевірте Server Domain: Europe Site і Port L. Або напишіть менеджеру React',null,id,null,3000)}}
 ];
 
+// Розділи 1–2 з телефона: кадри запису екрана iPhone (застосунок My Livoltek, 15.12.2026), img/p_*.jpg 570×1238
+const ML='My Livoltek';
+const SX2=(272-570*SS)/2;
+const SV2=(id,x,y,w,h)=>`<div class="va" id="${id}" style="left:${(SX2+x*SS).toFixed(1)}px;top:${(y*SS).toFixed(1)}px;width:${(w*SS).toFixed(1)}px;height:${(h*SS).toFixed(1)}px"></div>`;
+// поле, у яке «друкується» текст поверх кадру: x,y,w,h і розмір шрифту — у координатах кадру 570×1238
+const TIN=(id,x,y,w,h,fs)=>`<div class="tinp" id="${id}" style="left:${(SX2+x*SS).toFixed(1)}px;top:${(y*SS).toFixed(1)}px;width:${(w*SS).toFixed(1)}px;height:${(h*SS).toFixed(1)}px;line-height:${(h*SS).toFixed(1)}px;font-size:${(fs*SS).toFixed(1)}px"></div>`;
+const typeIn=async(s,text,id)=>{const t=at(s);t.textContent='';t.classList.add('on');for(const ch of text){t.textContent+=ch;await sleep(75,id)}await sleep(250,id)};
+const shot2=n=>{page.querySelectorAll('.tinp.on').forEach(t=>t.classList.remove('on'));tipEl.className='';shot(n)};   // новий екран — стара підказка зникає
+['p_list','p_new','p_owner','p_own0','p_own1','p_pop','p_site','p_man','p_region','p_ua','p_addr','p_yes','p_set','p_type','p_ess','p_tar1','p_tar0','p_list2','p_stn','p_dev0','p_dev1','p_model','p_dev2'].forEach(n=>{const i=new Image();i.src='img/'+n+'.jpg'});
+
 const S_CLIENT=[
- {who:MR,t:'Меню End-user',url:'evs.livoltek-portal.com/#/agent/IndexPage',sum:'Наведіть на System Management → Organizations і натисніть End-user.',html:()=>hdr(0)+HOME+MENUS,
-  go:async id=>{await sleep(400,id);await menuNav(id,'#mEU','End-user');await sleep(300,id)}},
- {who:MR,t:'Новий клієнт',url:'evs.livoltek-portal.com/#/agent/userManage',sum:'На сторінці End-user — усі ваші клієнти. Натисніть + Add End-user.',html:()=>EUPAGE(false),
+ {who:ML,inst:1,app:1,t:'Нова станція',url:'',sum:'Клієнта створюють у застосунку My Livoltek, прямо у формі нової станції. Вкладка Site → + угорі праворуч.',
+  html:()=>APP(SHOT('p_list')+SV2('pSiteTab',140,1128,64,50)+SV2('pPlus',518,107,44,46)),
   go:async id=>{await sleep(400,id);
-   await hint('Тут список ваших клієнтів (End-user)','#bAddEU',id,'b',1300);
-   await hint('Натисніть <em>+ Add End-user</em>','#bAddEU',id,'r',800);await click('#bAddEU',id);await sleep(300,id)}},
- {who:MR,t:'Дані клієнта',url:'evs.livoltek-portal.com/#/agent/userManage',sum:'Логін, ім’я, пошта й регіон клієнта. Пароль підставляється сам, тип — General User. Confirm.',html:()=>EUPAGE(false)+EUFORM,
+   await hint('Вкладка <em>Site</em> — ваші станції','#pSiteTab',id,'l',1400);
+   await hint('Натисніть <em>+</em> угорі праворуч','#pPlus',id,'l',900);await click('#pPlus',id);shot2('p_new');await sleep(500,id)}},
+ {who:ML,inst:1,app:1,t:'Поле Owner',url:'',sum:'Відкриється форма New Site. Поле Owner — це клієнт, власник станції. Натисніть на нього.',
+  html:()=>APP(SHOT('p_new')+SV2('pName',33,219,504,63)+SV2('pOwner',33,324,504,64)),
   go:async id=>{await sleep(400,id);
-   await hint('Логін клієнта — латиницею, без пробілів','#efLogin',id,'b',1100);await type('#efLogin','koval.home',id);
-   await hint('Ім’я клієнта — за бажанням','#efName',id,'b',700);await type('#efName','Ivan Koval',id);
-   await hint('Пароль підставляється сам — клієнт отримає його листом','#efPw',id,'l',1400);await move('#efPw',id);
-   await hint('Тип — <em>General User</em>, не міняйте','#efType',id,'r',1100);await move('#efType',id);
-   await hint('Пошта клієнта — на неї прийдуть логін і пароль','#efMail',id,'r',1200);await type('#efMail','client@example.com',id);
-   await hint('Регіон — <em>Ukraine</em>','#efReg',id,'l',800);await click('#efReg',id);showE('#ddEfReg');await sleep(300,id);await click('#oUA2',id);hideE('#ddEfReg');setVal('#efReg','Ukraine');await sleep(200,id);
-   await hint('Натисніть <em>Confirm</em>','#efOk',id,'r',700);await click('#efOk',id);await sleep(300,id)}},
- {who:MR,t:'Клієнт у списку',url:'evs.livoltek-portal.com/#/agent/userManage',sum:'Клієнт з’явився у списку End-user. Логін і початковий пароль Livoltek надсилає йому на пошту.',html:()=>EUPAGE(true),
+   await hint('Форма нової станції. Клієнта створюють прямо тут','#pName',id,'l',1800);
+   await hint('Поле <em>Owner</em> — це клієнт. Натисніть на нього','#pOwner',id,'l',1100);await click('#pOwner',id);shot2('p_owner');await sleep(500,id)}},
+ {who:ML,inst:1,app:1,t:'Новий клієнт',url:'',sum:'Вкладка Search знаходить клієнта, який уже є, за логіном або поштою. Новому клієнту — вкладка New Owner.',
+  html:()=>APP(SHOT('p_owner')+SV2('pSearch',37,239,415,58)+SV2('pNewOwner',340,155,112,40)),
   go:async id=>{await sleep(400,id);
-   await hint('Новий клієнт — <em>koval.home</em>','#euNew',id,'b',500);await move('#euNew',id);await ring('#euRow',id,1800);
-   await hint('Логін і початковий пароль Livoltek надішле клієнту на пошту. Далі — розділ 2: станція для цього клієнта',null,id,null,2800)}},
- {who:'Клієнт',inst:1,t:'Лист із логіном і паролем',url:'mail.example.com/inbox',sum:'Клієнт отримує лист від Livoltek з логіном і початковим паролем — з ними він входить у застосунок My Livoltek або на сайті у вкладці End-user.',html:()=>CMAIL(false),
+   await hint('Клієнт уже є? Знайдіть його тут за логіном або поштою','#pSearch',id,'l',2100);
+   await hint('Новий клієнт — вкладка <em>New Owner</em>','#pNewOwner',id,'l',1000);await click('#pNewOwner',id);shot2('p_own0');await sleep(500,id)}},
+ {who:ML,inst:1,app:1,t:'Дані клієнта',url:'',sum:'Регіон — (UA) Ukraine. Початковий пароль підставляється сам. Login Account — латиницею, без пробілів. Email — пошта клієнта, обов’язково: на неї прийдуть логін і пароль. Ім’я й телефон — за бажанням.',
+  html:()=>APP(SHOT('p_own0')+SV2('pReg',50,279,470,45)+SV2('pPwd',101,354,419,65)+SV2('pLogin',101,444,419,58)+SV2('pMail',101,534,419,60)+SV2('pOpt',101,624,419,145)
+   +TIN('tLogin',100,448,418,50,26)+TIN('tMail',100,539,418,50,26)),
+  go:async id=>{await sleep(400,id);
+   await hint('Регіон — <em>(UA) Ukraine</em>','#pReg',id,'l',1300);
+   await hint('Початковий пароль підставляється сам','#pPwd',id,'l',1500);
+   await hint('<em>Login Account</em> — латиницею, без пробілів','#pLogin',id,'l',900);await click('#pLogin',id);await typeIn('#tLogin','ivanov2026',id);
+   await hint('<em>Email</em> — пошта клієнта: на неї прийдуть логін і пароль','#pMail',id,'l',1000);await click('#pMail',id);await typeIn('#tMail','ivanov2026@hmail.com',id);
+   shot2('p_own1');await sleep(300,id);
+   await hint('Ім’я й телефон — за бажанням','#pOpt',id,'l',1500)}},
+ {who:ML,inst:1,app:1,t:'Create End-user',url:'',sum:'Натисніть Create End-user, потім Confirm. Livoltek надішле клієнту логін і початковий пароль на пошту.',
+  html:()=>APP(SHOT('p_own1')+SV2('pCreate',50,917,470,62)+SV2('pPop',103,517,365,203)+SV2('pPopOk',230,669,110,45)),
+  go:async id=>{await sleep(400,id);
+   await hint('Натисніть <em>Create End-user</em>','#pCreate',id,'l',900);await click('#pCreate',id);shot2('p_pop');await sleep(500,id);
+   await hint('Livoltek надішле клієнту логін і пароль на пошту','#pPop',id,'l',2000);
+   await hint('Натисніть <em>Confirm</em>','#pPopOk',id,'l',700);await click('#pPopOk',id);shot2('p_site');await sleep(400,id)}},
+ {who:ML,inst:1,app:1,t:'Клієнт у формі',url:'',sum:'Клієнт створений і вже стоїть у полі Owner форми New Site. Станцію заповнюємо в розділі 2.',
+  html:()=>APP(SHOT('p_site')+SV2('pOwner',33,324,504,64)),
+  go:async id=>{await sleep(400,id);
+   await hint('Клієнт створений і вже вибраний у полі <em>Owner</em>','#pOwner',id,'l',2000);await ring('#pOwner',id,1000)}},
+ {who:'Клієнт',inst:1,t:'Лист із логіном і паролем',url:'mail.example.com/inbox',sum:'Клієнт отримує лист від hi@livoltek.com з логіном і початковим паролем. З ними він входить у застосунок My Livoltek. Далі — розділ 2: станція для цього клієнта.',html:()=>CMAIL(false),
   go:async id=>{await sleep(400,id);
    await hint('Клієнту приходить лист від <em>hi@livoltek.com</em>','#cm1',id,'r',1300);await click('#cm1',id);page.innerHTML=CMAIL(true);await sleep(700,id);
    await hint('Логін і початковий пароль','#cmCred',id,'l',1200);await move('#cmCred',id);await ring('#cmCred',id,1300);
-   await hint('З ними клієнт входить у застосунок <em>My Livoltek</em> або на сайті у вкладці <em>End-user</em>',null,id,null,2800)}}
+   await hint('З ними клієнт входить у застосунок <em>My Livoltek</em>',null,id,null,2200);
+   await hint('Далі — розділ 2: станція для цього клієнта',null,id,null,2400)}}
 ];
 
 const S_SITE=[
- {who:MR,t:'Нова станція',url:'evs.livoltek-portal.com/#/agent/IndexPage',sum:'Відкрийте Sites і натисніть + Add Site.',html:()=>hdr(0)+HOME,
+ {who:ML,inst:1,app:1,t:'Назва й інсталятор',url:'',sum:'У тій самій формі New Site: Site Name — назва станції, наприклад прізвище й місто клієнта. Owner — клієнт із розділу 1. Installer — ваша компанія, підставляється сама.',
+  html:()=>APP(SHOT('p_site')+SV2('pName',33,219,504,63)+SV2('pOwner',33,324,504,64)+SV2('pInst',33,430,504,64)),
   go:async id=>{await sleep(400,id);
-   await hint('Відкрийте розділ <em>Sites</em>','#nSites',id,'b',900);await click('#nSites',id);url.textContent='evs.livoltek-portal.com/#/agent/powerManagement';page.innerHTML=SITES(false);await sleep(400,id);
-   await hint('Натисніть <em>+ Add Site</em>','#bAddSite',id,'r',800);await click('#bAddSite',id);await sleep(300,id)}},
- {who:MR,t:'Клієнт станції',url:'evs.livoltek-portal.com/#/agent/powerManagement',sum:'У полі End-user Account знайдіть клієнта з розділу 1 за логіном або поштою. Якщо клієнта ще немає, його можна створити тут же кнопкою + Add.',html:()=>SITES(false)+DRAWER(),
+   await hint('<em>Site Name</em> — назва станції, наприклад прізвище й місто клієнта','#pName',id,'l',2300);
+   await hint('<em>Owner</em> — клієнт із розділу 1','#pOwner',id,'l',1400);
+   await hint('<em>Installer</em> — ваша компанія, підставляється сама','#pInst',id,'l',2000);await ring('#pInst',id,800)}},
+ {who:ML,inst:1,app:1,t:'Адреса',url:'',sum:'Site Address: Map — точка на мапі, Manual — вручну. На Manual: регіон Ukraine (знайдіть пошуком), повна адреса і часовий пояс Kyiv.',
+  html:()=>APP(SHOT('p_site')+SV2('pManual',289,588,244,54)+SV2('pRegion',37,656,496,64)+SV2('pUaSearch',22,169,526,58)+SV2('pUa',22,344,526,42)
+   +SV2('pAddr',37,864,496,63)+SV2('pTz',37,942,496,64)+TIN('tAddr',42,869,440,53,19)),
   go:async id=>{await sleep(400,id);
-   await hint('Знайдіть клієнта з розділу 1 — за логіном або поштою','#euIn',id,'l',1300);await type('#euIn','koval',id);showE('#euDD');await sleep(400,id);
-   await hint('Виберіть клієнта','#euOpt',id,'l',700);await click('#euOpt',id);hideE('#euDD');setVal('#euIn','koval.home(client@example.com)');await sleep(300,id);
-   await hint('Клієнта ще немає? Його можна створити тут же — <em>+ Add</em>','#euAdd',id,'b',1600)}},
- {who:MR,t:'Інсталятор і адреса',url:'evs.livoltek-portal.com/#/agent/powerManagement',sum:'Інсталятор — ваша компанія, вона одна в списку. Далі назва станції, адреса на мапі, часовий пояс Kyiv і дозвіл власника — Yes.',html:()=>SITES(false)+DRAWER({eu:1})+MAPW,
+   await hint('Адреса: <em>Map</em> — точка на мапі або <em>Manual</em> — вручну','#pManual',id,'l',1900);await click('#pManual',id);shot2('p_man');await sleep(400,id);
+   await hint('Натисніть поле регіону','#pRegion',id,'l',900);await click('#pRegion',id);shot2('p_region');await sleep(500,id);
+   await hint('Пошуком знайдіть країну','#pUaSearch',id,'l',1100);
+   await hint('Виберіть <em>Ukraine</em>','#pUa',id,'l',800);await click('#pUa',id);shot2('p_ua');await sleep(500,id);
+   await hint('Повна адреса станції','#pAddr',id,'l',900);await click('#pAddr',id);await typeIn('#tAddr','Odesa',id);shot2('p_addr');await sleep(300,id);
+   await hint('Часовий пояс — <em>Kyiv</em>','#pTz',id,'l',1600)}},
+ {who:ML,inst:1,app:1,t:'Дозвіл власника',url:'',sum:'I have obtained owner’s permission — YES. Без цього застосунок не пустить далі. Потім Next step.',
+  html:()=>APP(SHOT('p_addr')+SV2('pPerm',16,529,538,110)+SV2('pYes',34,577,76,30)+SV2('pNext',16,1081,538,68)),
   go:async id=>{await sleep(400,id);
-   await hint('Поле <em>Installer</em> — це ваша компанія','#dsInst',id,'l',1100);await click('#dsInst',id);at('#casc').classList.add('show');await sleep(300,id);
-   await hint('У списку тільки ваша компанія — виберіть її','#cDealer',id,'r',1300);await click('#cDealer',id);at('#casc').classList.remove('show');setVal('#dsInst','UA0032ABCD(SunMontazh)');await sleep(200,id);
-   await hint('Назва станції','#dsName',id,'b',700);await type('#dsName','Koval house',id);
-   await hint('Адреса — натисніть і знайдіть на мапі','#dsAddr',id,'l',900);await click('#dsAddr',id);showE('#mapWrap');await sleep(400,id);
-   await type('#mapQ','Prykladna St 1, Odesa',id);showE('#mapDD');await sleep(300,id);await click('#mapSug',id);hideE('#mapDD');showE('#mapPin');showE('#mapBar');await sleep(700,id);
-   await hint('Перевірте адресу й натисніть <em>Confirm</em>','#mapOk',id,'l',800);await click('#mapOk',id);hideE('#mapWrap');setVal('#dsAddr','Prykladna St, 1, Odesa, Ukraine');
-   await hint('Часовий пояс — <em>Kyiv</em>','#dsTz',id,'l',800);await click('#dsTz',id);showE('#ddTz');await sleep(250,id);await click('#oKyiv',id);hideE('#ddTz');setVal('#dsTz','Kyiv');
-   await hint('Власник дав доступ — <em>Yes</em>','#dsYes',id,'r',900);await click('#dsYes',id);at('#dsYes').classList.add('on');await sleep(300,id)}},
- {who:MR,t:'Система і тарифи',url:'evs.livoltek-portal.com/#/agent/powerManagement',sum:'Тип системи, потужність панелей у кВт·пік, валюта UAH. Тарифи вимкніть — інакше кабінет вимагатиме Rate type. Confirm.',html:()=>SITES(false)+DRAWER({eu:1,basic:1}),
-  go:async id=>{await sleep(400,id);at('#dsi').style.transform='translateY(-70px)';await sleep(600,id);
-   await hint('Тип системи','#dsType',id,'l',700);await click('#dsType',id);showE('#ddType');await sleep(300,id);await click('#oEss',id);hideE('#ddType');setVal('#dsType','Residential solar energy storage (ess)');at('#pvF').style.visibility='visible';await sleep(300,id);
-   await hint('Потужність панелей, кВт·пік','#dsPV',id,'b',800);await type('#dsPV','10',id);
-   await hint('Валюта підставляється сама — <em>UAH</em>','#dsCur',id,'l',1000);await move('#dsCur',id);
-   await hint('Вимкніть <em>Enable Buying Tariffs</em>, інакше кабінет вимагатиме Rate type','#dsTar',id,'r',1400);await click('#dsTar',id);at('#dsTar').classList.add('off');at('#rateF').style.display='none';await sleep(300,id);
-   await hint('Натисніть <em>Confirm</em>','#dsOk',id,'l',700);await click('#dsOk',id);await sleep(300,id)}},
- {who:MR,t:'Логер станції',url:'evs.livoltek-portal.com/#/agent/powerManagement',sum:'На питання Add new device? — Confirm. Тип Datalogger, модель PSD300-WiNet, SN з наліпки логера, Confirm.',html:()=>SITES(false)+DRAWER({eu:1,basic:1,sys:1})+TIPBOX,
+   await hint('Дозвіл власника на доступ до станції','#pPerm',id,'l',1500);
+   await hint('Виберіть <em>YES</em> — без нього застосунок далі не пустить','#pYes',id,'l',1300);await click('#pYes',id);shot2('p_yes');await sleep(500,id);
+   await hint('Натисніть <em>Next step</em>','#pNext',id,'l',800);await click('#pNext',id);shot2('p_set');await sleep(400,id)}},
+ {who:ML,inst:1,app:1,t:'Тип системи',url:'',sum:'Site Settings: System Type — для станції з акумулятором «Житлове зберігання сонячної енергії (ESS)». PV Capacity — потужність панелей, кВт·пік. Поля Optional — за бажанням. Next step.',
+  html:()=>APP(SHOT('p_set')+SV2('pType',33,232,504,70)+SV2('pEss',30,1004,510,62)+SV2('pTypeOk',455,779,100,35)+SV2('pPv',33,351,504,71)+SV2('pNext2',16,709,538,66)
+   +TIN('tPv',46,362,300,50,22)),
   go:async id=>{await sleep(400,id);
-   await hint('Кабінет питає, чи додати пристрій — <em>Confirm</em>','#tbOk',id,'r',1100);await click('#tbOk',id);page.innerHTML=SITES(false)+DEV;await sleep(400,id);
-   await hint('Тип пристрою — <em>Datalogger</em>','#dvDL',id,'b',900);await click('#dvDL',id);at('#tPSD').classList.remove('on');at('#dvDL').classList.add('on');
-   await hint('Модель логера','#dvModel',id,'l',700);await click('#dvModel',id);showE('#ddDv');await sleep(300,id);
-   await hint('<em>PSD300-WiNet</em> — як на коробці','#dvM300',id,'r',800);await click('#dvM300',id);hideE('#ddDv');setVal('#dvModel','PSD300-WiNet');
-   await hint('SN — з наліпки на коробці логера','#dvSN',id,'l',1200);await type('#dvSN','P32A0L12345678',id);
-   await hint('Натисніть <em>Confirm</em>','#dvOk',id,'l',700);await click('#dvOk',id);showE('#toast');await sleep(1300,id)}},
- {who:MR,t:'Станція в списку',url:'evs.livoltek-portal.com/#/agent/powerManagement',sum:'Станція з’явилася в Sites зі статусом Being built. Далі — розділ 3: налаштуйте логер PSD300-WiNet у застосунку My Livoltek.',html:()=>SITES(true),
+   await hint('<em>System Type</em> — тип системи','#pType',id,'l',900);await click('#pType',id);shot2('p_type');await sleep(500,id);
+   await hint('Станція з акумулятором — <em>Житлове зберігання (ESS)</em>','#pEss',id,'l',1900);
+   await hint('Натисніть <em>Confirm</em>','#pTypeOk',id,'l',700);await click('#pTypeOk',id);shot2('p_ess');await sleep(400,id);
+   await hint('<em>PV Capacity</em> — потужність панелей, кВт·пік','#pPv',id,'l',900);await click('#pPv',id);await typeIn('#tPv','10',id);
+   await hint('Поля <em>Optional</em> — за бажанням. Натисніть <em>Next step</em>','#pNext2',id,'l',1300);await click('#pNext2',id);shot2('p_tar1');await sleep(400,id)}},
+ {who:ML,inst:1,app:1,t:'Тарифи',url:'',sum:'Tariff Settings: валюта UAH. Enable Buying Tariffs вимкніть, інакше доведеться заповнювати тарифи. Confirm.',
+  html:()=>APP(SHOT('p_tar1')+SV2('pUnit',33,219,504,57)+SV2('pTog',22,382,68,42)+SV2('pTogRow',16,376,538,54)+SV2('pConf1',16,467,538,67)),
   go:async id=>{await sleep(400,id);
-   await hint('Нова станція в списку — <em>Being built</em>','#stNewSt',id,'b',500);await move('#stNewSt',id);await ring('#stNewRow',id,1800);
-   await hint('Далі — розділ 3: налаштуйте логер <em>PSD300-WiNet</em> у застосунку <em>My Livoltek</em>',null,id,null,3000)}}
+   await hint('Валюта — <em>UAH</em>','#pUnit',id,'l',1300);
+   await hint('<em>Enable Buying Tariffs</em> — вимкніть','#pTogRow',id,'l',1000);await click('#pTog',id);shot2('p_tar0');await sleep(400,id);
+   await hint('Натисніть <em>Confirm</em>','#pConf1',id,'l',800);await click('#pConf1',id);shot2('p_list2');await sleep(500,id)}},
+ {who:ML,inst:1,app:1,t:'Станція в списку',url:'',sum:'Станція з’явилася у вкладці Site зі статусом Being built. Відкрийте її і натисніть +, щоб додати логер.',
+  html:()=>APP(SHOT('p_list2')+SV2('pBeing',415,327,97,27)+SV2('pTitle',36,264,300,36)+SV2('pAdd',200,689,202,53)),
+  go:async id=>{await sleep(400,id);
+   await hint('Нова станція — <em>Being built</em>','#pBeing',id,'l',1700);
+   await hint('Відкрийте її','#pTitle',id,'l',800);await click('#pTitle',id);shot2('p_stn');await sleep(500,id);
+   await hint('Пристроїв ще немає. Натисніть <em>+</em>','#pAdd',id,'l',1200);await click('#pAdd',id);shot2('p_dev0');await sleep(500,id)}},
+ {who:ML,inst:1,app:1,t:'Логер станції',url:'',sum:'Add device: тип Datalogger, Product Model — PSD300-WiNet, Device SN — номер з наліпки логера або сканером. Confirm. Далі — розділ 3: налаштування логера біля інвертора.',
+  html:()=>APP(SHOT('p_dev0')+SV2('pDlTab',335,245,105,130)+SV2('pModel',53,582,464,60)+SV2('pM300',22,494,526,42)+SV2('pSn',55,459,420,45)+SV2('pScan',480,458,44,46)+SV2('pConf2',53,679,464,68)
+   +TIN('tSn',57,461,410,41,26)),
+  go:async id=>{await sleep(400,id);
+   await hint('Тип пристрою — <em>Datalogger</em>','#pDlTab',id,'l',1000);await click('#pDlTab',id);shot2('p_dev1');await sleep(500,id);
+   await hint('<em>Product Model</em>','#pModel',id,'l',800);await click('#pModel',id);shot2('p_model');await sleep(500,id);
+   await hint('Виберіть <em>PSD300-WiNet</em>','#pM300',id,'l',900);await click('#pM300',id);shot2('p_dev2');await sleep(500,id);
+   await hint('<em>Device SN</em> — номер з наліпки логера','#pSn',id,'l',900);await click('#pSn',id);await typeIn('#tSn','P32A0L12345678',id);
+   await hint('Або відскануйте код на наліпці','#pScan',id,'l',1400);
+   await hint('Натисніть <em>Confirm</em>','#pConf2',id,'l',800);await click('#pConf2',id);
+   await hint('Логер додано. Далі — розділ 3: налаштуйте логер <em>PSD300-WiNet</em> біля інвертора',null,id,null,3200)}}
 ];
+
+
 
 const IP='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z"/></svg>',IS='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg>';
 const setBtn=()=>{let t,ic;if(done){t='Ще раз';ic=IP}else if(RM){t='Далі';ic=IP}else if(paused){t='Продовжити';ic=IP}else{t='Пауза';ic=IS}bPlay.innerHTML=ic+'<span>'+t+'</span>';view.classList.toggle('p',paused&&!done&&!RM);if(vlive){if(paused)rv.pause();else rv.play().catch(()=>{})}};
 const show=i=>{idx=i;spent=0;track=true;hl.style.display='none';tipEl.className='';const s=S[i];stage.classList.toggle('app',!!s.app);rv.classList.toggle('on',!!s.vid);spd.classList.remove('on');if(!s.vid)vstop();url.textContent=s.url;page.innerHTML=s.html();who.textContent=s.who;who.className='who'+(s.inst?' i':'');cap.textContent=RM?s.sum:'';banR.textContent=s.who;banT.textContent='Крок '+(i+1)+' з '+S.length+' · '+s.t;ban.className=s.inst?'i':'';steps.forEach((b,j)=>{b.classList.toggle('on',j===i);b.classList.toggle('done',j<i);if(j===i)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});segs.forEach((b,j)=>{b.style.width=j<i?'100%':'0%'})};
 const play=async i=>{const id=++run;done=false;show(i);setBtn();try{await S[i].go(id);track=false;segs[i].style.width='100%';if(spent>0)est[i]=spent;if(i===S.length-1){done=true;setBtn();return}if(RM)return;await sleep(1700,id);play(i+1)}catch(e){if(e!==0)console.error(e)}};
 
-const SEC={client:{S:S_CLIENT,est:[6000,4000,20000,6000,9000]},site:{S:S_SITE,est:[6000,7000,26000,15000,16000,7500]},logger:{S:S_LOG,est:[14500,11000,6500,17000,6500,34500,21000,15500,11000]},inverter:{S:S_INVR,est:[6500,5500,6500,8500,5000,8000]}};
+const SEC={client:{S:S_CLIENT,est:[5000,4800,4800,13000,7000,4500,9500]},site:{S:S_SITE,est:[8500,12500,6500,11500,6500,6800,14500]},logger:{S:S_LOG,est:[14500,11000,6500,17000,6500,34500,21000,15500,11000]},inverter:{S:S_INVR,est:[6500,5500,6500,8500,5000,8000]}};
 const setSec=(key,go)=>{if(!SEC[key])key='client';secK=key;S=SEC[key].S;est=SEC[key].est.slice();
  $$('.secs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.sec===key?'true':'false'));
  $$('.sx').forEach(p=>{p.hidden=!p.dataset.sec.split(' ').includes(key)});
@@ -893,7 +930,7 @@ $$('.secs button').forEach(b=>b.addEventListener('click',()=>{const key=b.datase
 addEventListener('hashchange',()=>{const key=location.hash.slice(1);if(SEC[key]&&key!==secK)setSec(key,true)});
 addEventListener('keydown',e=>{if(e.key==='ArrowRight')bNext.click();else if(e.key==='ArrowLeft')bPrev.click()});
 const start=SEC[location.hash.slice(1)]?location.hash.slice(1):'client';
-const PH_L=649,PH_R=921;
+const PH_L=364,PH_R=636;
 const camMid=()=>stage.classList.contains('app')?(PH_L+PH_R)/2:camGoal+camW/2;
 const camAim=()=>{const app=stage.classList.contains('app');let a0=1e9,a1=-1e9;
  const add=(p,q)=>{if(p<a0)a0=p;if(q>a1)a1=q};
