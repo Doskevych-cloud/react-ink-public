@@ -497,7 +497,7 @@ body.cam #tip{font-size:18px;padding:10px 13px}
 <p class="slead sx" data-sec="client">Клієнта (End-user) створюють у застосунку <b>My Livoltek</b>, прямо у формі нової станції. Логін і початковий пароль Livoltek надішле клієнту на пошту.</p>
 <p class="slead sx" data-sec="site" hidden>У тій самій формі заповніть станцію: назва, адреса, дозвіл власника, тип системи й тарифи. Потім додайте до станції логер <b>PSD300-WiNet</b>.</p>
 <p class="slead sx" data-sec="logger" hidden>Логер <b>PSD300-WiNet</b> підключають до інтернету біля інвертора, у застосунку <b>My Livoltek</b>: сервер Europe Site з портом L, Wi‑Fi роутера 2,4 ГГц і нова прошивка логера.</p>
-<p class="slead sx" data-sec="inverter" hidden>Через той самий локальний режим (розділ 3, кроки 1–2) налаштуйте інвертор: режим <b>Backup</b>, резерв заряду 100% і заряд від мережі. Там же видно, чи є нова прошивка.</p>
+<p class="slead sx" data-sec="inverter" hidden>Через той самий локальний режим (розділ 3, кроки 1–2) налаштуйте інвертор: режим <b>Backup</b>, резерв заряду 100% і заряд від мережі. Там же перевірте прошивки: мають стояти ARM V1.3.4, DSP1 V1.3.6, BMS V4.1.3.</p>
 <p class="slead sx" data-sec="remote" hidden>Інвертор клієнта можна налаштувати віддалено, з кабінету <b>Livoltek</b>: Devices → Inverter → ⚙ у колонці Operate. Що робить кожне налаштування за мануалом — у <a href="#remote-table">таблиці під анімацією</a>.</p>
 <div class="player">
  <div>
@@ -664,7 +664,7 @@ body.cam #tip{font-size:18px;padding:10px 13px}
 <div class="rgrp"><h3>OTA Logs · FW Upgrade</h3>
 <table class="rtb r2"><thead><tr><th>Вкладка</th><th>Що показує</th><th>Що робити</th></tr></thead><tbody>
 <tr><td>OTA Logs</td><td>Журнал команд: що змінили, було → стало, коли, хто й результат. «The instruction was issued successfully!» — команду передано інвертору.</td><td>Перевіряти після кожного Save Params.</td></tr>
-<tr><td>FW Upgrade</td><td>Поточні версії прошивок і нові — у колонці New updates available, поруч кнопки Upgrade. Upgrade Records — історія оновлень. Оновлення ПЗ без дозволу Livoltek знімає гарантію.<span class="src">Мануал, розділ 11</span></td><td>Лише прошивки з кабінету. Правила — у блоці «Оновлення прошивки»</td></tr>
+<tr><td>FW Upgrade</td><td>Поточні версії прошивок і нові — у колонці New updates available, поруч кнопки Upgrade. Upgrade Records — історія оновлень. Оновлення ПЗ без дозволу Livoltek знімає гарантію.<span class="src">Мануал, розділ 11</span></td><td>Мають стояти ARM V1.3.4, DSP1 V1.3.6, BMS V4.1.3. Іншу версію BMS (V7.0.4) без менеджера React не ставити. Правила — у блоці «Оновлення прошивки»</td></tr>
 </tbody></table></div>
 </div></section>
 
@@ -676,10 +676,18 @@ body.cam #tip{font-size:18px;padding:10px 13px}
 .ust li::before{content:counter(u);position:absolute;left:22px;top:20px;width:34px;height:34px;border-radius:50%;background:var(--acc);color:var(--ink);display:grid;place-items:center;font-weight:700}
 .ust b{display:block;font-size:19px;line-height:1.25;margin:5px 0 8px}
 .ust p{margin:0;color:var(--ink2)}
+.fwv{margin:22px 0 0;background:var(--elev);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.fwvh{font-size:14px;font-weight:600;color:var(--ink3)}
+.fwvl{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 12px}
+.fwvl span{display:inline-flex;align-items:baseline;gap:8px;padding:8px 16px;border-radius:999px;background:var(--acc);font-weight:700;font-size:19px;color:var(--ink)}
+.fwvl i{font-style:normal;font-weight:600;font-size:14px;color:var(--ink2)}
+.fwv p{margin:0;color:var(--ink2)}
+.fwv b{color:var(--ink)}
 </style>
 <section class="band upd"><div class="wrap">
 <h2>Оновлення прошивки</h2>
 <p class="lead2">З коробки інвертор нормально запускається і без мережі, в режимі off-grid. Але йому потрібне оновлення прошивки. Попередьте клієнта про ці правила.</p>
+<div class="fwv"><div class="fwvh">Мають стояти</div><div class="fwvl"><span><i>ARM</i>V1.3.4</span><span><i>DSP1</i>V1.3.6</span><span><i>BMS</i>V4.1.3</span></div><p>Версія нижча — оновіть до потрібної: у застосунку ⚙ → <b>Upgrade</b> або в кабінеті Livoltek → <b>FW Upgrade</b> (розділ 5). Іншу версію BMS, наприклад V7.0.4, без менеджера React не ставте.</p></div>
 <ol class="ust">
  <li><b>Оновлюйте, коли є мережа</b><p>Щоб оновлення пройшло без проблем, інвертор має бути підключений до мережі.</p></li>
  <li><b>Після оновлення — мережа і заряд до 100%</b><p>Для нормальної роботи після оновлення потрібні мережа й заряд акумулятора до 100%.</p></li>
@@ -703,6 +711,7 @@ body.cam #tip{font-size:18px;padding:10px 13px}
  <div><h3>Клієнт уже є?</h3><p>У формі станції в полі <b>Owner</b> відкрийте вкладку <b>Search</b> і знайдіть клієнта за логіном або поштою. Новий акаунт створювати не треба.</p></div>
  <div><h3>Зручніше з комп’ютера?</h3><p>Те саме є в кабінеті <b>evs.livoltek-portal.com</b>, вкладка Distributor/Installer. Клієнт: System Management → Organizations → End-user → <b>+ Add End-user</b>. Станція: Sites → <b>+ Add Site</b>.</p></div>
  <div><h3>COM світиться, а станція Offline?</h3><p>Вогник <b>COM</b> рівний зелений — Wi‑Fi є. Тоді відкрийте ⚙ → Inverter Settings → Network → <b>Server Domain</b>, затисніть <b>Europe Site</b> на 3 секунди й перевірте, що <b>Port</b> — L. Збережіть і пройдіть кроки ще раз: скидати логер не потрібно.</p></div>
+ <div><h3>Не видно акумулятора?</h3><p>Перевірте тип системи станції. Для станції з акумулятором — «Житлове зберігання сонячної енергії (ESS)», у кабінеті — <b>Residential solar energy storage (ess)</b>. З іншим типом моніторинг працює некоректно й не показує акумулятор. Змініть тип у налаштуваннях станції.</p></div>
  <div><h3>Мережа логера</h3><p>Телефон підключається до Wi‑Fi логера з назвою <b>LTKAP-…</b>, пароль за замовчуванням <b>admin123456</b>. На Android, коли телефон попередить, що інтернету немає, виберіть <b>«Завжди підключатися»</b>. Мережі не видно? У Go Local Mode виберіть <b>Bluetooth Mode</b>, далі кроки ті самі.</p></div>
  <div><h3>Тільки 2,4 ГГц</h3><p>Логер працює лише з Wi‑Fi 2,4 ГГц. Якщо роутер роздає тільки 5 ГГц, увімкніть у ньому 2,4 ГГц.</p></div>
  <div><h3>Вогники інвертора</h3><p><b>COM</b>: рівний зелений — зв’язок у нормі; швидко блимає червоним — немає Wi‑Fi; повільно блимає червоним — від’єднано лічильник. <b>SOC</b> — заряд акумулятора: 3 смужки з 5 означають 40–60%.</p></div>
@@ -785,7 +794,7 @@ const WI=(id,n,s,cn)=>`<div class="wi${cn?' cn':''}"${id?` id="${id}"`:''}><div>
 const A_LOGIN=`<div class="alhead"><small>⊕ English</small><span class="lg2">LIVOLTEK</span></div><div class="albody"><div class="alt"><span class="on">End-user</span><span>Distributor/Installer</span></div><div class="inp ain">${IC.user}<span class="ph">Account/Email</span></div><div class="inp ain">${IC.lock}<span class="ph">Please enter password</span></div><div class="alrow"><span>○ Remember Me</span><span>Forgot Password?</span></div><span class="abtn">Login</span><div class="alrow2"><span class="alink">End-user Demo</span><span class="alink" id="aGoLocal">Go Local Mode</span></div><div class="alfoot">Don’t have an account? <a>Register</a></div></div>`;
 const A_GOLOCAL=AH('Go Local Mode')+`<div class="arow">Quick Installation</div><div class="asec">Local Access</div><div class="tiles2"><div class="tilea" id="aBtMode">${IC.bt}Bluetooth Mode</div><div class="tilea" id="aWifiMode"><span class="wc">${IC.wifi}</span>Wi-Fi Mode</div></div><div class="asec">WiFi Dongle Connection</div><div class="tiles2"><div class="tilea">${STICK}PSD200-F1</div><div class="tilea">${STICK}PSD300-WiFi</div><div class="tilea">${STICK}PS1000-WiFi</div></div>`;
 const A_WLAN=`<div class="ah al"><span class="bk">←</span>WLAN</div><div class="wrow">WLAN<span class="tgl"></span></div><div class="asec">Доступні мережі</div><div class="wl">${WI('aLtk','LTKAP-L12345678','Захищено')}${WI('aOff','Koval-Home','Підключено',1)}${WI('','Koval-Home-5G','Захищено')}${WI('','Neighbour_WiFi','Захищено')}</div><div class="ov" id="aPwDlg"><div class="amk"></div><div class="sheet"><b>LTKAP-L12345678</b><div class="inp ain" id="aLtkPw">${IC.lock}<span class="v"></span><span class="ph">Пароль</span></div><div class="shb"><span>Скасувати</span><span class="abtn" id="aConn">Підключити</span></div></div></div>`;
-const SITESL=upd=>hdr(1)+`<div class="card"><div class="flt">${F('','Site Name')}${F('','System Type',0,null,'s')}${F('','Site Status',0,null,'s')}<span class="btn" style="margin-left:auto" id="slSearch">Search</span><span class="btn gh">Reset</span></div></div><div class="card"><table class="tb"><tr><th>No.</th><th>Site Name</th><th>Site Status</th><th>Installer</th><th>Battery SOC(%)</th><th>Creation Time</th><th>Update Time</th></tr><tr${upd?' class="new"':''} id="slRow"><td>1</td><td class="lk">Koval house</td><td id="slSt"><span class="tag2${upd?' on':''}">${upd?'Online':'Being built'}</span></td><td>UA0032ABCD(SunMontazh)</td><td>${upd?'53':'0'}</td><td>2026-12-15 09:30</td><td>${upd?'2026-12-15 10:42':''}</td></tr><tr><td>2</td><td class="lk">Bondar house</td><td><span class="tag2 on">Online</span></td><td>UA0032ABCD(SunMontazh)</td><td>81</td><td>2026-11-28 12:10</td><td>2026-12-15 10:40</td></tr><tr><td>3</td><td class="lk">Melnyk house</td><td><span class="tag2 on">Online</span></td><td>UA0032ABCD(SunMontazh)</td><td>64</td><td>2026-11-02 16:45</td><td>2026-12-15 10:39</td></tr></table></div>`;
+const SITESL=upd=>hdr(1)+`<div class="card"><div class="flt">${F('','Site Name')}${F('','System Type',0,null,'s')}${F('','Site Status',0,null,'s')}<span class="btn" style="margin-left:auto" id="slSearch">Search</span><span class="btn gh">Reset</span></div></div><div class="card"><table class="tb"><tr><th>No.</th><th>Site Name</th><th>Site Status</th><th>Installer</th><th>Battery SOC(%)</th><th>Creation Time</th><th>Update Time</th></tr><tr${upd?' class="new"':''} id="slRow"><td>1</td><td class="lk">Koval house</td><td id="slSt"><span class="tag2${upd?' on':''}">${upd?'Online':'Being built'}</span></td><td>UA0032ABCD(SunMontazh)</td><td id="slSoc">${upd?'53':'0'}</td><td>2026-12-15 09:30</td><td>${upd?'2026-12-15 10:42':''}</td></tr><tr><td>2</td><td class="lk">Bondar house</td><td><span class="tag2 on">Online</span></td><td>UA0032ABCD(SunMontazh)</td><td>81</td><td>2026-11-28 12:10</td><td>2026-12-15 10:40</td></tr><tr><td>3</td><td class="lk">Melnyk house</td><td><span class="tag2 on">Online</span></td><td>UA0032ABCD(SunMontazh)</td><td>64</td><td>2026-11-02 16:45</td><td>2026-12-15 10:39</td></tr></table></div>`;
 
 const BI='Біля інвертора',MR='Кабінет Livoltek';
 const rv=$('#rv'),spd=$('#spd');let vlive=false;
@@ -913,11 +922,14 @@ const S_INVR=[
   go:async id=>{await sleep(400,id);
    await hint('<em>Grid charging</em> увімкнено: акумулятор заряджається від мережі','#iGridRow',id,'l',2000);await ring('#iGrid',id,900);
    await hint('<em>Enable ToU schedule</em> — вимкнено','#iTouRow',id,'l',1600);await ring('#iTou',id,800)}},
- {who:BI,inst:1,app:1,t:'Прошивка інвертора',url:'',sum:'Підключіть телефон до інтернету і відкрийте ⚙ → Upgrade. New біля DSP1, ARM і BMS означає, що для інвертора є нова прошивка. Оновлюйте, коли є мережа, а після оновлення зарядіть акумулятор до 100% — правила нижче на сторінці.',
-  html:()=>APP(SHOT('i5')+SV('iFw',22,183,486,340)),
+ {who:BI,inst:1,app:1,t:'Прошивка інвертора',url:'',sum:'Підключіть телефон до інтернету і відкрийте ⚙ → Upgrade. Праворуч — версія, яку пропонує сервер. Мають стояти: ARM V1.3.4, DSP1 V1.3.6, BMS V4.1.3 — до них і оновлюйте. Іншу версію BMS, наприклад V7.0.4, без менеджера React не ставте. Потрібної версії немає в застосунку — оновіть у кабінеті Livoltek (розділ 5). Оновлюйте, коли є мережа, а після оновлення зарядіть акумулятор до 100% — правила нижче на сторінці.',
+  html:()=>APP(SHOT('i5')+SV('iFw',22,183,486,340)+SV('iDsp1',22,186,486,70)+SV('iArm',22,363,486,70)+SV('iBms',22,452,486,70)),
   go:async id=>{await sleep(400,id);
    await hint('⚙ → <em>Upgrade</em>. Щоб побачити нові версії, телефону потрібен інтернет','#pscr',id,'l',2400);
-   await hint('<em>New</em> біля DSP1, ARM і BMS — є нова прошивка інвертора','#iFw',id,'l',2200);await ring('#iFw',id,900);
+   await hint('Мають стояти: <em>ARM V1.3.4</em>, <em>DSP1 V1.3.6</em>, <em>BMS V4.1.3</em>. До них і оновлюйте','#iFw',id,'l',3600);await ring('#iFw',id,900);
+   await hint('Праворуч — версія, яку пропонує сервер. <em>ARM V1.3.4</em> — саме та, що треба','#iArm',id,'l',3200);await ring('#iArm',id,800);
+   await hint('<em>DSP1</em> має бути <em>V1.3.6</em>. Застосунок пропонує нижчу? Оновіть DSP1 у кабінеті Livoltek — розділ 5','#iDsp1',id,'l',4200);
+   await hint('<em>BMS V7.0.4</em> — не та версія: BMS має бути <em>V4.1.3</em>. Таку не ставте, напишіть менеджеру React','#iBms',id,'l',4400);await ring('#iBms',id,800);
    await hint('Оновлюйте, коли є мережа. Після оновлення — заряд до <em>100%</em>. Правила — нижче на сторінці',null,id,null,3000)}}
 ];
 const S_LOG=[
@@ -939,11 +951,12 @@ const S_LOG=[
    await hint('Підключено. Поверніться в застосунок <em>My Livoltek</em>','#aLtk',id,'l',1500)}},
  ...L_NET,
  ...V1,L_FW,
- {who:MR,t:'Станція Online',url:'evs.livoltek-portal.com/#/agent/powerManagement',sum:'Коли логер передасть дані, станція у вашому кабінеті Livoltek стане Online: з’являться заряд і час оновлення.',html:()=>SITESL(false),
+ {who:MR,t:'Станція Online',url:'evs.livoltek-portal.com/#/agent/powerManagement',sum:'Коли логер передасть дані, станція у вашому кабінеті Livoltek стане Online: з’являться заряд і час оновлення. Заряду акумулятора не видно — у станції не той тип системи: змініть його на Residential solar energy storage (ess) у налаштуваннях станції.',html:()=>SITESL(false),
   go:async id=>{await sleep(400,id);
    await hint('Поки дані не прийшли, станція — <em>Being built</em>','#slSt',id,'b',1600);
    await hint('Натисніть <em>Search</em>, щоб оновити список','#slSearch',id,'l',1400);await click('#slSearch',id);page.innerHTML=SITESL(true);await sleep(500,id);
    await hint('<em>Online</em>, є заряд і час оновлення — логер працює','#slSt',id,'b',600);await move('#slSt',id);await ring('#slRow',id,1900);
+   await hint('Заряду акумулятора не видно? Перевірте тип системи станції: має бути <em>Residential solar energy storage (ess)</em>. Інший — змініть у налаштуваннях станції','#slSoc',id,'b',4600);
    await hint('Станція Offline? Перевірте Server Domain: Europe Site і Port L. Або напишіть менеджеру React',null,id,null,3000)}}
 ];
 
@@ -1024,12 +1037,13 @@ const S_SITE=[
    await hint('Дозвіл власника на доступ до станції','#pPerm',id,'l',1500);
    await hint('Виберіть <em>YES</em> — без нього застосунок далі не пустить','#pYes',id,'l',1300);await click('#pYes',id);shot2('p_yes');await sleep(500,id);
    await hint('Натисніть <em>Next step</em>','#pNext',id,'l',800);await click('#pNext',id);shot2('p_set');await sleep(400,id)}},
- {who:ML,inst:1,app:1,t:'Тип системи',url:'',sum:'Site Settings: System Type — для станції з акумулятором «Житлове зберігання сонячної енергії (ESS)». PV Capacity — потужність панелей, кВт·пік. Поля Optional — за бажанням. Next step.',
+ {who:ML,inst:1,app:1,t:'Тип системи',url:'',sum:'Site Settings: System Type — для станції з акумулятором «Житлове зберігання сонячної енергії (ESS)». За замовчуванням стоїть «Тільки житлова сонячна енергія» — це станція без акумулятора: з таким типом моніторинг працює некоректно й не показує акумулятор. Якщо так сталося, змініть тип системи в налаштуваннях станції. PV Capacity — потужність панелей, кВт·пік. Поля Optional — за бажанням. Next step.',
   html:()=>APP(SHOT('p_set')+SV2('pType',33,232,504,70)+SV2('pEss',30,1004,510,62)+SV2('pTypeOk',455,779,100,35)+SV2('pPv',33,351,504,71)+SV2('pNext2',16,709,538,66)
    +TIN('tPv',46,362,300,50,22)),
   go:async id=>{await sleep(400,id);
-   await hint('<em>System Type</em> — тип системи','#pType',id,'l',900);await click('#pType',id);shot2('p_type');await sleep(500,id);
+   await hint('<em>System Type</em> — тип системи. За замовчуванням тут <em>Тільки житлова сонячна енергія</em> — це станція без акумулятора','#pType',id,'l',3400);await click('#pType',id);shot2('p_type');await sleep(500,id);
    await hint('Станція з акумулятором — <em>Житлове зберігання (ESS)</em>','#pEss',id,'l',1900);
+   await hint('Не той тип — моніторинг працює некоректно: акумулятора не видно. Тоді тип системи треба змінити в налаштуваннях станції','#pEss',id,'l',4400);
    await hint('Натисніть <em>Confirm</em>','#pTypeOk',id,'l',700);await click('#pTypeOk',id);shot2('p_ess');await sleep(400,id);
    await hint('<em>PV Capacity</em> — потужність панелей, кВт·пік','#pPv',id,'l',900);await click('#pPv',id);await typeIn('#tPv','10',id);
    await hint('Поля <em>Optional</em> — за бажанням. Натисніть <em>Next step</em>','#pNext2',id,'l',1300);await click('#pNext2',id);shot2('p_tar1');await sleep(400,id)}},
@@ -1099,7 +1113,7 @@ const OCN={
  adv2:()=>`<div class="ohd">${OIC.gear}<span>IPS Self-Test</span><span class="sp"><span class="btn">Refresh</span><span class="btn ol">Export</span></span></div><div class="oipsi"><span>Product Model: AES1-5KEG1</span><span>Grid standard code: EN50549 (EN 50549-1)</span></div><table class="tb otb"><tr><th>Test Item</th><th>Test Value</th><th>Test Time</th><th>Test Result</th></tr>${['Under Volt. Level 1','Under Volt. Level 2','Over Volt. Level 1','Over Volt. Level 2','Under Freq. Level 1','Over Freq. Level 1'].map(n=>`<tr><td>${n}</td><td>--</td><td>--</td><td>--</td></tr>`).join('')}</table><div class="oact"><span class="btn" id="oTest">▶ Test All</span><span class="btn dis">Stop</span></div>`,
  adv3:()=>OHD('Features',1)+OSEL('oPar','Parallel connection','Disable')+OIN('oExt','External PV or other supply max power','0.00','kW')+`<div class="ohelp">ⓘ Reuse and transform the original PV or other power supply system, connect it to the Livoltek hybrid inverter… It can be connected to the Grid end or to the BACK-UP end.</div><div id="oFl">${OSEL('','Grounding fault detection','Disable')}${OSEL('','Isolation fault detection','Enable')}</div>`,
  ota0:()=>`<table class="tb otb" id="oLog"><tr><th>No.</th><th>Command Name</th><th>Original Value</th><th>New Value</th><th>Operating Time</th><th>Operator</th><th>Result</th></tr><tr><td>1</td><td>Reserve SOC for backup</td><td>50</td><td>100</td><td>2026-12-16 12:05:12</td><td>sunmontazh</td><td id="oOk1">The instruction was issued successfully!</td></tr><tr><td>2</td><td>Grid Charging</td><td>Disable</td><td>Enable</td><td>2026-12-10 16:20:41</td><td>sunmontazh</td><td>The instruction was issued successfully!</td></tr></table>`,
- fw0:()=>`<div class="ohd"><span>Firmware Upgrade</span></div><table class="tb otb ofw" id="oFw"><tr><th>Firmware Type</th><th>Current Version</th><th>New updates available</th><th>Operate</th></tr><tr id="oFwR"><td>BMS</td><td>V4.1.3</td><td id="oFwB">V7.0.4</td><td><span class="btn ol" id="oUpB">Upgrade</span></td></tr>${[['DSP1','V1.3.6'],['DSP2','V1.0.1'],['ARM','V1.3.4']].map(([n,v])=>`<tr><td>${n}</td><td>${v}</td><td>${v}</td><td><span class="btn ol">Upgrade</span></td></tr>`).join('')}</table>`
+ fw0:()=>`<div class="ohd"><span>Firmware Upgrade</span></div><table class="tb otb ofw" id="oFw"><tr><th>Firmware Type</th><th>Current Version</th><th>New updates available</th><th>Operate</th></tr><tr id="oFwR"><td>BMS</td><td>V4.1.3</td><td id="oFwB">V7.0.4</td><td><span class="btn ol" id="oUpB">Upgrade</span></td></tr><tr id="oFwD"><td>DSP1</td><td>V1.3.5</td><td>V1.3.6</td><td><span class="btn ol" id="oUpD">Upgrade</span></td></tr><tr><td>DSP2</td><td>V1.0.1</td><td>V1.0.1</td><td><span class="btn ol">Upgrade</span></td></tr><tr id="oFwA"><td>ARM</td><td>V1.3.4</td><td>V1.3.4</td><td><span class="btn ol">Upgrade</span></td></tr></table>`
 };
 const DRW=(t,l=0,o={})=>{const ti=OTK.indexOf(t),lt=OLT[t];
  return `<div class="mask"></div><div class="odrw"><div class="odh"><b>${DSN}(AES1-5KEG1)</b><span class="x">✕</span><div class="ost"><span class="tag2 on">Online</span><span>◷ 2026-12-16 11:47 Kyiv</span></div></div><div class="otabs" id="oTabs">${OTN.map((n,i)=>`<span id="oT${i}"${i===ti?' class="on"':''}>${n}</span>`).join('')}</div><div class="obody">${lt?`<div class="oleft">${lt.map((n,i)=>`<div id="o${t}${i}"${i===l?' class="on"':''}>${n}</div>`).join('')}</div>`:''}<div class="ocnt">${OCN[t+l](o)}</div></div></div>`};
@@ -1198,16 +1212,18 @@ const S_REMOTE=[
    await tell('<em>Parallel connection</em> — Disable: AES1 паралельне підключення не підтримує (мануал, розд. 3.2)','#oPar',id,'b');
    await tell('<em>External PV…</em> — потужність уже наявної СЕС, якщо її підключили до інвертора','#oExt',id,'b');
    await tell('Решту — детектори заземлення, ізоляції тощо — без Livoltek не змінюйте','#oFl',id,'a')}},
- {who:MR,t:'Журнал і прошивка',url:DURL,sum:'OTA Logs — журнал команд: що змінили, було → стало, коли, хто і результат. «The instruction was issued successfully!» — команду передано інвертору. FW Upgrade — версії прошивок: якщо в New updates available версія новіша за поточну, є оновлення. Оновлюйте, коли є мережа, а після оновлення зарядіть акумулятор до 100%. Ставте лише прошивки з кабінету Livoltek: за мануалом (розд. 11) оновлення ПЗ без дозволу Livoltek знімає гарантію.',
+ {who:MR,t:'Журнал і прошивка',url:DURL,sum:'OTA Logs — журнал команд: що змінили, було → стало, коли, хто і результат. «The instruction was issued successfully!» — команду передано інвертору. FW Upgrade — поточні версії прошивок і ті, що пропонує сервер. Мають стояти: ARM V1.3.4, DSP1 V1.3.6, BMS V4.1.3. Нижча — оновіть до потрібної кнопкою Upgrade. Іншу версію BMS, наприклад V7.0.4, без менеджера React не ставте. Оновлюйте, коли є мережа, а після оновлення зарядіть акумулятор до 100%. За мануалом (розд. 11) оновлення ПЗ без дозволу Livoltek знімає гарантію.',
   html:()=>DEVL()+DRW('adv',3),
   go:async id=>{await sleep(400,id);
    await tell('Після <em>Save Params.</em> перевірте вкладку <em>OTA Logs</em>','#oT4',id,'b');await click('#oT4',id);drw('ota',0);await sleep(400,id);
    await tell('Журнал команд: що змінили, було → стало, коли й хто','#oLog',id,'b');
    await tell('<em>The instruction was issued successfully!</em> — команду передано інвертору','#oOk1',id,'b');await ring('#oOk1',id,800);
    await tell('Вкладка <em>FW Upgrade</em>','#oT5',id,'b');await click('#oT5',id);drw('fw',0);await sleep(400,id);
-   await tell('Версія в <em>New updates available</em> новіша за поточну — є оновлення','#oFwR',id,'b');await ring('#oFwR',id,800);
-   await tell('Оновлюйте, коли є мережа. Після оновлення — заряд до <em>100%</em>. Правила — нижче на сторінці','#oUpB',id,'b');
-   await tell('Лише прошивки з кабінету Livoltek: оновлення ПЗ без дозволу Livoltek знімає гарантію (мануал, розд. 11)',null,id,null)}}
+   await tell('Мають стояти: <em>ARM V1.3.4</em>, <em>DSP1 V1.3.6</em>, <em>BMS V4.1.3</em>','#oFw',id,'b');
+   await tell('<em>DSP1</em> — V1.3.5, а треба V1.3.6, і сервер її пропонує. Натисніть <em>Upgrade</em>','#oFwD',id,'b');await ring('#oUpD',id,800);
+   await tell('<em>ARM</em> — V1.3.4, як треба. Оновлювати не потрібно','#oFwA',id,'b');
+   await tell('<em>BMS</em> — V4.1.3, як треба. <em>V7.0.4</em> не ставте: спершу напишіть менеджеру React','#oFwR',id,'b');await ring('#oFwB',id,800);
+   await tell('Оновлюйте, коли є мережа. Після оновлення — заряд до <em>100%</em>. Правила — нижче на сторінці','#oFw',id,'b')}}
 ];
 
 const IP='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z"/></svg>',IS='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg>';
@@ -1215,7 +1231,7 @@ const setBtn=()=>{let t,ic;if(done){t='Ще раз';ic=IP}else if(RM){t='Дал�
 const show=i=>{idx=i;spent=0;track=true;hl.style.display='none';tipEl.className='';const s=S[i];stage.classList.toggle('app',!!s.app);rv.classList.toggle('on',!!s.vid);spd.classList.remove('on');if(!s.vid)vstop();url.textContent=s.url;page.innerHTML=s.html();who.textContent=s.who;who.className='who'+(s.inst?' i':'');cap.textContent=RM?s.sum:'';banR.textContent=s.who;banT.textContent='Крок '+(i+1)+' з '+S.length+' · '+s.t;ban.className=s.inst?'i':'';steps.forEach((b,j)=>{b.classList.toggle('on',j===i);b.classList.toggle('done',j<i);if(j===i)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});segs.forEach((b,j)=>{b.style.width=j<i?'100%':'0%'})};
 const play=async i=>{const id=++run;done=false;show(i);setBtn();try{await S[i].go(id);track=false;segs[i].style.width='100%';if(spent>0)est[i]=spent;if(i===S.length-1){done=true;setBtn();return}if(RM)return;await sleep(1700,id);play(i+1)}catch(e){if(e!==0)console.error(e)}};
 
-const SEC={client:{S:S_CLIENT,est:[5000,4800,4800,13000,7000,4500,9500]},site:{S:S_SITE,est:[8500,12500,6500,11500,6500,6800,14500]},logger:{S:S_LOG,est:[14500,11000,6500,17000,6500,34500,21000,15500,11000]},inverter:{S:S_INVR,est:[6500,5500,6500,8500,5000,8000]},remote:{S:S_REMOTE,est:[18000,19000,35000,32000,11000,33000,25000,30000,24000]}};
+const SEC={client:{S:S_CLIENT,est:[5000,4800,4800,13000,7000,4500,9500]},site:{S:S_SITE,est:[8500,12500,6500,19000,6500,6800,14500]},logger:{S:S_LOG,est:[14500,11000,6500,17000,6500,34500,21000,15500,16000]},inverter:{S:S_INVR,est:[6500,5500,6500,8500,5000,23000]},remote:{S:S_REMOTE,est:[18000,19000,35000,32000,11000,33000,25000,30000,30000]}};
 const setSec=(key,go)=>{if(!SEC[key])key='client';secK=key;S=SEC[key].S;est=SEC[key].est.slice();
  $$('.secs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.sec===key?'true':'false'));
  $$('.sx').forEach(p=>{p.hidden=!p.dataset.sec.split(' ').includes(key)});
