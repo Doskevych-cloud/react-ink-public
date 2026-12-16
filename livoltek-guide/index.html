@@ -688,7 +688,7 @@ body.cam #tip{font-size:18px;padding:10px 13px}
 <div class="rgrp"><h3>OTA Logs · FW Upgrade</h3>
 <table class="rtb r2"><thead><tr><th>Вкладка</th><th>Що показує</th><th>Що робити</th></tr></thead><tbody>
 <tr><td>OTA Logs</td><td>Журнал команд: що змінили, було → стало, коли, хто й результат. «The instruction was issued successfully!» — команду передано інвертору.</td><td>Перевіряти після кожного Save Params.</td></tr>
-<tr><td>FW Upgrade</td><td>Поточні версії прошивок і нові — у колонці New updates available, поруч кнопки Upgrade. Upgrade Records — історія оновлень. Оновлення ПЗ без дозволу Livoltek знімає гарантію.<span class="src">Мануал, розділ 11</span></td><td>Мають стояти ARM V1.3.4, DSP1 V1.3.6, BMS V4.1.3. Іншу версію BMS (V7.0.4) без менеджера React не ставити. Як і коли оновлювати — розділ 5 «Оновлення прошивки»</td></tr>
+<tr><td>FW Upgrade</td><td>Поточні версії прошивок і нові — у колонці New updates available, поруч кнопки Upgrade. Upgrade Records — історія оновлень. Оновлення ПЗ без дозволу Livoltek знімає гарантію.<span class="src">Мануал, розділ 11</span></td><td>Мають стояти ARM V1.3.4, DSP1 V1.3.6, BMS V4.1.3. Для BMS це актуальна версія: V7.0.4 не ставити. Як і коли оновлювати — розділ 5 «Оновлення прошивки»</td></tr>
 </tbody></table></div>
 </div></section>
 
@@ -711,7 +711,7 @@ body.cam #tip{font-size:18px;padding:10px 13px}
 <section class="band upd sx" data-sec="fw" id="fw-rules" hidden><div class="wrap">
 <h2>Оновлення прошивки</h2>
 <p class="lead2">З коробки інвертор нормально запускається і без мережі, в режимі off-grid. Але йому потрібне оновлення прошивки. Попередьте клієнта про ці правила.</p>
-<div class="fwv"><div class="fwvh">Мають стояти</div><div class="fwvl"><span><i>ARM</i>V1.3.4</span><span><i>DSP1</i>V1.3.6</span><span><i>BMS</i>V4.1.3</span></div><p>Версія нижча — оновіть до потрібної: у застосунку ⚙ → <b>Upgrade</b> або в кабінеті Livoltek → <b>FW Upgrade</b>. Іншу версію BMS, наприклад V7.0.4, без менеджера React не ставте.</p></div>
+<div class="fwv"><div class="fwvh">Мають стояти</div><div class="fwvl"><span><i>ARM</i>V1.3.4</span><span><i>DSP1</i>V1.3.6</span><span><i>BMS</i>V4.1.3</span></div><p>Версія нижча — оновіть до потрібної: у застосунку ⚙ → <b>Upgrade</b> або в кабінеті Livoltek → <b>FW Upgrade</b>. BMS V4.1.3 — актуальна версія, V7.0.4 не ставте.</p></div>
 <ol class="ust">
  <li><b>Оновлюйте тільки коли є світло</b><p>Інвертор має бути підключений до мережі. Без неї на час оновлення він вимкнеться, і будинок залишиться без світла.</p></li>
  <li><b>Після оновлення — мережа і заряд до 100%</b><p>Для нормальної роботи після оновлення потрібні мережа й заряд акумулятора до 100%.</p></li>
@@ -1254,14 +1254,14 @@ const S_FW=[
    await tell('Коли мережа повернеться, інвертор сам увімкнеться й запрацює','#lInv',id,'r');
    await tell('Після оновлення потрібні мережа й заряд акумулятора до <em>100%</em>','#lInv',id,'r');
    await tell('Попередьте клієнта про ці правила',null,id,null)}},
- {who:BI,inst:1,app:1,t:'Потрібні версії',url:'',sum:'Застосунок My Livoltek, локальний режим (розділ 3, кроки 1–2). Телефон у домашньому Wi‑Fi → ⚙ → Upgrade. Праворуч — версія, яку пропонує сервер. Мають стояти: ARM V1.3.4, DSP1 V1.3.6, BMS V4.1.3. DSP1 застосунок пропонує V1.3.5 — її не ставте, DSP1 оновіть у кабінеті Livoltek (крок 4). Іншу версію BMS, наприклад V7.0.4, без менеджера React не ставте. Wi‑Fi — прошивка логера (розділ 3, крок 8).',
+ {who:BI,inst:1,app:1,t:'Потрібні версії',url:'',sum:'Застосунок My Livoltek, локальний режим (розділ 3, кроки 1–2). Телефон у домашньому Wi‑Fi → ⚙ → Upgrade. Праворуч — версія, яку пропонує сервер. Мають стояти: ARM V1.3.4, DSP1 V1.3.6, BMS V4.1.3. DSP1 застосунок пропонує V1.3.5 — її не ставте, DSP1 оновіть у кабінеті Livoltek (крок 4). BMS V4.1.3 — актуальна версія, V7.0.4 не ставте. Wi‑Fi — прошивка логера (розділ 3, крок 8).',
   html:()=>APP(SHOT('i5')+SV('iFw',22,183,486,340)+SV('iDsp1',22,186,486,70)+SV('iArm',22,363,486,70)+SV('iBms',22,452,486,70)+SV('iWifi',22,541,486,70)),
   go:async id=>{await sleep(400,id);
    await tell('⚙ → <em>Upgrade</em>. Щоб побачити нові версії, телефону потрібен інтернет — домашній Wi‑Fi','#pscr',id,'l');
    await tell('Мають стояти: <em>ARM V1.3.4</em>, <em>DSP1 V1.3.6</em>, <em>BMS V4.1.3</em>. До них і оновлюйте','#iFw',id,'l');await ring('#iFw',id,900);
    await tell('Праворуч — версія, яку пропонує сервер. <em>ARM V1.3.4</em> — саме та, що треба','#iArm',id,'l');await ring('#iArm',id,800);
    await tell('<em>DSP1</em> має бути <em>V1.3.6</em>, а застосунок пропонує V1.3.5. Її не ставте: DSP1 оновіть у кабінеті Livoltek — крок 4','#iDsp1',id,'l');
-   await tell('<em>BMS V7.0.4</em> — не та версія: BMS має бути <em>V4.1.3</em>. Таку не ставте, напишіть менеджеру React','#iBms',id,'l');await ring('#iBms',id,800);
+   await tell('Для <em>BMS</em> актуальна версія — <em>V4.1.3</em>. <em>V7.0.4</em> не ставте','#iBms',id,'l');await ring('#iBms',id,800);
    await tell('<em>Wi‑Fi</em> — прошивка логера: розділ 3, крок 8','#iWifi',id,'l')}},
  {who:BI,inst:1,app:1,t:'Оновлення в застосунку',url:'',sum:'Натисніть рядок прошивки й виберіть Upgrade server version. Перед Confirm знову підключіть телефон до Wi‑Fi логера LTKAP-…: файл іде через логер. Далі видно, що стоїть зараз (Installed version) і що пропонує сервер. Не виходьте із застосунку, поки файл передається. Після OTA Success пристрій перезапуститься: зачекайте 2 хвилини. На кадрах — прошивка логера (Wi‑Fi); DSP1, ARM і BMS оновлюють так само, по черзі.',
   html:()=>APP(SHOT('l9a')+SV('fWifi',22,537,486,75)+SV('fOk',418,728,104,48)+SV('fSrv',20,980,490,56)+SV('fVer',20,240,490,275)+SV('fBar',30,640,470,75)+SV('fOta',67,512,396,210)+SV('fOtaOk',180,662,170,54)),
@@ -1273,7 +1273,7 @@ const S_FW=[
    await tell('Файл передається. Не виходьте із застосунку й не відходьте від логера','#fBar',id,'l');shot('l9c');await sleep(400,id);
    await tell('<em>OTA Success</em> — готово. Пристрій перезапуститься: зачекайте 2 хвилини','#fOta',id,'l');await click('#fOtaOk',id);await sleep(300,id);
    await tell('DSP1, ARM і BMS оновлюйте так само, по черзі',null,id,null)}},
- {who:MR,t:'FW Upgrade у кабінеті',url:DURL,sum:'Віддалено: кабінет Livoltek → Devices → Inverter → ⚙ у колонці Operate → вкладка FW Upgrade. Інвертор має бути Online, а в будинку — світло. Current Version — що стоїть зараз, New updates available — що пропонує сервер. Нижча за потрібну — натисніть Upgrade. Іншу версію BMS, наприклад V7.0.4, без менеджера React не ставте. За мануалом (розд. 11) оновлення ПЗ без дозволу Livoltek знімає гарантію.',
+ {who:MR,t:'FW Upgrade у кабінеті',url:DURL,sum:'Віддалено: кабінет Livoltek → Devices → Inverter → ⚙ у колонці Operate → вкладка FW Upgrade. Інвертор має бути Online, а в будинку — світло. Current Version — що стоїть зараз, New updates available — що пропонує сервер. Нижча за потрібну — натисніть Upgrade. BMS V4.1.3 — актуальна версія, V7.0.4 не ставте. За мануалом (розд. 11) оновлення ПЗ без дозволу Livoltek знімає гарантію.',
   html:()=>DEVL(),
   go:async id=>{await sleep(400,id);
    await tell('Оновити можна й віддалено, з кабінету Livoltek: <em>Devices → Inverter</em>','#dFlt',id,'b');
@@ -1283,7 +1283,7 @@ const S_FW=[
    await tell('<em>Current Version</em> — що стоїть зараз. <em>New updates available</em> — що пропонує сервер','#oFw',id,'b');
    await tell('<em>DSP1</em> — V1.3.5, а треба V1.3.6, і сервер її пропонує. Натисніть <em>Upgrade</em>','#oFwD',id,'b');await ring('#oUpD',id,800);
    await tell('<em>ARM</em> — V1.3.4, як треба. Оновлювати не потрібно','#oFwA',id,'b');
-   await tell('<em>BMS</em> — V4.1.3, як треба. <em>V7.0.4</em> не ставте: спершу напишіть менеджеру React','#oFwR',id,'b');await ring('#oFwB',id,800)}},
+   await tell('<em>BMS</em> — V4.1.3, це актуальна версія. <em>V7.0.4</em> не ставте','#oFwR',id,'b');await ring('#oFwB',id,800)}},
  {who:MR,t:'Після оновлення',url:DURL,sum:'Перевірте версії ще раз у FW Upgrade: тепер DSP1 — V1.3.6. Upgrade Records ліворуч — історія оновлень. Для нормальної роботи після оновлення потрібні мережа й заряд акумулятора до 100%. Мережа зникла під час оновлення або до заряду 100% — інвертор продовжить сам, коли вона повернеться.',
   html:()=>DEVL()+DRW('fw',0,{after:1}),
   go:async id=>{await sleep(400,id);
