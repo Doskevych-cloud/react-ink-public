@@ -11,14 +11,14 @@ gtag('js', new Date());
 gtag('config', 'G-8P7TF4SV17');
 </script>
 <title>Інструкції Livoltek для дилерів · React</title>
-<meta name="description" content="Анімовані інструкції для дилерів React: як у застосунку My Livoltek додати клієнта і станцію, налаштувати логер PSD300-WiNet та інвертор Livoltek All-in-One.">
+<meta name="description" content="Анімовані інструкції для дилерів React: як у застосунку My Livoltek додати клієнта і станцію, налаштувати логер PSD300-WiNet та інвертор Livoltek All-in-One, а також як налаштувати інвертор віддалено в кабінеті Livoltek.">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://react.ink/livoltek-guide/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://react.ink/livoltek-guide/">
 <meta property="og:site_name" content="React">
 <meta property="og:title" content="Інструкції Livoltek для дилерів">
-<meta property="og:description" content="Додати клієнта, створити станцію, налаштувати логер PSD300-WiNet та інвертор — покроково, з підказками">
+<meta property="og:description" content="Додати клієнта, створити станцію, налаштувати логер PSD300-WiNet та інвертор, віддалене налаштування в кабінеті — покроково, з підказками">
 <meta property="og:image" content="https://react.ink/assets/livoltek/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -390,6 +390,70 @@ a{color:inherit}
 .dnck{opacity:0;transition:opacity .3s}
 .dn.ok .dnck{opacity:1}
 .dnok{display:none;text-align:center;color:#3aa45c;font-weight:600;font-size:13px;margin-top:4px}
+
+/* розділ 5: кабінет Livoltek — Devices → Inverter → Operate (макет спрощено) */
+.dop{display:inline-flex;gap:10px;align-items:center;vertical-align:middle}
+.dop span{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:4px;color:#3a7be0}
+.dop span.press{background:#d6e4fb}
+.dop svg{width:15px;height:15px}
+.odrw{position:absolute;top:0;right:0;bottom:0;width:800px;background:#fff;z-index:7;box-shadow:-8px 0 24px rgba(0,0,0,.15)}
+.odh{position:relative;height:62px;padding:11px 20px 0;border-bottom:1px solid #f0f0f0}
+.odh b{font-size:15px;font-weight:600;color:#303133}
+.odh .x{position:absolute;right:20px;top:9px;font-size:16px;color:#606266}
+.ost{display:flex;gap:10px;align-items:center;margin-top:6px;font-size:11.5px;color:#606266}
+.otabs{display:flex;gap:22px;height:44px;align-items:flex-end;padding:0 20px;border-bottom:1px solid #e4e7ed;font-size:14px;font-weight:600;color:#303133}
+.otabs span{padding-bottom:9px;border-bottom:2px solid transparent;white-space:nowrap}
+.otabs .on{color:#3a7be0;border-color:#3a7be0}
+.otabs .press{color:#2a5fb8}
+.obody{position:absolute;left:0;right:0;top:106px;bottom:0;display:flex}
+.oleft{flex:none;width:160px;padding:12px 0 0 14px;border-right:1px solid #ebeef5}
+.oleft div{padding:10px 12px;font-size:12.5px;font-weight:600;color:#303133;white-space:nowrap}
+.oleft .on{background:#dbe7fb;color:#3a7be0}
+.oleft .press{background:#c9dbf8}
+.ocnt{position:relative;flex:1;padding:14px 22px 0;overflow:hidden}
+.ohd{display:flex;align-items:center;gap:7px;height:30px;font-size:14px;font-weight:500;color:#303133}
+.ohd>svg{width:15px;height:15px;flex:none}
+.ohd .sp{margin-left:auto;display:flex;gap:8px}
+.ohd .btn{height:28px;font-size:12px;gap:5px;padding:0 12px}
+.ohd .btn svg{width:12px;height:12px}
+.btn.ol{background:#fff;color:#3a7be0;border:1px solid #3a7be0}
+.btn.dis{background:#b8d1f5;color:#fff;border:0}
+.ofl{position:relative;width:380px;margin-top:12px}
+.ofl label{display:block;font-size:12px;margin-bottom:5px;white-space:nowrap}
+.ofl label i{color:#f56c6c;font-style:normal;margin-right:3px}
+.ofl label small{color:#3a7be0;font-size:10.5px;margin-left:5px}
+.ofl .unit{color:#3a7be0}
+.dd .dis{color:#c0c4cc}
+.ohelp{width:380px;margin-top:10px;font-size:11.5px;line-height:1.45;color:#303133}
+.osw{display:flex;align-items:center;gap:14px;width:380px;margin-top:16px;font-size:12.5px;color:#303133}
+.osw .sw{margin-top:0}
+.osl{position:relative;width:380px;margin-top:12px;background:#f0f3f7;border-radius:6px;padding:26px 14px 12px}
+.oinf{position:absolute;left:12px;top:6px;font-size:13px;color:#606266}
+.oslt{position:relative;height:15px;font-size:11px;color:#303133}
+.oslt span{position:absolute;top:0}
+.ostr{position:relative;height:10px;border-radius:5px;background:#dfe3e8;margin-top:4px}
+.ostr i{position:absolute;top:0;bottom:0;border-radius:5px;transition:left .6s ease,width .6s ease}
+.ostr .b1{background:#2f72e4}
+.ostr .n1{background:#bfe6cc}
+.okn{position:absolute;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#fff;border:2px solid #2f72e4;transition:left .6s ease}
+.oleg{display:flex;justify-content:space-between;margin-top:10px;font-size:10.5px;color:#303133}
+.oleg span{display:flex;align-items:center;gap:5px;white-space:nowrap}
+.oleg i{width:8px;height:8px;border-radius:50%}
+.oleg .p{background:#c9ced6}.oleg .b{background:#2f72e4}.oleg .n{background:#9fd8b2}
+.oops{display:grid;grid-template-columns:repeat(3,150px);gap:20px 34px;margin:24px 0 0 24px}
+.oop{display:flex;flex-direction:column;align-items:center;gap:9px;font-size:11.5px;text-align:center;border-radius:10px;padding:6px 4px}
+.oop i{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#1d9be3;color:#fff}
+.oop svg{width:26px;height:26px}
+.oop.press i{background:#147bbd}
+.orow{display:flex;gap:12px;width:380px}
+.orow .ofl{width:184px}
+.osoc{margin-top:12px}
+.osct{font-size:12px}
+.otb{margin-top:8px}
+.otb td{white-space:normal}
+.ofw{width:430px}
+.oipsi{display:flex;justify-content:space-between;width:590px;margin-top:8px;font-size:12px}
+.oact{display:flex;justify-content:space-around;width:590px;margin-top:12px}
 #tip{background:#17191D;color:#FBFAF6;font-family:"Schibsted Grotesk",Inter,Arial,sans-serif;box-shadow:0 10px 26px rgba(23,25,29,.28)}
 #tip::after{background:#17191D}
 #tip em{color:#E2872E}
@@ -422,17 +486,19 @@ body.cam #tip{font-size:18px;padding:10px 13px}
 </style>
 <main class="band hero"><div class="wrap">
 <h1>Інструкції Livoltek для дилерів</h1>
-<p class="lead">Чотири анімації з підказками прямо в кадрі: додати клієнта, створити йому станцію, налаштувати логер PSD300-WiNet та інвертор — усе з телефона, у застосунку My Livoltek. Анімація програється сама. Щоб поставити її на паузу, натисніть на екран.</p>
+<p class="lead">П’ять анімацій з підказками прямо в кадрі. Чотири — з телефона, у застосунку My Livoltek: додати клієнта, створити йому станцію, налаштувати логер PSD300-WiNet та інвертор. П’ята — віддалене налаштування інвертора в кабінеті Livoltek. Анімація програється сама. Щоб поставити її на паузу, натисніть на екран.</p>
 <div class="secs" role="tablist" aria-label="Розділи">
  <button type="button" role="tab" data-sec="client" aria-selected="true">1. Додати клієнта</button>
  <button type="button" role="tab" data-sec="site" aria-selected="false">2. Додати станцію</button>
  <button type="button" role="tab" data-sec="logger" aria-selected="false">3. Логер PSD300-WiNet</button>
  <button type="button" role="tab" data-sec="inverter" aria-selected="false">4. Налаштування інвертора</button>
+ <button type="button" role="tab" data-sec="remote" aria-selected="false">5. Віддалене налаштування</button>
 </div>
 <p class="slead sx" data-sec="client">Клієнта (End-user) створюють у застосунку <b>My Livoltek</b>, прямо у формі нової станції. Логін і початковий пароль Livoltek надішле клієнту на пошту.</p>
 <p class="slead sx" data-sec="site" hidden>У тій самій формі заповніть станцію: назва, адреса, дозвіл власника, тип системи й тарифи. Потім додайте до станції логер <b>PSD300-WiNet</b>.</p>
 <p class="slead sx" data-sec="logger" hidden>Логер <b>PSD300-WiNet</b> підключають до інтернету біля інвертора, у застосунку <b>My Livoltek</b>: сервер Europe Site з портом L, Wi‑Fi роутера 2,4 ГГц і нова прошивка логера.</p>
 <p class="slead sx" data-sec="inverter" hidden>Через той самий локальний режим (розділ 3, кроки 1–2) налаштуйте інвертор: режим <b>Backup</b>, резерв заряду 100% і заряд від мережі. Там же видно, чи є нова прошивка.</p>
+<p class="slead sx" data-sec="remote" hidden>Інвертор клієнта можна налаштувати віддалено, з кабінету <b>Livoltek</b>: Devices → Inverter → ⚙ у колонці Operate. Що робить кожне налаштування за мануалом — у <a href="#remote-table">таблиці під анімацією</a>.</p>
 <div class="player">
  <div>
   <div class="screen"><div class="view" id="view" title="Пауза або продовження">
@@ -459,6 +525,7 @@ body.cam #tip{font-size:18px;padding:10px 13px}
   <p class="note sx" data-sec="client site">Кадри із запису екрана iPhone, застосунок My Livoltek. Дані клієнта й номер логера умовні, пароль приховано, інші станції у списку розмито.</p>
   <p class="note sx" data-sec="logger" hidden>Кроки 3, 4 і 8 — кадри з відео налаштування PSD300-WiNet, 5–7 — запис екрана з реального налаштування, очікування прискорено у 8 разів. У кроках 1, 2 і 9 дані умовні, інтерфейс спрощено.</p>
   <p class="note sx" data-sec="inverter" hidden>Кадри з відео налаштування PSD300-WiNet, застосунок My Livoltek 4.6.3. Номер інвертора приховано.</p>
+  <p class="note sx" data-sec="remote" hidden>Інтерфейс кабінету Livoltek спрощено, значення умовні, номер інвертора приховано. Розділи — за мануалом Livoltek iPower AES1 українською.</p>
  </div>
  <nav class="rail" id="rail" aria-label="Кроки">
   <div class="rs" data-sec="client">
@@ -510,9 +577,96 @@ body.cam #tip{font-size:18px;padding:10px 13px}
     <li><button type="button" data-i="5"><span class="n">6</span>Прошивка інвертора</button></li>
    </ol></div>
   </div>
+  <div class="rs" data-sec="remote" hidden>
+   <div><h2>У кабінеті Livoltek</h2><ol>
+    <li><button type="button" data-i="0"><span class="n">1</span>Кнопка Operate</button></li>
+    <li><button type="button" data-i="1"><span class="n">2</span>Кнопки керування</button></li>
+    <li><button type="button" data-i="2"><span class="n">3</span>Режим роботи</button></li>
+    <li><button type="button" data-i="3"><span class="n">4</span>Резерв і заряд від мережі</button></li>
+    <li><button type="button" data-i="4"><span class="n">5</span>Генератор</button></li>
+    <li><button type="button" data-i="5"><span class="n">6</span>Лічильник і віддача</button></li>
+    <li><button type="button" data-i="6"><span class="n">7</span>Акумулятор</button></li>
+    <li><button type="button" data-i="7"><span class="n">8</span>Advanced</button></li>
+    <li><button type="button" data-i="8"><span class="n">9</span>Журнал і прошивка</button></li>
+   </ol></div>
+  </div>
  </nav>
 </div>
 </div></main>
+
+<style>
+.rmt h2{font-size:clamp(26px,3vw,36px)}
+.rmt .lead2{margin:10px 0 0;color:var(--ink2);max-width:74ch;font-size:17px}
+.rmt .lead2 b{color:var(--ink)}
+.rgrp{margin-top:28px}
+.rgrp h3{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;font-size:20px;margin:0 0 10px}
+.rgrp h3 small{font-size:14px;font-weight:500;color:var(--ink3)}
+.rtb{width:100%;border-collapse:separate;border-spacing:0;background:var(--elev);border:1px solid var(--line);border-radius:16px;overflow:hidden;font-size:15px}
+.rtb th{text-align:left;font-size:13px;font-weight:600;color:var(--ink3);padding:10px 18px;border-bottom:1px solid var(--line);background:var(--paper2)}
+.rtb td{padding:13px 18px;border-bottom:1px solid var(--line2);vertical-align:top;color:var(--ink2);line-height:1.5}
+.rtb tr:last-child td{border-bottom:0}
+.rtb td:first-child{width:23%;color:var(--ink);font-weight:600}
+.rtb td:last-child{width:25%;color:var(--ink)}
+.rtb b{color:var(--ink)}
+.rtb .src{display:block;margin-top:5px;font-size:13px;color:var(--ink3)}
+.rtb .rec{font-weight:600}
+.rtb .stop{font-weight:600;color:#A8361C}
+@media(max-width:700px){
+ .rtb thead{display:none}
+ .rtb,.rtb tbody,.rtb tr,.rtb td{display:block;width:auto!important}
+ .rtb tr{padding:14px 16px;border-bottom:1px solid var(--line2)}
+ .rtb tr:last-child{border-bottom:0}
+ .rtb td{padding:0;border:0}
+ .rtb td+td{margin-top:6px}
+ .rtb td:last-child::before{content:"Що ставити: ";color:var(--ink3);font-weight:500}
+ .rtb.r2 td:last-child::before{content:"Що робити: "}
+}
+</style>
+<section class="band rmt" id="remote-table"><div class="wrap">
+<h2>Віддалене налаштування: що за що відповідає</h2>
+<p class="lead2">Кабінет Livoltek → <b>Devices → Inverter</b> → ⚙ у колонці <b>Operate</b>. Інвертор має бути Online. <b>Read Params.</b> зчитує з інвертора поточні значення, <b>Save Params.</b> записує зміни — без цього інвертор нічого не отримає. Що дійшло до інвертора, видно у вкладці <b>OTA Logs</b>. Розділи в дужках — з мануалу Livoltek iPower AES1.</p>
+
+<div class="rgrp"><h3>Basic <small>Device Operations · System mode · Diesel generator</small></h3>
+<table class="rtb"><thead><tr><th>Налаштування</th><th>Що робить</th><th>Що ставити</th></tr></thead><tbody>
+<tr><td>Reboot · Reboot BMS</td><td>Перезапуск інвертора · перезапуск BMS акумулятора.<span class="src">Мануал, 8.4.2</span></td><td>Лише за потреби</td></tr>
+<tr><td>Turn on · Shutdown</td><td>Увімкнути або вимкнути інвертор.</td><td>Вимикати лише за домовленістю з клієнтом</td></tr>
+<tr><td>Manually battery activation</td><td>Ручна активація акумулятора.<span class="src">У мануалі не описано</span></td><td>Лише за вказівкою Livoltek</td></tr>
+<tr><td>Work mode</td><td><b>Self-use</b> — власне споживання: сонце живить будинок, надлишок заряджає акумулятор, решта йде в мережу; вночі будинок живиться від акумулятора до заданого порога, далі — від мережі. <b>Backup</b> — резерв: акумулятор тримає запас на відключення, і поки є мережа, нижче запасу не розряджається; так менше циклів і довший строк служби. <b>Ext. EMS Mode</b> — у кабінеті неактивний.<span class="src">Мануал, 3.8.1 і 3.8.3</span></td><td class="rec">Backup</td></tr>
+<tr><td>Reserve SOC for backup</td><td>Запас заряду на відключення: 10–100%, за замовчуванням 50%. Шкала під полем: до 10% — захист акумулятора, далі — запас на відключення, вище — звичайна робота.<span class="src">Мануал, 3.8.3 і 8.4.2.3</span></td><td class="rec">100% — увесь акумулятор чекає на відключення</td></tr>
+<tr><td>Enable ToU schedule</td><td>Заряд і розряд акумулятора за розкладом, поза ним — як Self-use. За підказкою кабінету слот розряду віддає заряд акумулятора в мережу.<span class="src">Мануал, 3.8.2 — режим «Користувацький»</span></td><td class="rec">Вимкнено</td></tr>
+<tr><td>Grid Charging</td><td>Заряд акумулятора від мережі: коли сонця мало, мережа дозаряджає його до запасу.<span class="src">Мануал, 3.8.3</span></td><td class="rec">Увімкнено</td></tr>
+<tr><td>Enable diesel generator</td><td>Робота з генератором. Інвертор не можна підключати безпосередньо до генератора змінного струму: це пошкоджує систему, і гарантія таке не покриває.<span class="src">Мануал, 3.2</span></td><td class="rec">Вимкнено</td></tr>
+</tbody></table></div>
+
+<div class="rgrp"><h3>Grid Export/Import</h3>
+<table class="rtb"><thead><tr><th>Налаштування</th><th>Що робить</th><th>Що ставити</th></tr></thead><tbody>
+<tr><td>Control method</td><td>Чим інвертор міряє потоки з мережею: <b>External CT</b> — трансформатор струму з комплекту, <b>Single-phase Meter</b> — смарт-лічильник (лише схвалений Livoltek), <b>No meter</b> — без вимірювання. CT з комплекту обов’язковий; без CT чи лічильника інвертор показує несправність.<span class="src">Мануал, 6.7.2</span></td><td class="rec">Те, що реально встановлено (CT з комплекту — External CT)</td></tr>
+<tr><td>Export to grid (Feed-in) limit</td><td>Обмеження віддачі в мережу. Працює через CT або лічильник. Навіть з обмеженням трохи енергії може потрапляти в мережу.<span class="src">Мануал, 6.7.2 і 3.8</span></td><td>Увімкнути, якщо клієнту не можна віддавати в мережу</td></tr>
+<tr><td>Max.Import Power Limit</td><td>Скільки кВт система бере з мережі.<span class="src">У мануалі не описано</span></td><td>Без потреби не змінювати</td></tr>
+</tbody></table></div>
+
+<div class="rgrp"><h3>Battery <small>BMS · Emergency charging</small></h3>
+<table class="rtb"><thead><tr><th>Налаштування</th><th>Що робить</th><th>Що ставити</th></tr></thead><tbody>
+<tr><td>Battery Type</td><td>Тип акумулятора. В AES1 — LFP, 40–60 В, тобто низьковольтний літієвий. Несумісні акумулятори підключати не можна.<span class="src">Мануал, 3.2, 8.4.2.2 і технічні характеристики</span></td><td class="rec">Low voltage Li-battery</td></tr>
+<tr><td>Working SOC Scope</td><td>Робочий діапазон заряду: нижня й верхня межа, %.<span class="src">Мануал, 8.4.2.2</span></td><td>За характеристиками акумулятора, без потреби не змінювати</td></tr>
+<tr><td>Max Charge / Discharge Current</td><td>Максимальний струм заряду й розряду. Для AES1-5KEG1 — до 100 А. Усі налаштування мають відповідати характеристикам акумулятора.<span class="src">Мануал, 8.4.2.3 і технічні характеристики</span></td><td>Не більше, ніж дозволяє акумулятор</td></tr>
+<tr><td>Emergency charging</td><td>Аварійний дозаряд (cut-off SOC) і функція активації акумулятора.<span class="src">У мануалі не описано</span></td><td>Без Livoltek не змінювати</td></tr>
+</tbody></table></div>
+
+<div class="rgrp"><h3>Advanced <small>General Settings · On-grid parameter · IPS Self-Test · Features</small></h3>
+<table class="rtb"><thead><tr><th>Налаштування</th><th>Що робить</th><th>Що ставити</th></tr></thead><tbody>
+<tr><td>Buzzer alarm switch</td><td>Звуковий сигнал інвертора.<span class="src">У мануалі не описано</span></td><td>Можна вимкнути, якщо заважає клієнту</td></tr>
+<tr><td>On-grid parameter</td><td>Стандарт мережі (Grid Standard Code) і пороги захисту за напругою та частотою. Інвертор відключається через напругу чи частоту? Спершу виміряйте їх фактичні значення.<span class="src">Мануал, 9.1</span></td><td class="stop">Змінювати лише за погодженням з оператором мережі</td></tr>
+<tr><td>IPS Self-Test</td><td>Самоперевірка захистів мережі, кнопка Test All.<span class="src">У мануалі не описано</span></td><td>Без потреби не запускати</td></tr>
+<tr><td>Features</td><td><b>Parallel connection</b> — паралельна робота: в AES1 не підтримується. <b>External PV or other supply max power</b> — потужність уже наявної СЕС, підключеної до інвертора (за підказкою кабінету). Далі — детектори заземлення, ізоляції тощо.<span class="src">Мануал, 3.2</span></td><td>Parallel connection — Disable, решту без Livoltek не змінювати</td></tr>
+</tbody></table></div>
+
+<div class="rgrp"><h3>OTA Logs · FW Upgrade</h3>
+<table class="rtb r2"><thead><tr><th>Вкладка</th><th>Що показує</th><th>Що робити</th></tr></thead><tbody>
+<tr><td>OTA Logs</td><td>Журнал команд: що змінили, було → стало, коли, хто й результат. «The instruction was issued successfully!» — команду передано інвертору.</td><td>Перевіряти після кожного Save Params.</td></tr>
+<tr><td>FW Upgrade</td><td>Поточні версії прошивок і нові — у колонці New updates available, поруч кнопки Upgrade. Upgrade Records — історія оновлень. Оновлення ПЗ без дозволу Livoltek знімає гарантію.<span class="src">Мануал, розділ 11</span></td><td>Лише прошивки з кабінету. Правила — у блоці «Оновлення прошивки»</td></tr>
+</tbody></table></div>
+</div></section>
 
 <style>
 .upd h2{font-size:clamp(26px,3vw,36px)}
@@ -906,12 +1060,162 @@ const S_SITE=[
 
 
 
+// Розділ 5: віддалене налаштування в кабінеті Livoltek (Devices → Inverter → ⚙ Operate).
+// Макет кабінету спрощено за знімками екрана 16.12.2026, значення умовні, номер інвертора приховано.
+const DURL='evs.livoltek-portal.com/#/agent/deviceLists';
+const DSN='AE10501••••••••';
+const OIC={
+ gear:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>',
+ home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 11 12 3l9 8M5 9.5V21h14V9.5M10 21v-6h4v6"/></svg>',
+ pen:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/></svg>',
+ doc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4"/></svg>',
+ rb:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/><circle cx="12" cy="12" r="2.4"/></svg>',
+ bms:'<svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="15.4" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="700" fill="currentColor">BMS</text><path d="M12 2.5v2.6M12 18.9v2.6M4.6 5.6l1.7 1.7M17.7 16.7l1.7 1.7M4.6 18.4l1.7-1.7M17.7 7.3l1.7-1.7" stroke="currentColor" stroke-width="1.7"/></svg>',
+ on:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7.5 6.5a8 8 0 1 0 9 0M12 3v9"/></svg>',
+ off:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v9"/></svg>',
+ bat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="7" y="4.5" width="10" height="16" rx="2"/><path d="M10 2.5h4M9.5 15h5M9.5 11.5h5"/></svg>'
+};
+const DMENU=`<div class="menu" id="mDev"><div id="mInv">Inverter</div><div>EV Charger</div><div>Datalogger</div><div>Smart Load</div><div>EMS</div><div>ESS</div></div>`;
+const devMenu=on=>{const m=at('#mDev');if(!m)return;if(on){const n=box(at('#nDev'));m.style.left=n.x+'px';m.style.top=(n.y-30+n.h+4)+'px';m.classList.add('show')}else m.classList.remove('show')};
+const DROW=(n,site,first)=>`<tr><td>${n}</td><td><span class="tag2 on"${first?' id="dOn"':''}>Online</span></td><td><span class="tag2 on">Run (on grid)</span></td><td>AES1-5KEG1</td><td class="lk">${DSN}</td><td class="lk">${site}</td><td>Ukraine</td><td><span class="dop"><span>${OIC.home}</span><span${first?' id="dGear"':''}>${OIC.gear}</span><span>${OIC.pen}</span></span></td></tr>`;
+const DEVL=()=>hdr(2)+`<div class="crumb">Devices / <b>Inverter</b></div><div class="card" id="dFlt"><div class="flt">${F('','Site Name')}${F('','Device SN')}${F('','Device Name')}<span class="btn" style="margin-left:auto">Search</span><span class="btn gh">Reset</span></div></div><div class="card"><table class="tb"><tr><th>No.</th><th>Comm. Status</th><th>Oper. Status</th><th>Product Model</th><th>Device SN</th><th>Site Name</th><th>Region</th><th>Operate</th></tr>${DROW(1,'Koval house',1)}${DROW(2,'Bondar house')}${DROW(3,'Melnyk house')}</table></div>`;
+
+const OTN=['Basic','Grid Export/Import','Battery','Advanced','OTA Logs','FW Upgrade'],OTK=['basic','grid','bat','adv','ota','fw'];
+const OLT={basic:['Device Operations','System mode','Diesel generator'],grid:['Grid export/import'],bat:['BMS','Emergency charging'],adv:['General Settings','On-grid parameter','IPS Self-Test','Features'],fw:['Firmware Upgrade','Upgrade Records']};
+const OHD=(t,rw)=>`<div class="ohd">${OIC.gear}<span>${t}</span>${rw?`<span class="sp"><span class="btn" id="oRead">${OIC.doc}Read Params.</span><span class="btn" id="oSave">${OIC.doc}Save Params.</span></span>`:''}</div>`;
+const OSEL=(id,l,v,opts)=>`<div class="ofl"><label><i>*</i>${l}</label><div class="inp sel"${id?` id="${id}"`:''}><span class="v">${v}</span></div>${opts?`<div class="dd" id="${id}Dd">${opts.map(([oid,n,dis])=>`<div id="${oid}"${dis?' class="dis"':''}>${n}</div>`).join('')}</div>`:''}</div>`;
+const OIN=(id,l,v,u)=>`<div class="ofl"><label><i>*</i>${l}</label><div class="inp"${id?` id="${id}"`:''}><span class="v">${v}</span><span class="unit">${u}</span></div></div>`;
+const OSW=(id,l,on)=>`<div class="osw"><span>${l}</span><span class="sw${on?'':' off'}" id="${id}"><b></b></span></div>`;
+const OSL=r=>`<div class="osl" id="oSl"><span class="oinf">ⓘ</span><div class="oslt"><span style="left:7%">10%</span><span style="right:0">100%</span></div><div class="ostr"><i class="b1" id="oSlB" style="left:10%;width:${r-10}%"></i><i class="n1" id="oSlN" style="left:${r}%;width:${100-r}%"></i><b class="okn" id="oKn" style="left:${r}%"></b></div><div class="oleg"><span><i class="p"></i>Battery protection</span><span><i class="b"></i>Backup supply @ grid outage</span><span><i class="n"></i>Normal supply</span></div></div>`;
+const OCN={
+ basic0:()=>OHD('Device Operations',0)+`<div class="oops" id="oOps">${[['oRb','Reboot','rb'],['oRbms','Reboot BMS','bms'],['oOn','Turn on','on'],['oOff','Shutdown','off'],['oAct','Manually battery activation','bat']].map(([id,n,ic])=>`<div class="oop" id="${id}"><i>${OIC[ic]}</i><span>${n}</span></div>`).join('')}</div>`,
+ basic1:o=>OHD('System mode',1)+OSEL('oWm','Work mode','Backup',[['oWmS','Self-use'],['oWmB','Backup'],['oWmE','Ext. EMS Mode',1]])+`<div class="ohelp" id="oHelp">ⓘ Keep the battery charge level above 50% (recommended) for power outages, while reducing charge-discharge cycles to extend battery life.</div>`+OIN('oRes','Reserve SOC for backup',o.res||50,'%')+OSL(o.res||50)+OSW('oTou','Enable ToU schedule',0)+OSW('oGc','Grid Charging',1),
+ basic2:()=>OHD('Diesel generator',1)+OSW('oDg','Enable diesel generator',0),
+ grid0:()=>OHD('Grid export/import',1)+OSEL('oCm','Control method','External CT',[['oCmN','No meter'],['oCmM','Single-phase Meter'],['oCmC','External CT']])+OSW('oFe','Export to grid (Feed-in) limit',0)+OIN('oImp','Max.Import Power Limit','10.00','kW'),
+ bat0:()=>OHD('BMS',1)+OSEL('oBt','Battery Type','Low voltage Li-battery')+`<div class="osoc" id="oSoc"><div class="osct">Working SOC Scope</div><div class="orow">${OIN('oLo','Lower limit','10','%')}${OIN('oUp','Upper limit','100','%')}</div></div>`+OIN('oMc','Max Charge Current','100.0','A')+OIN('oMd','Max Discharge Current','100.0','A'),
+ bat1:()=>OHD('Emergency charging',1)+`<div id="oEm">${OIN('oEc','Emergency charging cut-off SOC(%)','20','%')}${OSW('oEa','Enable battery activation feature',0)}</div>`,
+ adv0:()=>OHD('General Settings',1)+OSEL('oBz','Buzzer alarm switch','Enable'),
+ adv1:()=>OHD('On-grid parameter',1)+OSEL('oGsc','Grid Standard Code','EN50549 (EN 50549-1)')+`<div id="oGl">${OSEL('','Grid protection auto-adaptive','Disable')}${OSEL('','Max protection level','Level 2')}${OIN('','UV Level1 trip<small>Voltage value: 190.9V</small>','83.00','%')}${OIN('','UV Level1 time','0.70','s')}</div>`,
+ adv2:()=>`<div class="ohd">${OIC.gear}<span>IPS Self-Test</span><span class="sp"><span class="btn">Refresh</span><span class="btn ol">Export</span></span></div><div class="oipsi"><span>Product Model: AES1-5KEG1</span><span>Grid standard code: EN50549 (EN 50549-1)</span></div><table class="tb otb"><tr><th>Test Item</th><th>Test Value</th><th>Test Time</th><th>Test Result</th></tr>${['Under Volt. Level 1','Under Volt. Level 2','Over Volt. Level 1','Over Volt. Level 2','Under Freq. Level 1','Over Freq. Level 1'].map(n=>`<tr><td>${n}</td><td>--</td><td>--</td><td>--</td></tr>`).join('')}</table><div class="oact"><span class="btn" id="oTest">▶ Test All</span><span class="btn dis">Stop</span></div>`,
+ adv3:()=>OHD('Features',1)+OSEL('oPar','Parallel connection','Disable')+OIN('oExt','External PV or other supply max power','0.00','kW')+`<div class="ohelp">ⓘ Reuse and transform the original PV or other power supply system, connect it to the Livoltek hybrid inverter… It can be connected to the Grid end or to the BACK-UP end.</div><div id="oFl">${OSEL('','Grounding fault detection','Disable')}${OSEL('','Isolation fault detection','Enable')}</div>`,
+ ota0:()=>`<table class="tb otb" id="oLog"><tr><th>No.</th><th>Command Name</th><th>Original Value</th><th>New Value</th><th>Operating Time</th><th>Operator</th><th>Result</th></tr><tr><td>1</td><td>Reserve SOC for backup</td><td>50</td><td>100</td><td>2026-12-16 12:05:12</td><td>sunmontazh</td><td id="oOk1">The instruction was issued successfully!</td></tr><tr><td>2</td><td>Grid Charging</td><td>Disable</td><td>Enable</td><td>2026-12-10 16:20:41</td><td>sunmontazh</td><td>The instruction was issued successfully!</td></tr></table>`,
+ fw0:()=>`<div class="ohd"><span>Firmware Upgrade</span></div><table class="tb otb ofw" id="oFw"><tr><th>Firmware Type</th><th>Current Version</th><th>New updates available</th><th>Operate</th></tr><tr id="oFwR"><td>BMS</td><td>V4.1.3</td><td id="oFwB">V7.0.4</td><td><span class="btn ol" id="oUpB">Upgrade</span></td></tr>${[['DSP1','V1.3.6'],['DSP2','V1.0.1'],['ARM','V1.3.4']].map(([n,v])=>`<tr><td>${n}</td><td>${v}</td><td>${v}</td><td><span class="btn ol">Upgrade</span></td></tr>`).join('')}</table>`
+};
+const DRW=(t,l=0,o={})=>{const ti=OTK.indexOf(t),lt=OLT[t];
+ return `<div class="mask"></div><div class="odrw"><div class="odh"><b>${DSN}(AES1-5KEG1)</b><span class="x">✕</span><div class="ost"><span class="tag2 on">Online</span><span>◷ 2026-12-16 11:47 Kyiv</span></div></div><div class="otabs" id="oTabs">${OTN.map((n,i)=>`<span id="oT${i}"${i===ti?' class="on"':''}>${n}</span>`).join('')}</div><div class="obody">${lt?`<div class="oleft">${lt.map((n,i)=>`<div id="o${t}${i}"${i===l?' class="on"':''}>${n}</div>`).join('')}</div>`:''}<div class="ocnt">${OCN[t+l](o)}</div></div></div>`};
+const drw=(t,l,o)=>{page.innerHTML=DEVL()+DRW(t,l,o)};
+const rd=h=>Math.max(1300,Math.min(5600,h.replace(/<[^>]+>/g,'').length*42));   // час на читання підказки
+const tell=(h,s,id,pref)=>hint(h,s,id,pref,rd(h));
+const opick=async(oid,h,dd,id)=>{at(dd).querySelectorAll('div').forEach(d=>d.classList.toggle('hv',d.id===oid));await move('#'+oid,id);await tell(h,dd,id,'b')};
+const setRes=v=>{at('#oRes .v').textContent=v;at('#oSlB').style.width=(v-10)+'%';const n=at('#oSlN');n.style.left=v+'%';n.style.width=(100-v)+'%';at('#oKn').style.left=v+'%'};
+const typeRes=async id=>{const el=await click('#oRes',id);el.classList.add('foc');const v=el.querySelector('.v');for(const s of ['','1','10','100']){v.textContent=s;await sleep(170,id)}el.classList.remove('foc');setRes(100);await sleep(800,id)};
+
+const S_REMOTE=[
+ {who:MR,t:'Кнопка Operate',url:'evs.livoltek-portal.com/#/agent/powerManagement',sum:'Відкрийте кабінет Livoltek: Devices → Inverter. Знайдіть інвертор клієнта — він має бути Online. У колонці Operate натисніть ⚙: відкриються налаштування інвертора з вкладками Basic, Grid Export/Import, Battery, Advanced, OTA Logs і FW Upgrade.',
+  html:()=>SITESL(true)+DMENU,
+  go:async id=>{await sleep(400,id);
+   await tell('Інвертор клієнта можна налаштувати віддалено, з кабінету Livoltek. Меню <em>Devices</em>','#nDev',id,'b');
+   await move('#nDev',id);at('#nDev').classList.add('hv');devMenu(true);await sleep(350,id);
+   await tell('Натисніть <em>Inverter</em>','#mInv',id,'r');at('#mInv').classList.add('hv');await click('#mInv',id);
+   url.textContent=DURL;page.innerHTML=DEVL();await sleep(500,id);
+   await tell('Знайдіть інвертор клієнта: за назвою станції або номером','#dFlt',id,'b');
+   await tell('Статус має бути <em>Online</em> — інакше команди до інвертора не дійдуть','#dOn',id,'b');await ring('#dOn',id,800);
+   await tell('У колонці <em>Operate</em> натисніть ⚙','#dGear',id,'l');await click('#dGear',id);
+   drw('basic',0);await sleep(500,id);
+   await tell('Відкрилися налаштування інвертора. Угорі — вкладки','#oTabs',id,'b');await ring('#oTabs',id,900)}},
+ {who:MR,t:'Кнопки керування',url:DURL,sum:'Basic → Device Operations — кнопки дій з інвертором: Reboot — перезапуск, Reboot BMS — перезапуск BMS акумулятора, Turn on і Shutdown — увімкнути й вимкнути, Manually battery activation — ручна активація акумулятора (у мануалі не описано). Без потреби не натискайте, вимикайте лише за домовленістю з клієнтом.',
+  html:()=>DEVL()+DRW('basic',0),
+  go:async id=>{await sleep(400,id);
+   await tell('<em>Basic → Device Operations</em> — кнопки дій з інвертором','#obasic0',id,'r');
+   await tell('<em>Reboot</em> — перезапуск інвертора. <em>Reboot BMS</em> — перезапуск BMS акумулятора','#oRb',id,'b');await ring('#oRbms',id,700);
+   await tell('<em>Turn on</em> і <em>Shutdown</em> — увімкнути й вимкнути інвертор. Вимикайте лише за домовленістю з клієнтом','#oOff',id,'b');
+   await tell('<em>Manually battery activation</em> — ручна активація акумулятора. У мануалі не описано: лише за вказівкою Livoltek','#oAct',id,'b');
+   await tell('Кожна кнопка — команда на інвертор клієнта. Без потреби не натискайте','#oOps',id,'a')}},
+ {who:MR,t:'Режим роботи',url:DURL,sum:'Basic → System mode. Спершу Read Params.: кабінет зчитає з інвертора поточні значення. Work mode: Self-use — власне споживання (мануал, розд. 3.8.1); Backup — резерв на відключення (розд. 3.8.3); Ext. EMS Mode тут неактивний. Для регіонів з відключеннями — Backup.',
+  html:()=>DEVL()+DRW('basic',0),
+  go:async id=>{await sleep(400,id);
+   await tell('Ліворуч — <em>System mode</em>','#obasic1',id,'r');await click('#obasic1',id);drw('basic',1);await sleep(400,id);
+   await tell('Спершу <em>Read Params.</em>: кабінет зчитає з інвертора поточні значення','#oRead',id,'b');await click('#oRead',id);await sleep(300,id);
+   await tell('<em>Work mode</em> — режим роботи інвертора','#oWm',id,'b');await click('#oWm',id);showE('#oWmDd');await sleep(300,id);
+   await opick('oWmS','<em>Self-use</em> — власне споживання: сонце живить будинок, надлишок заряджає акумулятор, решта йде в мережу','#oWmDd',id);
+   await opick('oWmS','Вночі будинок живиться від акумулятора до заданого порога, далі — від мережі (мануал, розд. 3.8.1)','#oWmDd',id);
+   await opick('oWmB','<em>Backup</em> — резерв: акумулятор тримає запас на відключення. Поки є мережа, нижче запасу він не розряджається','#oWmDd',id);
+   await opick('oWmB','Так акумулятор рідше заряджається й розряджається і служить довше (мануал, розд. 3.8.3)','#oWmDd',id);
+   await opick('oWmE','<em>Ext. EMS Mode</em> — керування зовнішньою системою. Тут неактивний','#oWmDd',id);
+   await tell('Для регіонів з відключеннями — <em>Backup</em>','#oWmDd',id,'b');await click('#oWmB',id);hideE('#oWmDd');await sleep(300,id);
+   await tell('Підказка кабінету: тримайте заряд понад 50% — запас на відключення й довше життя акумулятора','#oHelp',id,'b')}},
+ {who:MR,t:'Резерв і заряд від мережі',url:DURL,sum:'Reserve SOC for backup — запас заряду на відключення, 10–100%, за замовчуванням 50% (мануал, розд. 3.8.3). Щоб увесь акумулятор чекав на відключення, ставте 100%. Enable ToU schedule — заряд і розряд за розкладом (розд. 3.8.2): вимкнено. Grid Charging — заряд від мережі: увімкнено. Потім Save Params.',
+  html:()=>DEVL()+DRW('basic',1,{res:50}),
+  go:async id=>{await sleep(400,id);
+   await tell('<em>Reserve SOC for backup</em> — запас заряду на відключення: 10–100%, за замовчуванням 50% (мануал, розд. 3.8.3)','#oRes',id,'b');
+   await tell('Шкала: до 10% — захист акумулятора, далі — запас на відключення, вище — звичайна робота','#oSl',id,'b');
+   await tell('Щоб увесь акумулятор чекав на відключення, введіть <em>100</em>','#oRes',id,'b');await typeRes(id);
+   await tell('Тепер увесь заряд — запас на відключення','#oSl',id,'b');
+   await tell('<em>Enable ToU schedule</em> — заряд і розряд за розкладом, поза ним — як Self-use (мануал, розд. 3.8.2)','#oTou',id,'a');
+   await tell('Слот розряду віддає заряд у мережу, і запасу не лишиться. Тому — вимкнено','#oTou',id,'a');await ring('#oTou',id,700);
+   await tell('<em>Grid Charging</em> — заряд від мережі. Увімкнено: коли сонця мало, мережа дозаряджає акумулятор до запасу','#oGc',id,'a');await ring('#oGc',id,700);
+   await tell('Змінили — натисніть <em>Save Params.</em> Без цього інвертор нічого не отримає','#oSave',id,'b');await click('#oSave',id);await sleep(300,id)}},
+ {who:MR,t:'Генератор',url:DURL,sum:'Basic → Diesel generator: Enable diesel generator — вимкнено. За мануалом (розд. 3.2) інвертор не можна підключати безпосередньо до генератора змінного струму: така схема пошкоджує систему, і гарантія на це не діє.',
+  html:()=>DEVL()+DRW('basic',1,{res:100}),
+  go:async id=>{await sleep(400,id);
+   await tell('Ліворуч — <em>Diesel generator</em>','#obasic2',id,'r');await click('#obasic2',id);drw('basic',2);await sleep(400,id);
+   await tell('<em>Enable diesel generator</em> — вимкнено','#oDg',id,'b');await ring('#oDg',id,700);
+   await tell('Мануал (розд. 3.2): інвертор не можна підключати безпосередньо до генератора змінного струму. Таке пошкодження гарантія не покриває','#oDg',id,'b')}},
+ {who:MR,t:'Лічильник і віддача',url:DURL,sum:'Grid Export/Import. Control method — чим інвертор міряє потоки з мережею: External CT (трансформатор струму з комплекту), Single-phase Meter (смарт-лічильник, лише схвалений Livoltek) або No meter (без вимірювання). За мануалом (розд. 6.7.2) CT обов’язковий; без CT чи лічильника інвертор показує несправність. Export to grid (Feed-in) limit — обмеження віддачі в мережу, працює через CT або лічильник. Max.Import Power Limit у мануалі не описано — без потреби не змінюйте.',
+  html:()=>DEVL()+DRW('basic',2),
+  go:async id=>{await sleep(400,id);
+   await tell('Вкладка <em>Grid Export/Import</em>','#oT1',id,'b');await click('#oT1',id);drw('grid',0);await sleep(400,id);
+   await tell('<em>Control method</em> — чим інвертор міряє потоки з мережею','#oCm',id,'b');await click('#oCm',id);showE('#oCmDd');await sleep(300,id);
+   await opick('oCmC','<em>External CT</em> — трансформатор струму з комплекту. За мануалом (розд. 6.7.2) він обов’язковий','#oCmDd',id);
+   await opick('oCmM','<em>Single-phase Meter</em> — смарт-лічильник. Тільки схвалений Livoltek','#oCmDd',id);
+   await opick('oCmN','<em>No meter</em> — без вимірювання. Тоді обмеження віддачі не працює','#oCmDd',id);
+   await opick('oCmC','Виберіть те, що реально стоїть. Без CT чи лічильника інвертор показує несправність','#oCmDd',id);
+   await click('#oCmC',id);hideE('#oCmDd');await sleep(300,id);
+   await tell('<em>Export to grid (Feed-in) limit</em> — обмеження віддачі в мережу. Працює через CT або лічильник','#oFe',id,'b');
+   await tell('Навіть з обмеженням трохи енергії все одно потрапляє в мережу (мануал, розд. 3.8)','#oFe',id,'b');
+   await tell('<em>Max.Import Power Limit</em> — скільки кВт система бере з мережі. У мануалі не описано: без потреби не змінюйте','#oImp',id,'b')}},
+ {who:MR,t:'Акумулятор',url:DURL,sum:'Battery → BMS: Battery Type — Low voltage Li-battery (в AES1 — LFP, 40–60 В). Working SOC Scope — нижня й верхня межа заряду. Max Charge і Max Discharge Current — до 100 А для AES1-5KEG1, але не більше, ніж дозволяє акумулятор: за мануалом (розд. 8.4.2) налаштування мають відповідати характеристикам акумулятора. Emergency charging у мануалі не описано — без Livoltek не змінюйте.',
+  html:()=>DEVL()+DRW('grid',0),
+  go:async id=>{await sleep(400,id);
+   await tell('Вкладка <em>Battery</em>','#oT2',id,'b');await click('#oT2',id);drw('bat',0);await sleep(400,id);
+   await tell('<em>Battery Type</em> — тип акумулятора. Для AES1 — <em>Low voltage Li-battery</em>: LFP, 40–60 В','#oBt',id,'b');
+   await tell('<em>Working SOC Scope</em> — робочий діапазон заряду: нижня й верхня межа','#oSoc',id,'b');
+   await tell('<em>Max Charge / Discharge Current</em> — максимальний струм заряду й розряду. Для AES1-5KEG1 — до 100 А','#oMc',id,'b');
+   await tell('Мануал (розд. 8.4.2): усі налаштування мають відповідати характеристикам акумулятора','#oMd',id,'a');
+   await tell('Ліворуч — <em>Emergency charging</em>','#obat1',id,'r');await click('#obat1',id);drw('bat',1);await sleep(400,id);
+   await tell('Аварійний дозаряд і активація акумулятора. У мануалі не описано — без Livoltek не змінюйте','#oEm',id,'b')}},
+ {who:MR,t:'Advanced',url:DURL,sum:'Advanced. General Settings → Buzzer alarm switch — звуковий сигнал інвертора, його можна вимкнути. On-grid parameter — стандарт мережі й пороги захисту за напругою та частотою: за мануалом (розд. 9.1) їх змінюють лише за погодженням з оператором мережі. IPS Self-Test — самоперевірка захистів мережі, без потреби не запускайте. Features: Parallel connection — Disable, бо AES1 паралельне підключення не підтримує (розд. 3.2); решту без Livoltek не змінюйте.',
+  html:()=>DEVL()+DRW('bat',1),
+  go:async id=>{await sleep(400,id);
+   await tell('Вкладка <em>Advanced</em>','#oT3',id,'b');await click('#oT3',id);drw('adv',0);await sleep(400,id);
+   await tell('<em>Buzzer alarm switch</em> — звуковий сигнал інвертора. Можна вимкнути, якщо заважає клієнту','#oBz',id,'b');
+   await click('#oadv1',id);drw('adv',1);await sleep(400,id);
+   await tell('<em>On-grid parameter</em> — стандарт мережі й пороги захисту за напругою та частотою','#oGsc',id,'b');
+   await tell('Мануал (розд. 9.1): змінюйте лише за погодженням з оператором мережі','#oGl',id,'a');
+   await click('#oadv2',id);drw('adv',2);await sleep(400,id);
+   await tell('<em>IPS Self-Test</em> — самоперевірка захистів мережі. Без потреби не запускайте','#oTest',id,'a');
+   await click('#oadv3',id);drw('adv',3);await sleep(400,id);
+   await tell('<em>Parallel connection</em> — Disable: AES1 паралельне підключення не підтримує (мануал, розд. 3.2)','#oPar',id,'b');
+   await tell('<em>External PV…</em> — потужність уже наявної СЕС, якщо її підключили до інвертора','#oExt',id,'b');
+   await tell('Решту — детектори заземлення, ізоляції тощо — без Livoltek не змінюйте','#oFl',id,'a')}},
+ {who:MR,t:'Журнал і прошивка',url:DURL,sum:'OTA Logs — журнал команд: що змінили, було → стало, коли, хто і результат. «The instruction was issued successfully!» — команду передано інвертору. FW Upgrade — версії прошивок: якщо в New updates available версія новіша за поточну, є оновлення. Оновлюйте, коли є мережа, а після оновлення зарядіть акумулятор до 100%. Ставте лише прошивки з кабінету Livoltek: за мануалом (розд. 11) оновлення ПЗ без дозволу Livoltek знімає гарантію.',
+  html:()=>DEVL()+DRW('adv',3),
+  go:async id=>{await sleep(400,id);
+   await tell('Після <em>Save Params.</em> перевірте вкладку <em>OTA Logs</em>','#oT4',id,'b');await click('#oT4',id);drw('ota',0);await sleep(400,id);
+   await tell('Журнал команд: що змінили, було → стало, коли й хто','#oLog',id,'b');
+   await tell('<em>The instruction was issued successfully!</em> — команду передано інвертору','#oOk1',id,'b');await ring('#oOk1',id,800);
+   await tell('Вкладка <em>FW Upgrade</em>','#oT5',id,'b');await click('#oT5',id);drw('fw',0);await sleep(400,id);
+   await tell('Версія в <em>New updates available</em> новіша за поточну — є оновлення','#oFwR',id,'b');await ring('#oFwR',id,800);
+   await tell('Оновлюйте, коли є мережа. Після оновлення — заряд до <em>100%</em>. Правила — нижче на сторінці','#oUpB',id,'b');
+   await tell('Лише прошивки з кабінету Livoltek: оновлення ПЗ без дозволу Livoltek знімає гарантію (мануал, розд. 11)',null,id,null)}}
+];
+
 const IP='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z"/></svg>',IS='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg>';
 const setBtn=()=>{let t,ic;if(done){t='Ще раз';ic=IP}else if(RM){t='Далі';ic=IP}else if(paused){t='Продовжити';ic=IP}else{t='Пауза';ic=IS}bPlay.innerHTML=ic+'<span>'+t+'</span>';view.classList.toggle('p',paused&&!done&&!RM);if(vlive){if(paused)rv.pause();else rv.play().catch(()=>{})}};
 const show=i=>{idx=i;spent=0;track=true;hl.style.display='none';tipEl.className='';const s=S[i];stage.classList.toggle('app',!!s.app);rv.classList.toggle('on',!!s.vid);spd.classList.remove('on');if(!s.vid)vstop();url.textContent=s.url;page.innerHTML=s.html();who.textContent=s.who;who.className='who'+(s.inst?' i':'');cap.textContent=RM?s.sum:'';banR.textContent=s.who;banT.textContent='Крок '+(i+1)+' з '+S.length+' · '+s.t;ban.className=s.inst?'i':'';steps.forEach((b,j)=>{b.classList.toggle('on',j===i);b.classList.toggle('done',j<i);if(j===i)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});segs.forEach((b,j)=>{b.style.width=j<i?'100%':'0%'})};
 const play=async i=>{const id=++run;done=false;show(i);setBtn();try{await S[i].go(id);track=false;segs[i].style.width='100%';if(spent>0)est[i]=spent;if(i===S.length-1){done=true;setBtn();return}if(RM)return;await sleep(1700,id);play(i+1)}catch(e){if(e!==0)console.error(e)}};
 
-const SEC={client:{S:S_CLIENT,est:[5000,4800,4800,13000,7000,4500,9500]},site:{S:S_SITE,est:[8500,12500,6500,11500,6500,6800,14500]},logger:{S:S_LOG,est:[14500,11000,6500,17000,6500,34500,21000,15500,11000]},inverter:{S:S_INVR,est:[6500,5500,6500,8500,5000,8000]}};
+const SEC={client:{S:S_CLIENT,est:[5000,4800,4800,13000,7000,4500,9500]},site:{S:S_SITE,est:[8500,12500,6500,11500,6500,6800,14500]},logger:{S:S_LOG,est:[14500,11000,6500,17000,6500,34500,21000,15500,11000]},inverter:{S:S_INVR,est:[6500,5500,6500,8500,5000,8000]},remote:{S:S_REMOTE,est:[18000,19000,35000,32000,11000,33000,25000,30000,24000]}};
 const setSec=(key,go)=>{if(!SEC[key])key='client';secK=key;S=SEC[key].S;est=SEC[key].est.slice();
  $$('.secs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.sec===key?'true':'false'));
  $$('.sx').forEach(p=>{p.hidden=!p.dataset.sec.split(' ').includes(key)});
