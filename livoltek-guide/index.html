@@ -500,7 +500,7 @@ body.cam #tip{font-size:18px;padding:10px 13px}
 </style>
 <main class="band hero"><div class="wrap">
 <h1>Інструкції Livoltek для дилерів</h1>
-<p class="lead">Шість анімацій з підказками прямо в кадрі. Перші чотири — з телефона, у застосунку My Livoltek: додати клієнта, створити йому станцію, налаштувати логер PSD300-WiNet та інвертор. П’ята — оновлення прошивки інвертора, у застосунку або в кабінеті Livoltek. Шоста — віддалене налаштування інвертора в кабінеті Livoltek. Анімація програється сама. Щоб поставити її на паузу, натисніть на екран.</p>
+<p class="lead">Шість анімацій з підказками прямо в кадрі. Перші чотири — з телефона, у застосунку My Livoltek: додати клієнта, створити йому станцію, налаштувати логер PSD300-WiNet та інвертор. П’ята — оновлення прошивки інвертора, у застосунку або в кабінеті Livoltek. Шоста — віддалене налаштування інвертора в кабінеті Livoltek. Анімація програється сама. Щоб поставити її на паузу, натисніть на екран. Повний посібник Livoltek — <a href="#manual">унизу сторінки</a>.</p>
 <div class="secs" role="tablist" aria-label="Розділи">
  <button type="button" role="tab" data-sec="client" aria-selected="true">1. Додати клієнта</button>
  <button type="button" role="tab" data-sec="site" aria-selected="false">2. Додати станцію</button>
@@ -542,7 +542,7 @@ body.cam #tip{font-size:18px;padding:10px 13px}
   <p class="note sx" data-sec="logger" hidden>Кроки 3, 4 і 8 — кадри з відео налаштування PSD300-WiNet, 5–7 — запис екрана з реального налаштування, очікування прискорено у 8 разів. У кроках 1, 2 і 9 дані умовні, інтерфейс спрощено.</p>
   <p class="note sx" data-sec="inverter" hidden>Кадри з відео налаштування PSD300-WiNet, застосунок My Livoltek 4.6.3. Номер інвертора приховано.</p>
   <p class="note sx" data-sec="fw" hidden>Кроки 2–3 — кадри з відео налаштування PSD300-WiNet, застосунок My Livoltek 4.6.3. У кроках 4–5 інтерфейс кабінету Livoltek спрощено, значення умовні, номер інвертора приховано.</p>
-  <p class="note sx" data-sec="remote" hidden>Інтерфейс кабінету Livoltek спрощено, значення умовні, номер інвертора приховано. Розділи — за мануалом Livoltek iPower AES1 українською.</p>
+  <p class="note sx" data-sec="remote" hidden>Інтерфейс кабінету Livoltek спрощено, значення умовні, номер інвертора приховано. Розділи — за <a href="#manual">посібником Livoltek iPower AES1</a> українською.</p>
  </div>
  <nav class="rail" id="rail" aria-label="Кроки">
   <div class="rs" data-sec="client">
@@ -636,6 +636,8 @@ body.cam #tip{font-size:18px;padding:10px 13px}
 .rtb td:last-child{width:25%;color:var(--ink)}
 .rtb b{color:var(--ink)}
 .rtb .src{display:block;margin-top:5px;font-size:13px;color:var(--ink3)}
+.rtb .src a{color:inherit;text-decoration-color:var(--line);text-underline-offset:2px}
+.rtb .src a:hover{color:var(--accd);text-decoration-color:currentColor}
 .rtb .rec{font-weight:600}
 .rtb .stop{font-weight:600;color:#A8361C}
 @media(max-width:700px){
@@ -651,47 +653,47 @@ body.cam #tip{font-size:18px;padding:10px 13px}
 </style>
 <section class="band rmt sx" data-sec="remote" id="remote-table" hidden><div class="wrap">
 <h2>Віддалене налаштування: що за що відповідає</h2>
-<p class="lead2">Кабінет Livoltek → <b>Devices → Inverter</b> → ⚙ у колонці <b>Operate</b>. Інвертор має бути Online. <b>Read Params.</b> зчитує з інвертора поточні значення, <b>Save Params.</b> записує зміни — без цього інвертор нічого не отримає. Що дійшло до інвертора, видно у вкладці <b>OTA Logs</b>. Розділи в дужках — з мануалу Livoltek iPower AES1.</p>
+<p class="lead2">Кабінет Livoltek → <b>Devices → Inverter</b> → ⚙ у колонці <b>Operate</b>. Інвертор має бути Online. <b>Read Params.</b> зчитує з інвертора поточні значення, <b>Save Params.</b> записує зміни — без цього інвертор нічого не отримає. Що дійшло до інвертора, видно у вкладці <b>OTA Logs</b>. Розділи в дужках — з <a href="#manual">посібника Livoltek iPower AES1</a>, номер відкриває потрібну сторінку.</p>
 
 <div class="rgrp"><h3>Basic <small>Device Operations · System mode · Diesel generator</small></h3>
 <table class="rtb"><thead><tr><th>Налаштування</th><th>Що робить</th><th>Що ставити</th></tr></thead><tbody>
-<tr><td>Reboot · Reboot BMS</td><td>Перезапуск інвертора · перезапуск BMS акумулятора.<span class="src">Мануал, 8.4.2</span></td><td>Лише за потреби</td></tr>
+<tr><td>Reboot · Reboot BMS</td><td>Перезапуск інвертора · перезапуск BMS акумулятора.<span class="src">Мануал, <a href="/assets/livoltek/Livoltek_iPower_AES1_User_Manual_UA.pdf?v=3#page=54" target="_blank" rel="noopener">8.4.2</a></span></td><td>Лише за потреби</td></tr>
 <tr><td>Turn on · Shutdown</td><td>Увімкнути або вимкнути інвертор.</td><td>Вимикати лише за домовленістю з клієнтом</td></tr>
 <tr><td>Manually battery activation</td><td>Ручна активація акумулятора.<span class="src">У мануалі не описано</span></td><td>Лише за вказівкою Livoltek</td></tr>
-<tr><td>Work mode</td><td><b>Self-use</b> — власне споживання: сонце живить будинок, надлишок заряджає акумулятор, решта йде в мережу; вночі будинок живиться від акумулятора до заданого порога, далі — від мережі. <b>Backup</b> — резерв: акумулятор тримає запас на відключення, і поки є мережа, нижче запасу не розряджається; так менше циклів і довший строк служби. <b>Ext. EMS Mode</b> — у кабінеті неактивний.<span class="src">Мануал, 3.8.1 і 3.8.3</span></td><td class="rec">Backup</td></tr>
-<tr><td>Reserve SOC for backup</td><td>Запас заряду на відключення: 10–100%, за замовчуванням 50%. Шкала під полем: до 10% — захист акумулятора, далі — запас на відключення, вище — звичайна робота.<span class="src">Мануал, 3.8.3 і 8.4.2.3</span></td><td class="rec">100% — увесь акумулятор чекає на відключення</td></tr>
-<tr><td>Enable ToU schedule</td><td>Заряд і розряд акумулятора за розкладом, поза ним — як Self-use. За підказкою кабінету слот розряду віддає заряд акумулятора в мережу.<span class="src">Мануал, 3.8.2 — режим «Користувацький»</span></td><td class="rec">Вимкнено</td></tr>
-<tr><td>Grid Charging</td><td>Заряд акумулятора від мережі: коли сонця мало, мережа дозаряджає його до запасу.<span class="src">Мануал, 3.8.3</span></td><td class="rec">Увімкнено</td></tr>
-<tr><td>Enable diesel generator</td><td>Робота з генератором. Інвертор не можна підключати безпосередньо до генератора змінного струму: це пошкоджує систему, і гарантія таке не покриває.<span class="src">Мануал, 3.2</span></td><td class="rec">Вимкнено</td></tr>
+<tr><td>Work mode</td><td><b>Self-use</b> — власне споживання: сонце живить будинок, надлишок заряджає акумулятор, решта йде в мережу; вночі будинок живиться від акумулятора до заданого порога, далі — від мережі. <b>Backup</b> — резерв: акумулятор тримає запас на відключення, і поки є мережа, нижче запасу не розряджається; так менше циклів і довший строк служби. <b>Ext. EMS Mode</b> — у кабінеті неактивний.<span class="src">Мануал, <a href="/assets/livoltek/Livoltek_iPower_AES1_User_Manual_UA.pdf?v=3#page=16" target="_blank" rel="noopener">3.8.1</a> і <a href="/assets/livoltek/Livoltek_iPower_AES1_User_Manual_UA.pdf?v=3#page=17" target="_blank" rel="noopener">3.8.3</a></span></td><td class="rec">Backup</td></tr>
+<tr><td>Reserve SOC for backup</td><td>Запас заряду на відключення: 10–100%, за замовчуванням 50%. Шкала під полем: до 10% — захист акумулятора, далі — запас на відключення, вище — звичайна робота.<span class="src">Мануал, <a href="/assets/livoltek/Livoltek_iPower_AES1_User_Manual_UA.pdf?v=3#page=17" target="_blank" rel="noopener">3.8.3</a> і <a href="/assets/livoltek/Livoltek_iPower_AES1_User_Manual_UA.pdf?v=3#page=56" target="_blank" rel="noopener">8.4.2.3</a></span></td><td class="rec">100% — увесь акумулятор чекає на відключення</td></tr>
+<tr><td>Enable ToU schedule</td><td>Заряд і розряд акумулятора за розкладом, поза ним — як Self-use. За підказкою кабінету слот розряду віддає заряд акумулятора в мережу.<span class="src">Мануал, <a href="/assets/livoltek/Livoltek_iPower_AES1_User_Manual_UA.pdf?v=3#page=16" target="_blank" rel="noopener">3.8.2</a> — режим «Користувацький»</span></td><td class="rec">Вимкнено</td></tr>
+<tr><td>Grid Charging</td><td>Заряд акумулятора від мережі: коли сонця мало, мережа дозаряджає його до запасу.<span class="src">Мануал, <a href="/assets/livoltek/Livoltek_iPower_AES1_User_Manual_UA.pdf?v=3#page=17" target="_blank" rel="noopener">3.8.3</a></span></td><td class="rec">Увімкнено</td></tr>
+<tr><td>Enable diesel generator</td><td>Робота з генератором. Інвертор не можна підключати безпосередньо до генератора змінного струму: це пошкоджує систему, і гарантія таке не покриває.<span class="src">Мануал, <a href="/assets/livoltek/Livoltek_iPower_AES1_User_Manual_UA.pdf?v=3#page=10" target="_blank" rel="noopener">3.2</a></span></td><td class="rec">Вимкнено</td></tr>
 </tbody></table></div>
 
 <div class="rgrp"><h3>Grid Export/Import</h3>
 <table class="rtb"><thead><tr><th>Налаштування</th><th>Що робить</th><th>Що ставити</th></tr></thead><tbody>
-<tr><td>Control method</td><td>Чим інвертор міряє потоки з мережею: <b>External CT</b> — трансформатор струму з комплекту, <b>Single-phase Meter</b> — смарт-лічильник (лише схвалений Livoltek), <b>No meter</b> — без вимірювання. CT з комплекту обов’язковий; без CT чи лічильника інвертор показує несправність.<span class="src">Мануал, 6.7.2</span></td><td class="rec">Те, що реально встановлено (CT з комплекту — External CT)</td></tr>
-<tr><td>Export to grid (Feed-in) limit</td><td>Обмеження віддачі в мережу. Працює через CT або лічильник. Навіть з обмеженням трохи енергії може потрапляти в мережу.<span class="src">Мануал, 6.7.2 і 3.8</span></td><td>Увімкнути, якщо клієнту не можна віддавати в мережу</td></tr>
+<tr><td>Control method</td><td>Чим інвертор міряє потоки з мережею: <b>External CT</b> — трансформатор струму з комплекту, <b>Single-phase Meter</b> — смарт-лічильник (лише схвалений Livoltek), <b>No meter</b> — без вимірювання. CT з комплекту обов’язковий; без CT чи лічильника інвертор показує несправність.<span class="src">Мануал, <a href="/assets/livoltek/Livoltek_iPower_AES1_User_Manual_UA.pdf?v=3#page=43" target="_blank" rel="noopener">6.7.2</a></span></td><td class="rec">Те, що реально встановлено (CT з комплекту — External CT)</td></tr>
+<tr><td>Export to grid (Feed-in) limit</td><td>Обмеження віддачі в мережу. Працює через CT або лічильник. Навіть з обмеженням трохи енергії може потрапляти в мережу.<span class="src">Мануал, <a href="/assets/livoltek/Livoltek_iPower_AES1_User_Manual_UA.pdf?v=3#page=43" target="_blank" rel="noopener">6.7.2</a> і <a href="/assets/livoltek/Livoltek_iPower_AES1_User_Manual_UA.pdf?v=3#page=15" target="_blank" rel="noopener">3.8</a></span></td><td>Увімкнути, якщо клієнту не можна віддавати в мережу</td></tr>
 <tr><td>Max.Import Power Limit</td><td>Скільки кВт система бере з мережі.<span class="src">У мануалі не описано</span></td><td>Без потреби не змінювати</td></tr>
 </tbody></table></div>
 
 <div class="rgrp"><h3>Battery <small>BMS · Emergency charging</small></h3>
 <table class="rtb"><thead><tr><th>Налаштування</th><th>Що робить</th><th>Що ставити</th></tr></thead><tbody>
-<tr><td>Battery Type</td><td>Тип акумулятора. В AES1 — LFP, 40–60 В, тобто низьковольтний літієвий. Несумісні акумулятори підключати не можна.<span class="src">Мануал, 3.2, 8.4.2.2 і технічні характеристики</span></td><td class="rec">Low voltage Li-battery</td></tr>
-<tr><td>Working SOC Scope</td><td>Робочий діапазон заряду: нижня й верхня межа, %.<span class="src">Мануал, 8.4.2.2</span></td><td>За характеристиками акумулятора, без потреби не змінювати</td></tr>
-<tr><td>Max Charge / Discharge Current</td><td>Максимальний струм заряду й розряду. Для AES1-5KEG1 — до 100 А. Усі налаштування мають відповідати характеристикам акумулятора.<span class="src">Мануал, 8.4.2.3 і технічні характеристики</span></td><td>Не більше, ніж дозволяє акумулятор</td></tr>
+<tr><td>Battery Type</td><td>Тип акумулятора. В AES1 — LFP, 40–60 В, тобто низьковольтний літієвий. Несумісні акумулятори підключати не можна.<span class="src">Мануал, <a href="/assets/livoltek/Livoltek_iPower_AES1_User_Manual_UA.pdf?v=3#page=10" target="_blank" rel="noopener">3.2</a>, <a href="/assets/livoltek/Livoltek_iPower_AES1_User_Manual_UA.pdf?v=3#page=55" target="_blank" rel="noopener">8.4.2.2</a> і <a href="/assets/livoltek/Livoltek_iPower_AES1_User_Manual_UA.pdf?v=3#page=64" target="_blank" rel="noopener">технічні характеристики</a></span></td><td class="rec">Low voltage Li-battery</td></tr>
+<tr><td>Working SOC Scope</td><td>Робочий діапазон заряду: нижня й верхня межа, %.<span class="src">Мануал, <a href="/assets/livoltek/Livoltek_iPower_AES1_User_Manual_UA.pdf?v=3#page=55" target="_blank" rel="noopener">8.4.2.2</a></span></td><td>За характеристиками акумулятора, без потреби не змінювати</td></tr>
+<tr><td>Max Charge / Discharge Current</td><td>Максимальний струм заряду й розряду. Для AES1-5KEG1 — до 100 А. Усі налаштування мають відповідати характеристикам акумулятора.<span class="src">Мануал, <a href="/assets/livoltek/Livoltek_iPower_AES1_User_Manual_UA.pdf?v=3#page=56" target="_blank" rel="noopener">8.4.2.3</a> і <a href="/assets/livoltek/Livoltek_iPower_AES1_User_Manual_UA.pdf?v=3#page=64" target="_blank" rel="noopener">технічні характеристики</a></span></td><td>Не більше, ніж дозволяє акумулятор</td></tr>
 <tr><td>Emergency charging</td><td>Аварійний дозаряд (cut-off SOC) і функція активації акумулятора.<span class="src">У мануалі не описано</span></td><td>Без Livoltek не змінювати</td></tr>
 </tbody></table></div>
 
 <div class="rgrp"><h3>Advanced <small>General Settings · On-grid parameter · IPS Self-Test · Features</small></h3>
 <table class="rtb"><thead><tr><th>Налаштування</th><th>Що робить</th><th>Що ставити</th></tr></thead><tbody>
 <tr><td>Buzzer alarm switch</td><td>Звуковий сигнал інвертора.<span class="src">У мануалі не описано</span></td><td>Можна вимкнути, якщо заважає клієнту</td></tr>
-<tr><td>On-grid parameter</td><td>Стандарт мережі (Grid Standard Code) і пороги захисту за напругою та частотою. Інвертор відключається через напругу чи частоту? Спершу виміряйте їх фактичні значення.<span class="src">Мануал, 9.1</span></td><td class="stop">Змінювати лише за погодженням з оператором мережі</td></tr>
+<tr><td>On-grid parameter</td><td>Стандарт мережі (Grid Standard Code) і пороги захисту за напругою та частотою. Інвертор відключається через напругу чи частоту? Спершу виміряйте їх фактичні значення.<span class="src">Мануал, <a href="/assets/livoltek/Livoltek_iPower_AES1_User_Manual_UA.pdf?v=3#page=57" target="_blank" rel="noopener">9.1</a></span></td><td class="stop">Змінювати лише за погодженням з оператором мережі</td></tr>
 <tr><td>IPS Self-Test</td><td>Самоперевірка захистів мережі, кнопка Test All.<span class="src">У мануалі не описано</span></td><td>Без потреби не запускати</td></tr>
-<tr><td>Features</td><td><b>Parallel connection</b> — паралельна робота: в AES1 не підтримується. <b>External PV or other supply max power</b> — потужність уже наявної СЕС, підключеної до інвертора (за підказкою кабінету). Далі — детектори заземлення, ізоляції тощо.<span class="src">Мануал, 3.2</span></td><td>Parallel connection — Disable, решту без Livoltek не змінювати</td></tr>
+<tr><td>Features</td><td><b>Parallel connection</b> — паралельна робота: в AES1 не підтримується. <b>External PV or other supply max power</b> — потужність уже наявної СЕС, підключеної до інвертора (за підказкою кабінету). Далі — детектори заземлення, ізоляції тощо.<span class="src">Мануал, <a href="/assets/livoltek/Livoltek_iPower_AES1_User_Manual_UA.pdf?v=3#page=10" target="_blank" rel="noopener">3.2</a></span></td><td>Parallel connection — Disable, решту без Livoltek не змінювати</td></tr>
 </tbody></table></div>
 
 <div class="rgrp"><h3>OTA Logs · FW Upgrade</h3>
 <table class="rtb r2"><thead><tr><th>Вкладка</th><th>Що показує</th><th>Що робити</th></tr></thead><tbody>
 <tr><td>OTA Logs</td><td>Журнал команд: що змінили, було → стало, коли, хто й результат. «The instruction was issued successfully!» — команду передано інвертору.</td><td>Перевіряти після кожного Save Params.</td></tr>
-<tr><td>FW Upgrade</td><td>Поточні версії прошивок і нові — у колонці New updates available, поруч кнопки Upgrade. Upgrade Records — історія оновлень. Оновлення ПЗ без дозволу Livoltek знімає гарантію.<span class="src">Мануал, розділ 11</span></td><td>Мають стояти ARM V1.3.4, DSP1 V1.3.6, BMS V4.1.3. Для BMS це актуальна версія: V7.0.4 не ставити. Як і коли оновлювати — розділ 5 «Оновлення прошивки»</td></tr>
+<tr><td>FW Upgrade</td><td>Поточні версії прошивок і нові — у колонці New updates available, поруч кнопки Upgrade. Upgrade Records — історія оновлень. Оновлення ПЗ без дозволу Livoltek знімає гарантію.<span class="src">Мануал, <a href="/assets/livoltek/Livoltek_iPower_AES1_User_Manual_UA.pdf?v=3#page=70" target="_blank" rel="noopener">розділ 11</a></span></td><td>Мають стояти ARM V1.3.4, DSP1 V1.3.6, BMS V4.1.3. Для BMS це актуальна версія: V7.0.4 не ставити. Як і коли оновлювати — розділ 5 «Оновлення прошивки»</td></tr>
 </tbody></table></div>
 </div></section>
 
@@ -743,6 +745,43 @@ body.cam #tip{font-size:18px;padding:10px 13px}
  <div class="sx" data-sec="logger"><h3>Тільки 2,4 ГГц</h3><p>Логер працює лише з Wi‑Fi 2,4 ГГц. Якщо роутер роздає тільки 5 ГГц, увімкніть у ньому 2,4 ГГц.</p></div>
  <div class="sx" data-sec="logger inverter fw remote"><h3>Вогники інвертора</h3><p><b>COM</b>: рівний зелений — зв’язок у нормі; швидко блимає червоним — немає Wi‑Fi; повільно блимає червоним — від’єднано лічильник. <b>SOC</b> — заряд акумулятора: 3 смужки з 5 означають 40–60%.</p></div>
 </div>
+</div></section>
+<style>
+.man h2{font-size:clamp(26px,3vw,36px)}
+.man .wrap{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(24px,4vw,56px);align-items:start}
+.man p{margin:12px 0 0;color:var(--ink2);max-width:46ch;font-size:17px}
+.man .meta{font-size:14px;color:var(--ink3)}
+.mbt{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.mbt a{display:inline-flex;align-items:center;height:46px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;border:1px solid var(--line);background:var(--elev)}
+.mbt a.pri{background:var(--acc);border-color:var(--acc);color:var(--ink)}
+.mbt a:hover{border-color:var(--accd)}
+.mtoc{list-style:none;margin:0;padding:0;background:var(--elev);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.mtoc li+li{border-top:1px solid var(--line2)}
+.mtoc a{display:grid;grid-template-columns:32px 1fr auto;gap:12px;align-items:baseline;padding:13px 22px;text-decoration:none}
+.mtoc i{font-style:normal;font-weight:700;color:var(--accd)}
+.mtoc em{font-style:normal;font-size:14px;color:var(--ink3);white-space:nowrap}
+.mtoc a:hover span{color:var(--accd)}
+@media(max-width:820px){.man .wrap{grid-template-columns:1fr}.mtoc a{padding:12px 16px}}
+@media(max-width:420px){.mbt a{padding:0 16px}}
+</style>
+<section class="band man" id="manual"><div class="wrap">
+<div>
+<h2>Повний посібник Livoltek</h2>
+<p>Посібник користувача Livoltek iPower AES1 українською: безпека, монтаж і підключення, режими роботи, налаштування в застосунку, несправності й технічні характеристики.</p>
+<p class="meta">PDF · 74 сторінки · 3,4 МБ</p>
+<div class="mbt"><a class="pri" href="/assets/livoltek/Livoltek_iPower_AES1_User_Manual_UA.pdf?v=3" target="_blank" rel="noopener">Відкрити посібник</a><a href="/assets/livoltek/Livoltek_iPower_AES1_User_Manual_UA.pdf?v=3" download="Livoltek_iPower_AES1_Посібник_UA.pdf">Завантажити</a></div>
+</div>
+<ol class="mtoc" aria-label="Зміст посібника">
+ <li><a href="/assets/livoltek/Livoltek_iPower_AES1_User_Manual_UA.pdf?v=3#page=5" target="_blank" rel="noopener"><i>2</i><span>Заходи безпеки</span><em>с.&nbsp;2</em></a></li>
+ <li><a href="/assets/livoltek/Livoltek_iPower_AES1_User_Manual_UA.pdf?v=3#page=10" target="_blank" rel="noopener"><i>3</i><span>Опис виробу і режими роботи</span><em>с.&nbsp;7</em></a></li>
+ <li><a href="/assets/livoltek/Livoltek_iPower_AES1_User_Manual_UA.pdf?v=3#page=18" target="_blank" rel="noopener"><i>4</i><span>Комплект і зберігання</span><em>с.&nbsp;15</em></a></li>
+ <li><a href="/assets/livoltek/Livoltek_iPower_AES1_User_Manual_UA.pdf?v=3#page=22" target="_blank" rel="noopener"><i>5</i><span>Монтаж</span><em>с.&nbsp;19</em></a></li>
+ <li><a href="/assets/livoltek/Livoltek_iPower_AES1_User_Manual_UA.pdf?v=3#page=29" target="_blank" rel="noopener"><i>6</i><span>Електричне підключення</span><em>с.&nbsp;26</em></a></li>
+ <li><a href="/assets/livoltek/Livoltek_iPower_AES1_User_Manual_UA.pdf?v=3#page=45" target="_blank" rel="noopener"><i>7</i><span>Вогники, увімкнення й вимкнення</span><em>с.&nbsp;42</em></a></li>
+ <li><a href="/assets/livoltek/Livoltek_iPower_AES1_User_Manual_UA.pdf?v=3#page=48" target="_blank" rel="noopener"><i>8</i><span>Робота із застосунком</span><em>с.&nbsp;45</em></a></li>
+ <li><a href="/assets/livoltek/Livoltek_iPower_AES1_User_Manual_UA.pdf?v=3#page=57" target="_blank" rel="noopener"><i>9</i><span>Несправності й обслуговування</span><em>с.&nbsp;54</em></a></li>
+ <li><a href="/assets/livoltek/Livoltek_iPower_AES1_User_Manual_UA.pdf?v=3#page=64" target="_blank" rel="noopener"><i>10</i><span>Технічні характеристики</span><em>с.&nbsp;61</em></a></li>
+</ol>
 </div></section>
 <script>
 {
